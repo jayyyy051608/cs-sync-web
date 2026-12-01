@@ -7,21 +7,123 @@
     <link rel="stylesheet" href="styles/variables.css">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .auth-page-body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(123, 17, 19, 0.75), rgba(123, 17, 19, 0.75)), url('images/upmindanao.jpg') no-repeat center center fixed;
+            background-size: cover;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .auth-brand-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 24px;
+            z-index: 10;
+        }
+        .auth-brand-title {
+            margin: 0 0 6px 0;
+            font-size: 24px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .auth-brand-subtitle {
+            margin: 0;
+            font-size: 12px;
+            opacity: 0.9;
+            max-width: 480px;
+            line-height: 1.4;
+        }
+        .auth-quote-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #fff;
+            font-size: 12px;
+            font-style: italic;
+            cursor: pointer;
+            user-select: none;
+            backdrop-filter: blur(4px);
+            transition: background 0.2s ease, transform 0.2s ease;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+        .auth-quote-pill:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+        .login-card {
+            background: white;
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            z-index: 10;
+            box-sizing: border-box;
+        }
+        .login-card input,
+        .login-card select,
+        .login-card textarea {
+            box-sizing: border-box;
+        }
+        @media (max-width: 768px) {
+            body.dashboard-body.auth-page-body {
+                padding: 16px 14px 28px 14px !important;
+                justify-content: flex-start !important;
+                background-attachment: scroll !important;
+            }
+            .auth-brand-header {
+                margin-bottom: 16px !important;
+                margin-top: 4px;
+            }
+            .auth-brand-title {
+                font-size: 19px !important;
+            }
+            .auth-brand-subtitle {
+                font-size: 11.5px !important;
+                padding: 0 6px;
+            }
+            .auth-quote-pill {
+                font-size: 11px !important;
+                padding: 5px 12px !important;
+                margin-top: 8px !important;
+            }
+            .login-card {
+                padding: 22px 18px !important;
+                border-radius: 16px !important;
+            }
+        }
+    </style>
 </head>
-<body class="dashboard-body" style="margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(rgba(123, 17, 19, 0.75), rgba(123, 17, 19, 0.75)), url('images/upmindanao.jpg') no-repeat center center fixed; background-size: cover; padding: 20px;">
+<body class="dashboard-body auth-page-body">
 
     <!-- Top Branding Header matching the wireframe -->
-    <div style="text-align: center; color: white; margin-bottom: 24px; z-index: 10;">
+    <div class="auth-brand-header">
         <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 6px;">
             <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 34px; height: 34px; object-fit: cover; border-radius: 8px; border: 1.5px solid rgba(255, 255, 255, 0.85);">
             <h2 style="margin: 0; font-size: 22px; font-weight: bold; letter-spacing: 0.5px;">CS-Sync</h2>
         </div>
-        <h1 style="margin: 0 0 6px 0; font-size: 24px; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">Synchronize availability. Coordinate efficiently.</h1>
-        <p style="margin: 0; font-size: 12px; opacity: 0.9; max-width: 480px; line-height: 1.4;">Centralized consultation tracker for the Department of Computer Science, University of the Philippines - Mindanao.</p>
+        <h1 class="auth-brand-title">Synchronize availability. Coordinate efficiently.</h1>
+        <p class="auth-brand-subtitle">Centralized consultation tracker for the Department of Computer Science, University of the Philippines - Mindanao.</p>
+        <div>
+            <span id="authQuoteText" class="auth-quote-pill" title="Click for another quote"></span>
+        </div>
     </div>
 
     <!-- Main Card -->
-    <div class="login-card" style="background: white; padding: 32px; border-radius: 12px; border: 1px solid var(--border-color); width: 100%; max-width: 420px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); z-index: 10;">
+    <div class="login-card">
         
         <div style="text-align: center; margin-bottom: 20px;">
             <h1 id="formTitle" style="color: var(--up-maroon, #7b1113); font-size: 20px; font-weight: bold; margin-bottom: 4px;">Welcome to CS-Sync</h1>
@@ -130,8 +232,8 @@
             apiKey: "AIzaSyA2v0d2x50ze6we6hiDG999ecj1ZV3o9AI",
             authDomain: "cs-sync-8a6a0.firebaseapp.com",
             projectId: "cs-sync-8a6a0",
-            storageBucket: "cs-sync-8a6a0.firebasestorage.app",
-            messagingSenderId: "34056179764",
+            storageBucket: "cs-sync-8a6a0.appspot.com",
+            messagingSenderId: "340561797624",
             appId: "1:34056179764:web:f417af5001d576882d360d",
             measurementId: "G-F663CN4012"
         };
@@ -139,6 +241,28 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+
+        // Rotating header/banner quote state
+        const AUTH_QUOTES = [
+            "Make time for good questions.",
+            "Small overlaps build big momentum.",
+            "Clear schedules leave room for deep work.",
+            "Good coordination beats last-minute cramming.",
+            "Protect your focus blocks like class hours."
+        ];
+        let authQuoteIndex = 0;
+        const authQuoteEl = document.getElementById("authQuoteText");
+
+        function setNextAuthQuote() {
+            if (!authQuoteEl) return;
+            const quote = AUTH_QUOTES[authQuoteIndex % AUTH_QUOTES.length];
+            authQuoteIndex += 1;
+            authQuoteEl.innerHTML = `<i class="fa-solid fa-sparkles" style="font-size: 11px; opacity: 0.9;"></i><span>"${quote}"</span>`;
+        }
+
+        setNextAuthQuote();
+        authQuoteEl?.addEventListener("click", setNextAuthQuote);
+        setInterval(setNextAuthQuote, 12000);
 
         const AUTOMATIC_PROGRAM = "BS Computer Science";
         const AUTOMATIC_DEPT = "Computer Science";

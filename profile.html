@@ -3,164 +3,251 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Profile | CS-Sync UP Mindanao</title>
+    <title>Professor Portal | CS-Sync UP Mindanao</title>
     <script type="module" src="auth-guard.js"></script>
     <link rel="stylesheet" href="styles/variables.css">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .header-dynamic-slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            min-height: 32px;
+        }
+        .header-quote-text {
+            font-size: 12px;
+            font-style: italic;
+            color: var(--text-muted, #6c757d);
+            max-width: 300px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            user-select: none;
+        }
+        .header-quote-text:hover {
+            color: var(--up-maroon, #7b1113);
+        }
+
+        @media (max-width: 768px) {
+            body.dashboard-body {
+                padding-bottom: 84px;
+            }
+            .top-navbar {
+                display: none !important;
+            }
+            .portal-grid {
+                grid-template-columns: 1fr !important;
+                margin: 12px auto 0 auto !important;
+                padding: 0 14px !important;
+                gap: 14px !important;
+            }
+            .consultations-section,
+            .schedule-section {
+                border-radius: 16px !important;
+                padding: 16px !important;
+            }
+            .header-quote-text {
+                max-width: 160px;
+            }
+            #toastContainer {
+                top: 64px !important;
+                right: 14px !important;
+                left: 14px !important;
+                max-width: none !important;
+            }
+        }
+    </style>
 </head>
-<body class="dashboard-body" style="background: var(--bg-color, #f4f6f8); margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+<body class="dashboard-body">
+
+    <!-- In-Page Toast Container -->
+    <div id="toastContainer" style="position: fixed; top: 76px; right: 24px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; max-width: 360px; pointer-events: none;"></div>
+
+    <!-- Mobile Sticky Top Bar (<= 768px) -->
+    <div class="mobile-only-header">
+        <div class="mobile-header-left">
+            <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <h1 id="mobilePortalTitle" class="mobile-page-title">Portal</h1>
+        </div>
+        <div class="mobile-header-right">
+            <button type="button" id="mobileProfPushBtn" class="mobile-icon-btn" aria-label="Toggle Push Notifications" title="Push Notifications">
+                <i class="fa-solid fa-bell"></i>
+            </button>
+            <a href="profile.html" class="mobile-icon-btn" aria-label="My Profile" style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor; font-size: 13px;">
+                <i class="fa-regular fa-user"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer (<= 768px) -->
+    <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop">
+        <div class="mobile-drawer-panel" onclick="event.stopPropagation()">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
+                        <strong style="color: var(--up-maroon, #7b1113); font-size: 16px;">CS-Sync</strong>
+                    </div>
+                    <button type="button" id="closeMobileDrawerBtn" aria-label="Close menu" style="background: none; border: none; font-size: 20px; color: inherit; cursor: pointer;">&times;</button>
+                </div>
+                <div class="mobile-drawer-links">
+                    <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+                    <a href="overlap.html"><i class="fa-solid fa-users"></i> Overlap</a>
+                    <a href="faculty.html"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
+                    <a href="calendar.html"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                    <a href="professor.html" class="active"><i class="fa-solid fa-chalkboard-user"></i> Portal</a>
+                    <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 6px 0;">
+                    <a href="profile.html"><i class="fa-regular fa-user"></i> My Profile</a>
+                    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
+                </div>
+            </div>
+            <button type="button" id="mobileDrawerLogoutBtn" style="width: 100%; padding: 10px; background: #fff5f5; color: #dc3545; border: 1px solid #f1aeb5; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <i class="fa-solid fa-right-from-bracket"></i> Log Out
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Soft Coral/Blush Quote Banner (<= 768px) -->
+    <section id="mobileQuoteBanner" class="mobile-quote-banner" title="Tap for another quote">
+        <p class="mobile-quote-title">
+            Make time for <span id="mobileQuoteHighlight" class="mobile-quote-highlight">good questions.</span>
+        </p>
+        <p id="mobileQuoteSubtext" class="mobile-quote-subtext">
+            Your calendar is full, but your best work happens when the right people have a little room.
+        </p>
+    </section>
 
     <!-- Top Navigation Bar -->
-    <header style="background: white; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
-        <div style="display: flex; align-items: center; gap: 32px;">
+    <header class="top-navbar">
+        <div class="nav-left" style="display: flex; align-items: center; gap: 10px;">
+            <button type="button" class="menu-btn">☰</button>
             <a href="dashboard.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
                 <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 30px; height: 30px; object-fit: cover; border-radius: 6px;">
-                <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
+                <span id="portalBrandTitle" class="brand-title">Professor Portal</span>
             </a>
-            <nav style="display: flex; gap: 24px;">
-                <a href="dashboard.html" style="color: var(--text-muted, #6c757d); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
-                <a href="overlap.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
-                <a href="faculty.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
-                <a href="calendar.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-calendar"></i> Calendar</a>
-            </nav>
         </div>
+        <nav class="nav-center">
+            <a href="dashboard.html" class="nav-item">
+                <span class="icon">🏠</span>
+                <span>Home</span>
+            </a>
+            <a href="overlap.html" class="nav-item">
+                <span class="icon">👥</span>
+                <span>Overlap</span>
+            </a>
+            <a href="faculty.html" class="nav-item">
+                <span class="icon">🎓</span>
+                <span>Faculty</span>
+            </a>
+            <a href="calendar.html" class="nav-item">
+                <span class="icon">📅</span>
+                <span>Calendar</span>
+            </a>
+            <a href="professor.html" class="nav-item active">
+                <span class="icon">🧑‍🏫</span>
+                <span>Portal</span>
+            </a>
+        </nav>
+        <div class="nav-right" style="display: flex; align-items: center; gap: 12px;">
+            <button type="button" id="enableProfPushBtn" style="padding: 5px 10px; background: #fff8e7; color: #664d03; border: 1px solid #ffecb5; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;">
+                <i class="fa-solid fa-bell"></i> <span id="profPushLabel">Enable Push</span>
+            </button>
 
-        <!-- Right Side Icons & Profile Dropdown -->
-        <div style="display: flex; align-items: center; gap: 20px; position: relative;">
+            <!-- Dynamic Quote / Notification Bell Slot -->
+            <div id="headerDynamicSlot" class="header-dynamic-slot">
+                <span id="headerQuoteText" class="header-quote-text" title="Click for another quote"></span>
 
-            <!-- Notification Bell Icon -->
-            <div style="position: relative;">
-                <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; position: relative;">
-                    <i class="fa-solid fa-bell"></i>
-                    <span id="notifBadge" style="position: absolute; top: -4px; right: -4px; background: #dc3545; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
-                </button>
+                <div style="position: relative;">
+                    <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; position: relative; display: none; align-items: center; justify-content: center;">
+                        <i class="fa-regular fa-bell"></i>
+                        <span id="notifBadge" style="position: absolute; top: -4px; right: -4px; background: #dc3545; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
+                    </button>
 
-                <!-- Notifications Dropdown Center -->
-                <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 340px; max-width: 90vw; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 16px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
-                        <h4 style="margin: 0; font-size: 14px; color: var(--up-maroon);">Notifications & Invites</h4>
-                        <span style="font-size: 11px; color: var(--text-muted); cursor: pointer;" id="clearAllNotifs">Clear all</span>
-                    </div>
-                    <div id="notifListBody" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
-                        <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">No new notifications.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Profile Avatar & Dropdown Trigger -->
-            <div style="position: relative;">
-                <div id="profileTrigger" style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 8px; border-radius: 20px; transition: background 0.2s;">
-                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; overflow: hidden; position: relative;">
-                        <span id="navAvatarInitials">--</span>
-                        <img id="navAvatarImg" src="" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; display: none;">
-                    </div>
-                    <span id="userNameDisplay" style="font-size: 13px; font-weight: 600; color: #333;">Loading...</span>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: var(--text-muted);"></i>
-                </div>
-
-                <!-- Profile Settings Drawer Menu -->
-                <div id="profileDropdown" style="display: none; position: absolute; right: 0; top: 46px; width: 240px; max-width: 90vw; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; overflow: hidden;">
-                    <div style="padding: 16px; border-bottom: 1px solid var(--border-color); background: #fdfdfd;">
-                        <p id="profileDropdownName" style="margin: 0; font-weight: bold; font-size: 13px; color: #333;">Loading...</p>
-                        <p id="profileDropdownEmail" style="margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted);"></p>
-                        <span id="dropdownRoleBadge" style="display: inline-block; margin-top: 6px; background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #495057;"></span>
-                    </div>
-                    <div style="padding: 6px 0;">
-                        <a href="profile.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: var(--up-maroon); font-weight: 600; text-decoration: none; font-size: 13px;"><i class="fa-solid fa-user" style="width: 16px;"></i> My Profile</a>
-                        <a href="settings.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-solid fa-gear" style="width: 16px;"></i> Settings</a>
-                        <a href="help.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-solid fa-circle-question" style="width: 16px;"></i> Help & Support</a>
-                    </div>
-                    <div style="border-top: 1px solid var(--border-color); padding: 6px 0;">
-                        <a href="#" id="logoutBtn" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #dc3545; text-decoration: none; font-size: 13px;"><i class="fa-solid fa-right-from-bracket" style="width: 16px;"></i> Log Out</a>
+                    <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 320px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 14px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">
+                            <h4 style="margin: 0; font-size: 13px; color: var(--up-maroon);">Pending Requests</h4>
+                            <span id="notifDropdownCount" style="font-size: 11px; color: var(--text-muted);">0</span>
+                        </div>
+                        <div id="notifListBody" style="max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;"></div>
                     </div>
                 </div>
             </div>
 
+            <div id="profAvatarBadge" class="user-avatar-circle" style="background-color: #555; overflow: hidden;">
+                <span id="profAvatarInitials">--</span>
+                <img id="profAvatarImg" src="" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+            </div>
+            <button type="button" id="logoutBtn" style="padding: 6px 12px; background: #fff5f5; color: #dc3545; border: 1px solid #f1aeb5; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">
+                Log Out
+            </button>
         </div>
     </header>
 
-    <!-- Main Profile Content -->
-    <main style="max-width: 800px; margin: 32px auto; padding: 0 20px;">
-        <div style="margin-bottom: 24px;">
-            <h1 style="margin: 0; font-size: 24px; color: #212529;">My Profile</h1>
-            <p style="margin: 4px 0 0 0; font-size: 13px; color: var(--text-muted);">Manage your personal information and academic account details.</p>
-        </div>
+    <!-- Main Professor Dashboard Container -->
+    <div class="dashboard-container portal-grid" style="max-width: 1000px; margin: 24px auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 0 16px;">
 
-        <div style="background: white; padding: 32px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
-
-            <div style="display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 24px; margin-bottom: 24px;">
-                <!-- Profile Big Avatar Container with Image Support -->
-                <div id="profileBigAvatar" style="width: 72px; height: 72px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 26px; overflow: hidden; position: relative; flex-shrink: 0;">
-                    <span id="avatarInitialsText">--</span>
-                    <img id="avatarImgPreview" src="" alt="Profile Photo" style="width: 100%; height: 100%; object-fit: cover; display: none;">
-                </div>
-                <div>
-                    <h2 id="profileFullName" style="margin: 0; font-size: 18px; color: #212529;">Loading...</h2>
-                    <p id="profileEmailDisplay" style="margin: 4px 0 8px 0; font-size: 13px; color: var(--text-muted);"></p>
-
-                    <!-- Hidden file input & Change Photo trigger button -->
-                    <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
-                    <button type="button" id="changePhotoBtn" style="padding: 4px 10px; background: #f8f9fa; border: 1px solid var(--border-color); border-radius: 4px; font-size: 11px; font-weight: 600; color: #333; cursor: pointer;">
-                        <i class="fa-solid fa-camera" style="margin-right: 4px;"></i> Change Photo
-                    </button>
-
-                    <div style="margin-top: 8px;">
-                        <span id="profileSummaryBadge" style="background: #e9ecef; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; color: #495057;"></span>
-                    </div>
+        <!-- Left Section: Scheduled / Processed Consultations -->
+        <section class="consultations-section" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); height: fit-content;">
+            <div class="section-header" style="margin-bottom: 16px;">
+                <h2 style="font-size: 18px; margin: 0;">Scheduled Consultations</h2>
+            </div>
+            <div id="scheduledConsultationsList" class="consultation-list" style="display: flex; flex-direction: column; gap: 12px;">
+                <div style="padding: 20px; border: 1px dashed var(--border-color); border-radius: 6px; text-align: center; font-size: 13px; color: var(--text-muted);">
+                    <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 18px; color: var(--up-maroon); margin-bottom: 8px; display: block;"></i>
+                    Loading scheduled consultations...
                 </div>
             </div>
+        </section>
 
-            <div id="profileStatusBanner" style="display: none; margin-bottom: 18px; padding: 10px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;"></div>
-
-            <form id="profileForm">
-                <div style="margin-bottom: 18px;">
-                    <label for="editFullName" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">FULL NAME</label>
-                    <input type="text" id="editFullName" value="" placeholder="Enter your full name" required style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+        <!-- Right Section: Pending Requests Feed -->
+        <section class="schedule-section" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); height: fit-content;">
+            <h2 id="pendingRequestsTitle" class="schedule-main-title" style="font-size: 18px; margin-bottom: 16px;">Pending Student Requests (Loading...)</h2>
+            <div id="pendingRequestsList" class="schedule-card-box" style="display: flex; flex-direction: column; gap: 16px;">
+                <div style="padding: 20px; border: 1px dashed var(--border-color); border-radius: 6px; text-align: center; font-size: 13px; color: var(--text-muted);">
+                    <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 18px; color: var(--up-maroon); margin-bottom: 8px; display: block;"></i>
+                    Loading pending student requests...
                 </div>
+            </div>
+        </section>
 
-                <div style="margin-bottom: 18px;">
-                    <label for="editEmail" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">UP MAIL ADDRESS</label>
-                    <input type="email" id="editEmail" value="" disabled style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: #e9ecef; color: #495057; cursor: not-allowed;">
-                </div>
+    </div>
 
-                <div style="margin-bottom: 18px;">
-                    <label for="editProgram" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">ACADEMIC PROGRAM</label>
-                    <input type="text" id="editProgram" value="" disabled style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: #e9ecef; color: #495057; cursor: not-allowed;">
-                </div>
+    <!-- Mobile Fixed Bottom Navigation Bar (<= 768px) -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <a href="dashboard.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="overlap.html">
+            <i class="fa-solid fa-users"></i>
+            <span>Overlap</span>
+        </a>
+        <a href="faculty.html">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Faculty</span>
+        </a>
+        <a href="calendar.html">
+            <i class="fa-regular fa-calendar"></i>
+            <span>Calendar</span>
+        </a>
+    </nav>
 
-                <div style="margin-bottom: 24px;">
-                    <label for="editBatchYear" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">BATCH YEAR</label>
-                    <select id="editBatchYear" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
-                        <option value="">Select batch year</option>
-                        <option value="2026 (Freshie)">2026 (Freshie)</option>
-                        <option value="2025 (Sophomore)">2025 (Sophomore)</option>
-                        <option value="2024 (Junior)">2024 (Junior)</option>
-                        <option value="2023 (Senior)">2023 (Senior)</option>
-                    </select>
-                </div>
-
-                <div style="display: flex; justify-content: flex-end; gap: 12px;">
-                    <button type="button" id="cancelProfileBtn" style="padding: 10px 16px; background: none; border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-size: 13px;">Cancel</button>
-                    <button type="submit" id="saveProfileBtn" style="padding: 10px 18px; background: var(--up-maroon); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">Save Changes</button>
-                </div>
-            </form>
-        </div>
-    </main>
-
-    <!-- Scripts for Profile Logic, Firebase Storage Avatar Upload & Firestore Persistence -->
     <script type="module">
-        import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+        import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, collection, query, where, onSnapshot, doc, getDoc, updateDoc, setDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA2v0d2x50ze6we6hiDG999ecj1ZV3o9AI",
             authDomain: "cs-sync-8a6a0.firebaseapp.com",
             projectId: "cs-sync-8a6a0",
-            storageBucket: "cs-sync-8a6a0.firebasestorage.app",
-            messagingSenderId: "34056179764",
+            storageBucket: "cs-sync-8a6a0.appspot.com",
+            messagingSenderId: "340561797624",
             appId: "1:34056179764:web:f417af5001d576882d360d",
             measurementId: "G-F663CN4012"
         };
@@ -168,15 +255,120 @@
         const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
-        const storage = getStorage(app);
 
-        const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
+        const HEADER_QUOTES = [
+            { highlight: "good questions.", sub: "Your calendar is full, but your best work happens when the right people have a little room." },
+            { highlight: "big momentum.", sub: "Small overlaps build real progress when students and faculty coordinate early." },
+            { highlight: "deep work.", sub: "Clear schedules leave room for focused problem-solving without last-minute cramming." },
+            { highlight: "shared clarity.", sub: "Good coordination beats last-minute cramming across classes and consultations." },
+            { highlight: "focus blocks.", sub: "Protect your study and consultation windows like scheduled class hours." }
+        ];
+        let headerQuoteIndex = 0;
+        let headerQuoteTimer = null;
 
-        let sessionState = {};
-        let storedAvatar = '';
-        let isUploadingPhoto = false;
-        let activeNotifUnsub = null;
-        let activeDocId = '';
+        function getNextHeaderQuote() {
+            const entry = HEADER_QUOTES[headerQuoteIndex % HEADER_QUOTES.length];
+            headerQuoteIndex += 1;
+            return entry;
+        }
+
+        function applyQuoteEntry(entry) {
+            const quoteEl = document.getElementById("headerQuoteText");
+            if (quoteEl) {
+                quoteEl.textContent = `"Make time for ${entry.highlight}"`;
+            }
+            const mobileHighlight = document.getElementById("mobileQuoteHighlight");
+            const mobileSubtext = document.getElementById("mobileQuoteSubtext");
+            if (mobileHighlight) mobileHighlight.textContent = entry.highlight;
+            if (mobileSubtext) mobileSubtext.textContent = entry.sub;
+        }
+
+        function syncHeaderBellAndQuote(unreadCount = 0) {
+            const notifBtn = document.getElementById("notifBtn");
+            const notifBadge = document.getElementById("notifBadge");
+            const quoteEl = document.getElementById("headerQuoteText");
+            if (!notifBtn || !quoteEl) return;
+
+            const count = Number(unreadCount) || 0;
+            const hasNotifs = count > 0;
+
+            if (notifBadge) {
+                notifBadge.textContent = String(count);
+                notifBadge.style.display = hasNotifs ? "flex" : "none";
+            }
+
+            if (hasNotifs) {
+                notifBtn.style.display = "inline-flex";
+                quoteEl.style.display = "none";
+                if (headerQuoteTimer) {
+                    clearInterval(headerQuoteTimer);
+                    headerQuoteTimer = null;
+                }
+            } else {
+                notifBtn.style.display = "none";
+                const dropdown = document.getElementById("notifDropdown");
+                if (dropdown) dropdown.style.display = "none";
+                quoteEl.style.display = "inline-block";
+                if (!quoteEl.textContent) {
+                    applyQuoteEntry(getNextHeaderQuote());
+                }
+                if (!headerQuoteTimer) {
+                    headerQuoteTimer = setInterval(() => {
+                        applyQuoteEntry(getNextHeaderQuote());
+                    }, 12000);
+                }
+            }
+        }
+
+        window.syncHeaderBellAndQuote = syncHeaderBellAndQuote;
+
+        document.getElementById("headerQuoteText")?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            applyQuoteEntry(getNextHeaderQuote());
+        });
+
+        document.getElementById("mobileQuoteBanner")?.addEventListener("click", () => {
+            applyQuoteEntry(getNextHeaderQuote());
+        });
+
+        const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobileDrawerBackdrop?.classList.add('open');
+        });
+        document.getElementById('closeMobileDrawerBtn')?.addEventListener('click', () => {
+            mobileDrawerBackdrop?.classList.remove('open');
+        });
+        mobileDrawerBackdrop?.addEventListener('click', () => {
+            mobileDrawerBackdrop.classList.remove('open');
+        });
+
+        const notifBtn = document.getElementById("notifBtn");
+        const notifDropdown = document.getElementById("notifDropdown");
+        notifBtn?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (!notifDropdown) return;
+            notifDropdown.style.display = notifDropdown.style.display === "block" ? "none" : "block";
+        });
+
+        window.addEventListener("click", (e) => {
+            if (notifDropdown && notifBtn && !notifBtn.contains(e.target) && !notifDropdown.contains(e.target)) {
+                notifDropdown.style.display = "none";
+            }
+        });
+
+        let facultyName = '';
+        let facultyEmail = '';
+        let activeListenerUnsubs = [];
+        let seenPendingIds = new Set();
+        let hasInitialPendingSnap = false;
+        let activeFacultyKey = '';
+
+        let consultations = [];
+        let consultationsLoaded = false;
+        const savingIds = new Set();
+
+        syncHeaderBellAndQuote(0);
 
         function escapeHtml(value = '') {
             return String(value)
@@ -195,46 +387,8 @@
                 .replace(/^_|_$/g, '');
         }
 
-        function readSessionState(fbUser = auth.currentUser) {
-            const authEmail = (fbUser?.email || '').trim().toLowerCase();
-            const localEmail = (
-                localStorage.getItem('cs_sync_email') ||
-                localStorage.getItem('cs_sync_registered_email') ||
-                ''
-            ).trim().toLowerCase();
-            const email = authEmail || localEmail;
-
-            const authName = (fbUser?.displayName || '').trim();
-            const localName = (localStorage.getItem('cs_sync_user') || '').trim();
-            const name = authName || localName;
-
-            const batch = (localStorage.getItem('cs_sync_batch') || '').trim();
-            const program = (localStorage.getItem('cs_sync_program') || '').trim();
-            const role = (localStorage.getItem('cs_sync_role') || '').trim().toLowerCase();
-            const isFaculty = role === 'faculty' || role === 'professor';
-            const avatar = localStorage.getItem('cs_sync_avatar') || fbUser?.photoURL || '';
-
-            if (email) {
-                localStorage.setItem('cs_sync_email', email);
-                localStorage.setItem('cs_sync_registered_email', email);
-            }
-
-            const docId = toDocSlug(email || fbUser?.uid || name) || '';
-            return { name, email, batch, program, role, isFaculty, avatar, docId };
-        }
-
-        function showProfileBanner(message, isError = false) {
-            const el = document.getElementById('profileStatusBanner');
-            if (!el) return;
-            el.style.display = 'block';
-            el.style.background = isError ? '#f8d7da' : '#e8f5e9';
-            el.style.color = isError ? '#842029' : '#1b5e20';
-            el.style.border = `1px solid ${isError ? '#f5c2c7' : '#c8e6c9'}`;
-            el.textContent = message;
-        }
-
-        function applyAvatarVisual(avatarSrc, nameForInitials) {
-            const initials = String(nameForInitials || '')
+        function getInitials(label = '') {
+            return String(label)
                 .trim()
                 .split(/\s+/)
                 .filter(Boolean)
@@ -242,384 +396,492 @@
                 .join('')
                 .substring(0, 2)
                 .toUpperCase() || '--';
+        }
 
-            document.getElementById('navAvatarInitials').textContent = initials;
-            document.getElementById('avatarInitialsText').textContent = initials;
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
 
-            const imgPreview = document.getElementById('avatarImgPreview');
-            const navImg = document.getElementById('navAvatarImg');
+            const palette = {
+                success: { bg: '#d1e7dd', color: '#0f5132', border: '#badbcc', icon: 'fa-circle-check' },
+                error: { bg: '#f8d7da', color: '#842029', border: '#f5c2c7', icon: 'fa-circle-exclamation' },
+                info: { bg: '#fff3cd', color: '#664d03', border: '#ffecb5', icon: 'fa-circle-info' }
+            }[type] || { bg: '#fff3cd', color: '#664d03', border: '#ffecb5', icon: 'fa-circle-info' };
 
-            if (avatarSrc) {
-                imgPreview.src = avatarSrc;
-                imgPreview.style.display = 'block';
-                document.getElementById('avatarInitialsText').style.display = 'none';
+            const toast = document.createElement('div');
+            toast.style.cssText = `pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 8px; background: ${palette.bg}; color: ${palette.color}; border: 1px solid ${palette.border}; box-shadow: 0 6px 18px rgba(0,0,0,0.12); font-size: 12px; font-weight: 600; transition: opacity 0.25s ease, transform 0.25s ease;`;
+            toast.innerHTML = `
+                <i class="fa-solid ${palette.icon}" style="font-size: 14px; flex-shrink: 0;"></i>
+                <span style="flex: 1; line-height: 1.4;">${escapeHtml(message)}</span>
+            `;
 
-                navImg.src = avatarSrc;
-                navImg.style.display = 'block';
-                document.getElementById('navAvatarInitials').style.display = 'none';
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-6px)';
+                setTimeout(() => toast.remove(), 260);
+            }, 3600);
+        }
+
+        function syncProfPushButton() {
+            const labelEl = document.getElementById('profPushLabel');
+            const btnEl = document.getElementById('enableProfPushBtn');
+            const mobileBtnEl = document.getElementById('mobileProfPushBtn');
+            if (!labelEl || !btnEl) return;
+
+            if (!('Notification' in window)) {
+                labelEl.textContent = 'Push Unsupported';
+                btnEl.disabled = true;
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                labelEl.textContent = 'Push Enabled';
+                btnEl.style.background = '#d1e7dd';
+                btnEl.style.color = '#0f5132';
+                btnEl.style.borderColor = '#badbcc';
+                if (mobileBtnEl) mobileBtnEl.style.color = '#198754';
+            } else if (Notification.permission === 'denied') {
+                labelEl.textContent = 'Push Blocked';
+                if (mobileBtnEl) mobileBtnEl.style.color = '#842029';
             } else {
-                imgPreview.style.display = 'none';
-                document.getElementById('avatarInitialsText').style.display = 'block';
-
-                navImg.style.display = 'none';
-                document.getElementById('navAvatarInitials').style.display = 'block';
+                labelEl.textContent = 'Enable Push';
             }
         }
 
-        function syncProfileUI({ name, email, program, batch, avatar, isFaculty }) {
-            const displayName = name || '';
-            const displayEmail = email || '';
-            const displayProgram = program || '';
-            const displayBatch = batch || '';
+        function sendProfBrowserPush(reqItem = {}) {
+            if (!('Notification' in window) || Notification.permission !== 'granted') return;
+            const student = reqItem.studentName || reqItem.studentEmail || 'A student';
+            const slot = reqItem.slot || reqItem.time || 'requested slot';
+            const course = reqItem.course || 'consultation';
 
-            document.getElementById('userNameDisplay').textContent = displayName || 'Account';
-            document.getElementById('profileDropdownName').textContent = displayName || 'Account';
-            document.getElementById('profileDropdownEmail').textContent = displayEmail;
-            document.getElementById('profileFullName').textContent = displayName || 'Account';
-            document.getElementById('profileEmailDisplay').textContent = displayEmail;
-            document.getElementById('editEmail').value = displayEmail;
-            document.getElementById('editProgram').value = displayProgram;
-            document.getElementById('editFullName').value = displayName;
-
-            const batchSelect = document.getElementById('editBatchYear');
-            if (batchSelect) {
-                if (displayBatch) {
-                    const optionExists = Array.from(batchSelect.options).some(opt => opt.value === displayBatch);
-                    if (!optionExists) {
-                        const customOpt = document.createElement('option');
-                        customOpt.value = displayBatch;
-                        customOpt.textContent = displayBatch;
-                        batchSelect.appendChild(customOpt);
-                    }
-                    batchSelect.value = displayBatch;
-                } else {
-                    batchSelect.value = '';
-                }
-            }
-
-            const roleLabel = isFaculty ? 'Faculty' : (sessionState.role ? 'Student' : '');
-            document.getElementById('dropdownRoleBadge').textContent = roleLabel && displayProgram
-                ? `${roleLabel} • ${displayProgram}`
-                : (roleLabel || displayProgram);
-            document.getElementById('profileSummaryBadge').textContent = roleLabel && displayProgram
-                ? `${roleLabel} • ${displayProgram}`
-                : (roleLabel || displayProgram);
-
-            applyAvatarVisual(avatar, displayName);
+            const notif = new Notification(`New Consultation Request: ${student}`, {
+                body: `${course} • ${slot}`,
+                tag: String(reqItem.id || `prof-req-${Date.now()}`),
+                renotify: true
+            });
+            notif.onclick = () => {
+                window.focus();
+                notif.close();
+            };
         }
 
-        async function loadUserProfileFromFirestore() {
-            if (!sessionState.docId) return;
+        async function sendRequestEmailNotification({ toEmail, toName = '', subject, message, requestType = 'consultation' }) {
+            if (!toEmail) return { sent: false, reason: 'missing_email' };
             try {
-                const snap = await getDoc(doc(db, "users", sessionState.docId));
-                if (!snap.exists()) return;
-                const data = snap.data() || {};
-                const mergedName = String(data.name || data.fullName || data.displayName || sessionState.name || '').trim();
-                const mergedBatch = String(data.batch || data.batchYear || sessionState.batch || '').trim();
-                const mergedProgram = String(data.program || sessionState.program || '').trim();
-                const mergedRole = String(data.role || sessionState.role || '').trim().toLowerCase();
-                const mergedIsFaculty = mergedRole ? (mergedRole === 'faculty' || mergedRole === 'professor') : sessionState.isFaculty;
-                const cloudAvatar = typeof data.avatar === 'string' && data.avatar
-                    ? data.avatar
-                    : (typeof data.photoURL === 'string' && data.photoURL ? data.photoURL : '');
-                const mergedAvatar = cloudAvatar || storedAvatar;
-
-                sessionState = {
-                    ...sessionState,
-                    name: mergedName,
-                    batch: mergedBatch,
-                    program: mergedProgram,
-                    role: mergedRole || sessionState.role,
-                    isFaculty: mergedIsFaculty,
-                    avatar: mergedAvatar
-                };
-
-                if (mergedName) localStorage.setItem('cs_sync_user', mergedName);
-                if (mergedBatch) localStorage.setItem('cs_sync_batch', mergedBatch);
-                if (mergedProgram) localStorage.setItem('cs_sync_program', mergedProgram);
-                if (mergedRole) localStorage.setItem('cs_sync_role', mergedRole);
-                if (mergedAvatar) {
-                    storedAvatar = mergedAvatar;
-                    localStorage.setItem('cs_sync_avatar', mergedAvatar);
-                }
-
-                syncProfileUI({
-                    name: mergedName,
-                    email: sessionState.email,
-                    program: mergedProgram,
-                    batch: mergedBatch,
-                    avatar: mergedAvatar,
-                    isFaculty: mergedIsFaculty
+                const res = await fetch('/api/notify-request', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        to: toEmail,
+                        recipientName: toName,
+                        subject: subject || `CS-Sync Update: ${requestType}`,
+                        text: message,
+                        requestType
+                    })
                 });
+                return { sent: res.ok, status: res.status };
             } catch (err) {
-                console.warn("Could not load profile from Firestore:", err);
+                console.warn('Email notification endpoint not reachable:', err);
+                return { sent: false, reason: 'endpoint_unreachable' };
             }
         }
 
-        async function uploadAvatarToFirebaseStorage(file, targetDocId) {
-            const uidOrSlug = auth.currentUser?.uid || targetDocId || 'user';
-            const rawExt = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
-            const ext = rawExt || 'jpg';
-            const objectRef = ref(storage, `avatars/${uidOrSlug}/profile_${Date.now()}.${ext}`);
+        window.sendRequestEmailNotification = sendRequestEmailNotification;
 
-            await uploadBytes(objectRef, file, { contentType: file.type || 'image/jpeg' });
-            return getDownloadURL(objectRef);
+        async function handlePushToggleClick() {
+            if (!('Notification' in window)) {
+                showToast('Browser push notifications are not supported in this browser.', 'error');
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                showToast('Push alerts are already enabled for student requests.', 'success');
+                syncProfPushButton();
+                return;
+            }
+            const perm = await Notification.requestPermission();
+            syncProfPushButton();
+            if (perm === 'granted') {
+                showToast('Push alerts enabled for new consultation requests.', 'success');
+            } else {
+                showToast('Push notification permission was not granted.', 'info');
+            }
         }
 
-        // Notifications & Profile dropdowns synced with Firestore
-        const notifBtn = document.getElementById('notifBtn');
-        const notifDropdown = document.getElementById('notifDropdown');
-        const notifBadge = document.getElementById('notifBadge');
-        const notifListBody = document.getElementById('notifListBody');
-        const profileTrigger = document.getElementById('profileTrigger');
-        const profileDropdown = document.getElementById('profileDropdown');
+        document.getElementById('enableProfPushBtn')?.addEventListener('click', handlePushToggleClick);
+        document.getElementById('mobileProfPushBtn')?.addEventListener('click', handlePushToggleClick);
 
-        let cloudNotifications = [];
+        function resolveFacultyIdentity(fbUser = auth.currentUser) {
+            const authEmail = (fbUser?.email || '').trim().toLowerCase();
+            const localEmail = (
+                localStorage.getItem('cs_sync_email') ||
+                localStorage.getItem('cs_sync_registered_email') ||
+                ''
+            ).trim().toLowerCase();
+            facultyEmail = authEmail || localEmail;
 
-        function renderNotifications() {
-            if (!notifBadge || !notifListBody) return;
-            notifBadge.textContent = String(cloudNotifications.length);
-            notifBadge.style.display = cloudNotifications.length > 0 ? 'flex' : 'none';
+            const authName = (fbUser?.displayName || '').trim();
+            const localName = (localStorage.getItem('cs_sync_user') || '').trim();
+            facultyName = authName || localName || (facultyEmail ? facultyEmail.split('@')[0] : '');
 
-            if (cloudNotifications.length === 0) {
-                notifListBody.innerHTML = '<p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">No new notifications.</p>';
+            if (facultyEmail) {
+                localStorage.setItem('cs_sync_email', facultyEmail);
+                localStorage.setItem('cs_sync_registered_email', facultyEmail);
+            }
+            if (facultyName) {
+                localStorage.setItem('cs_sync_user', facultyName);
+            }
+
+            const titleEl = document.getElementById('portalBrandTitle');
+            if (titleEl) {
+                titleEl.textContent = facultyName ? `Professor Portal (${facultyName})` : 'Professor Portal';
+            }
+
+            const avatar = localStorage.getItem('cs_sync_avatar') || fbUser?.photoURL || '';
+            const initialsEl = document.getElementById('profAvatarInitials');
+            const imgEl = document.getElementById('profAvatarImg');
+            if (initialsEl) initialsEl.textContent = getInitials(facultyName || facultyEmail);
+            if (imgEl) {
+                if (avatar) {
+                    imgEl.src = avatar;
+                    imgEl.style.display = 'block';
+                    if (initialsEl) initialsEl.style.display = 'none';
+                } else {
+                    imgEl.style.display = 'none';
+                    if (initialsEl) initialsEl.style.display = 'block';
+                }
+            }
+        }
+
+        async function hydrateFacultyProfileFromCloud(fbUser = auth.currentUser) {
+            resolveFacultyIdentity(fbUser);
+            const docSlug = toDocSlug(facultyEmail || fbUser?.uid || facultyName);
+            if (!docSlug) return;
+
+            try {
+                const snap = await getDoc(doc(db, "users", docSlug));
+                if (snap.exists()) {
+                    const data = snap.data() || {};
+                    const cloudName = String(data.name || data.fullName || data.displayName || '').trim();
+                    const cloudAvatar = typeof data.avatar === 'string' && data.avatar ? data.avatar : '';
+                    if (cloudName) localStorage.setItem('cs_sync_user', cloudName);
+                    if (cloudAvatar) localStorage.setItem('cs_sync_avatar', cloudAvatar);
+                    resolveFacultyIdentity(fbUser);
+                }
+            } catch (err) {
+                console.warn("Faculty profile lookup notice:", err);
+            }
+        }
+
+        function getStatusStyle(status = 'Pending') {
+            const s = String(status).toLowerCase();
+            if (s === 'accepted') return 'color: #198754; background: #d1e7dd;';
+            if (s === 'declined' || s === 'cancelled' || s === 'withdrawn') {
+                return 'color: #842029; background: #f8d7da;';
+            }
+            return 'color: #664d03; background: #fff3cd;';
+        }
+
+        function renderConsultations() {
+            const scheduledList = document.getElementById('scheduledConsultationsList');
+            const pendingList = document.getElementById('pendingRequestsList');
+            const pendingTitle = document.getElementById('pendingRequestsTitle');
+            const notifListBody = document.getElementById('notifListBody');
+            const notifDropdownCount = document.getElementById('notifDropdownCount');
+
+            if (!consultationsLoaded) {
+                syncHeaderBellAndQuote(0);
+                if (pendingTitle) pendingTitle.textContent = 'Pending Student Requests (Loading...)';
+                if (scheduledList) {
+                    scheduledList.innerHTML = `
+                        <div style="padding: 20px; border: 1px dashed var(--border-color); border-radius: 6px; text-align: center; font-size: 13px; color: var(--text-muted);">
+                            <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 18px; color: var(--up-maroon); margin-bottom: 8px; display: block;"></i>
+                            Loading scheduled consultations...
+                        </div>
+                    `;
+                }
+                if (pendingList) {
+                    pendingList.innerHTML = `
+                        <div style="padding: 20px; border: 1px dashed var(--border-color); border-radius: 6px; text-align: center; font-size: 13px; color: var(--text-muted);">
+                            <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 18px; color: var(--up-maroon); margin-bottom: 8px; display: block;"></i>
+                            Loading pending student requests...
+                        </div>
+                    `;
+                }
                 return;
             }
 
-            notifListBody.innerHTML = cloudNotifications.map(n => `
-                <div style="padding: 8px; background: #f8f9fa; border-radius: 6px; font-size: 12px;">
-                    <strong>${escapeHtml(n.title || 'Notification')}</strong><br>
-                    ${escapeHtml(n.message || '')}
-                    ${n.timeAgo ? `<span style="font-size: 10px; color: var(--text-muted); display: block; margin-top: 4px;">${escapeHtml(n.timeAgo)}</span>` : ''}
-                </div>
-            `).join('');
+            const pendingItems = consultations.filter(
+                c => String(c.status || 'Pending').toLowerCase() === 'pending'
+            );
+            const activeOrProcessedItems = consultations.filter(
+                c => String(c.status || 'Pending').toLowerCase() !== 'pending'
+            );
+
+            syncHeaderBellAndQuote(pendingItems.length);
+
+            if (notifDropdownCount) {
+                notifDropdownCount.textContent = String(pendingItems.length);
+            }
+            if (notifListBody) {
+                if (pendingItems.length === 0) {
+                    notifListBody.innerHTML = '<p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 8px 0;">No pending requests.</p>';
+                } else {
+                    notifListBody.innerHTML = pendingItems.map(req => {
+                        const student = req.studentName || req.studentEmail || 'Student';
+                        const slot = req.slot || req.time || 'requested slot';
+                        const course = req.course || 'Consultation';
+                        return `
+                            <div style="padding: 8px; background: #f8f9fa; border-radius: 6px; font-size: 12px;">
+                                <strong>${escapeHtml(student)}</strong><br>
+                                <span style="color: var(--text-muted);">${escapeHtml(course)} • ${escapeHtml(slot)}</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            if (pendingTitle) {
+                pendingTitle.textContent = `Pending Student Requests (${pendingItems.length})`;
+            }
+
+            if (scheduledList) {
+                if (activeOrProcessedItems.length === 0) {
+                    scheduledList.innerHTML = `
+                        <div style="padding: 22px; border: 1px dashed var(--border-color); border-radius: 6px; background: #fdfdfd; text-align: center; font-size: 13px; color: var(--text-muted);">
+                            <i class="fa-regular fa-calendar-check" style="font-size: 20px; color: #adb5bd; margin-bottom: 8px; display: block;"></i>
+                            No accepted or processed consultations yet.
+                        </div>
+                    `;
+                } else {
+                    scheduledList.innerHTML = activeOrProcessedItems.map(item => {
+                        const student = item.studentName || item.studentEmail || 'Student';
+                        const course = item.course || 'Consultation';
+                        const slot = item.slot || item.time || 'Schedule TBA';
+                        const status = item.status || 'Accepted';
+
+                        return `
+                            <div class="consultation-card" style="padding: 12px; border: 1px solid var(--border-color); border-radius: 6px; background: #fff;">
+                                <strong style="font-size: 14px;">${escapeHtml(student)}</strong>
+                                <p style="font-size: 12px; color: var(--text-muted); margin: 4px 0 8px 0;">${escapeHtml(slot)} • ${escapeHtml(course)}</p>
+                                <span class="status-badge" style="display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; ${getStatusStyle(status)}">${escapeHtml(status)}</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            if (pendingList) {
+                if (pendingItems.length === 0) {
+                    pendingList.innerHTML = `
+                        <div style="padding: 22px; border: 1px dashed var(--border-color); border-radius: 6px; background: #fdfdfd; text-align: center; font-size: 13px; color: var(--text-muted);">
+                            <i class="fa-regular fa-inbox" style="font-size: 20px; color: #adb5bd; margin-bottom: 8px; display: block;"></i>
+                            No pending student requests right now.
+                        </div>
+                    `;
+                } else {
+                    pendingList.innerHTML = pendingItems.map((req, idx) => {
+                        const student = req.studentName || req.studentEmail || 'Student';
+                        const initials = getInitials(student);
+                        const slot = req.slot || req.time || 'requested time';
+                        const course = req.course || 'course consultation';
+                        const reason = req.reason || req.notes || `Requesting consultation on ${slot} for ${course}.`;
+                        const borderBottom = idx < pendingItems.length - 1 ? 'border-bottom: 1px solid var(--border-color); padding-bottom: 14px;' : '';
+                        const isBusy = savingIds.has(req.id);
+
+                        return `
+                            <div data-request-card="${escapeHtml(req.id)}" style="${borderBottom}">
+                                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
+                                    <div class="user-avatar-circle" style="width: 28px; height: 28px; font-size: 11px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;">${escapeHtml(initials)}</div>
+                                    <div>
+                                        <strong style="font-size: 14px;">${escapeHtml(student)}</strong>
+                                        <span style="font-size: 11px; color: var(--text-muted);">• ${escapeHtml(slot)}</span>
+                                    </div>
+                                </div>
+                                <p style="font-size: 13px; margin-bottom: 10px; color: #333;">${escapeHtml(reason)} (${escapeHtml(course)})</p>
+                                <div data-action-group="${escapeHtml(req.id)}" style="display: flex; gap: 8px; align-items: center;">
+                                    <button type="button" class="decide-btn" data-id="${escapeHtml(req.id)}" data-status="Accepted" ${isBusy ? 'disabled' : ''} style="padding: 6px 12px; background: var(--up-maroon); color: white; border: none; border-radius: 4px; font-size: 12px; cursor: ${isBusy ? 'not-allowed' : 'pointer'}; font-weight: 600; opacity: ${isBusy ? '0.6' : '1'};">Accept</button>
+                                    <button type="button" class="decide-btn" data-id="${escapeHtml(req.id)}" data-status="Declined" ${isBusy ? 'disabled' : ''} style="padding: 6px 12px; background: none; border: 1px solid var(--border-color); border-radius: 4px; font-size: 12px; cursor: ${isBusy ? 'not-allowed' : 'pointer'}; opacity: ${isBusy ? '0.6' : '1'};">Decline</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    pendingList.querySelectorAll('.decide-btn').forEach(btn => {
+                        btn.addEventListener('click', async () => {
+                            if (btn.disabled) return;
+                            const docId = btn.getAttribute('data-id');
+                            const nextStatus = btn.getAttribute('data-status');
+                            await updateConsultationStatus(docId, nextStatus);
+                        });
+                    });
+                }
+            }
         }
 
-        function startNotificationsListener() {
-            if (typeof activeNotifUnsub === 'function') {
-                activeNotifUnsub();
-                activeNotifUnsub = null;
-            }
-            if (!sessionState.docId) return;
-            activeNotifUnsub = onSnapshot(doc(db, "users", sessionState.docId), (snap) => {
-                if (snap.exists() && Array.isArray(snap.data()?.notifications)) {
-                    cloudNotifications = snap.data().notifications;
-                    renderNotifications();
+        async function notifyStudent(item, nextStatus) {
+            const targets = new Set();
+            [item.studentEmail, item.studentName].forEach(val => {
+                const raw = String(val || '').trim().toLowerCase();
+                if (!raw) return;
+                const slug = toDocSlug(raw);
+                if (slug) targets.add(slug);
+                if (raw.includes('@')) {
+                    const localSlug = toDocSlug(raw.split('@')[0]);
+                    if (localSlug) targets.add(localSlug);
                 }
             });
-        }
 
-        async function initializeProfilePage(fbUser = auth.currentUser) {
-            const nextSession = readSessionState(fbUser);
-            const docChanged = nextSession.docId && nextSession.docId !== activeDocId;
-            sessionState = nextSession;
-            storedAvatar = nextSession.avatar;
-            syncProfileUI(sessionState);
+            const summaryMsg = `${facultyName} ${nextStatus.toLowerCase()} your consultation request (${item.course || 'Consultation'} • ${item.slot || item.time || ''}).`;
+            const payload = {
+                id: `consult_${item.id}_${Date.now()}`,
+                title: `Consultation ${nextStatus}`,
+                message: summaryMsg,
+                timeAgo: 'Just now',
+                hasActions: false
+            };
 
-            if (sessionState.docId) {
-                await loadUserProfileFromFirestore();
-                if (docChanged || !activeNotifUnsub) {
-                    activeDocId = sessionState.docId;
-                    startNotificationsListener();
-                }
-            }
-        }
-
-        onAuthStateChanged(auth, (fbUser) => {
-            void initializeProfilePage(fbUser);
-        });
-        window.addEventListener('DOMContentLoaded', () => {
-            void initializeProfilePage(auth.currentUser);
-        });
-        window.addEventListener('cssync:auth-ready', () => {
-            void initializeProfilePage(auth.currentUser);
-        });
-
-        // Handle Image Upload to Firebase Storage & persist download URL in Firestore
-        const changePhotoBtn = document.getElementById('changePhotoBtn');
-        const avatarFileInput = document.getElementById('avatarFileInput');
-
-        changePhotoBtn.addEventListener('click', () => {
-            if (!isUploadingPhoto) avatarFileInput.click();
-        });
-
-        avatarFileInput.addEventListener('change', async function(e) {
-            const file = e.target.files?.[0];
-            if (!file) return;
-
-            if (!file.type.startsWith('image/')) {
-                showProfileBanner('Please choose a valid image file.', true);
-                e.target.value = '';
-                return;
-            }
-
-            if (file.size > MAX_AVATAR_BYTES) {
-                showProfileBanner('Image exceeds the 5 MB upload limit. Choose a smaller photo.', true);
-                e.target.value = '';
-                return;
-            }
-
-            const activeName = document.getElementById('editFullName').value.trim() || sessionState.name;
-            const localObjectUrl = URL.createObjectURL(file);
-            applyAvatarVisual(localObjectUrl, activeName);
-
-            isUploadingPhoto = true;
-            changePhotoBtn.disabled = true;
-            changePhotoBtn.textContent = 'Uploading...';
-
-            const targetDocId = sessionState.docId || toDocSlug(auth.currentUser?.email || auth.currentUser?.uid || activeName);
-
-            try {
-                const downloadURL = await uploadAvatarToFirebaseStorage(file, targetDocId);
-                storedAvatar = downloadURL;
-                sessionState = { ...sessionState, avatar: downloadURL, docId: targetDocId || sessionState.docId };
-                localStorage.setItem('cs_sync_avatar', downloadURL);
-                applyAvatarVisual(downloadURL, activeName);
-
-                if (targetDocId) {
-                    await setDoc(doc(db, "users", targetDocId), {
-                        avatar: downloadURL,
-                        photoURL: downloadURL,
-                        ...(sessionState.email ? { email: sessionState.email } : {}),
-                        updatedAt: new Date().toISOString()
+            for (const uid of targets) {
+                try {
+                    await setDoc(doc(db, "users", uid), {
+                        notifications: arrayUnion(payload)
                     }, { merge: true });
+                } catch (err) {
+                    console.warn(`Could not notify student doc ${uid}:`, err);
                 }
-
-                if (auth.currentUser && auth.currentUser.photoURL !== downloadURL) {
-                    try {
-                        await updateProfile(auth.currentUser, { photoURL: downloadURL });
-                    } catch (authErr) {
-                        console.warn("Could not update Firebase Auth photoURL:", authErr);
-                    }
-                }
-
-                showProfileBanner('Profile photo uploaded to Firebase Storage and synced.');
-            } catch (err) {
-                console.warn("Firebase Storage avatar upload failed:", err);
-                storedAvatar = localObjectUrl;
-                localStorage.setItem('cs_sync_avatar', localObjectUrl);
-                showProfileBanner('Photo applied locally. Check Firebase Storage rules and sign-in state for cloud sync.', true);
-            } finally {
-                isUploadingPhoto = false;
-                changePhotoBtn.disabled = false;
-                changePhotoBtn.innerHTML = '<i class="fa-solid fa-camera" style="margin-right: 4px;"></i> Change Photo';
-                e.target.value = '';
-            }
-        });
-
-        notifBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            notifDropdown.style.display = notifDropdown.style.display === 'block' ? 'none' : 'block';
-            profileDropdown.style.display = 'none';
-        });
-
-        profileTrigger.addEventListener('click', (e) => {
-            e.stopPropagation();
-            profileDropdown.style.display = profileDropdown.style.display === 'block' ? 'none' : 'block';
-            notifDropdown.style.display = 'none';
-        });
-
-        document.getElementById('clearAllNotifs').addEventListener('click', async () => {
-            cloudNotifications = [];
-            renderNotifications();
-            if (!sessionState.docId) return;
-            try {
-                await setDoc(doc(db, "users", sessionState.docId), { notifications: [] }, { merge: true });
-            } catch (err) {
-                console.warn("Could not clear notifications:", err);
-            }
-        });
-
-        window.addEventListener('click', (e) => {
-            if (notifDropdown && !notifBtn.contains(e.target) && !notifDropdown.contains(e.target)) {
-                notifDropdown.style.display = 'none';
-            }
-            if (profileDropdown && !profileTrigger.contains(e.target) && !profileDropdown.contains(e.target)) {
-                profileDropdown.style.display = 'none';
-            }
-        });
-
-        document.getElementById('cancelProfileBtn').addEventListener('click', () => {
-            window.location.href = 'dashboard.html';
-        });
-
-        // Save Profile Form to Firestore + Firebase Auth + localStorage
-        document.getElementById('profileForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            if (isUploadingPhoto) {
-                showProfileBanner('Please wait for your photo upload to finish before saving.', true);
-                return;
             }
 
-            const saveBtn = document.getElementById('saveProfileBtn');
-            const newName = document.getElementById('editFullName').value.trim();
-            const newBatch = document.getElementById('editBatchYear').value;
+            if (item.studentEmail) {
+                await sendRequestEmailNotification({
+                    toEmail: item.studentEmail,
+                    toName: item.studentName || '',
+                    subject: `CS-Sync Consultation ${nextStatus}: ${item.course || 'Consultation'}`,
+                    message: summaryMsg,
+                    requestType: 'consultation_decision'
+                });
+            }
+        }
 
-            if (!newName) {
-                showProfileBanner('Please enter your full name.', true);
-                return;
+        async function updateConsultationStatus(docId, nextStatus) {
+            const target = consultations.find(c => c.id === docId);
+            if (!docId || !target || savingIds.has(docId)) return;
+
+            savingIds.add(docId);
+
+            const actionGroup = document.querySelector(`[data-action-group="${CSS.escape(docId)}"]`);
+            if (actionGroup) {
+                actionGroup.innerHTML = `<span style="display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; ${getStatusStyle(nextStatus)}">${escapeHtml(nextStatus)}</span>`;
             }
 
-            saveBtn.disabled = true;
-            saveBtn.textContent = 'Saving...';
+            const previousStatus = target.status;
+            target.status = nextStatus;
+            renderConsultations();
 
             try {
-                const targetDocId = sessionState.docId || toDocSlug(auth.currentUser?.email || auth.currentUser?.uid || newName);
-                const payload = {
-                    name: newName,
-                    fullName: newName,
-                    displayName: newName,
-                    email: sessionState.email || auth.currentUser?.email || '',
-                    program: sessionState.program || '',
-                    batch: newBatch,
-                    batchYear: newBatch,
-                    role: sessionState.isFaculty ? 'faculty' : (sessionState.role || 'student'),
+                await updateDoc(doc(db, "consultations", docId), {
+                    status: nextStatus,
                     updatedAt: new Date().toISOString()
-                };
-
-                if (storedAvatar && /^https?:\/\//i.test(storedAvatar)) {
-                    payload.avatar = storedAvatar;
-                    payload.photoURL = storedAvatar;
-                }
-
-                if (targetDocId) {
-                    await setDoc(doc(db, "users", targetDocId), payload, { merge: true });
-                }
-
-                if (auth.currentUser && auth.currentUser.displayName !== newName) {
-                    try {
-                        await updateProfile(auth.currentUser, { displayName: newName });
-                    } catch (authErr) {
-                        console.warn("Could not update Firebase Auth displayName:", authErr);
-                    }
-                }
-
-                localStorage.setItem('cs_sync_user', newName);
-                if (newBatch) {
-                    localStorage.setItem('cs_sync_batch', newBatch);
-                } else {
-                    localStorage.removeItem('cs_sync_batch');
-                }
-
-                showProfileBanner('Profile saved! Redirecting to dashboard...');
-                setTimeout(() => {
-                    window.location.href = 'dashboard.html';
-                }, 400);
+                });
+                await notifyStudent(target, nextStatus);
+                showToast(
+                    `Request from ${target.studentName || target.studentEmail || 'student'} marked as ${nextStatus}.`,
+                    nextStatus === 'Accepted' ? 'success' : 'info'
+                );
             } catch (err) {
-                console.error("Error saving profile to Firestore:", err);
-                showProfileBanner('Failed to save profile to Firestore. Please try again.', true);
-                saveBtn.disabled = false;
-                saveBtn.textContent = 'Save Changes';
+                console.error("Failed to update consultation status:", err);
+                target.status = previousStatus;
+                renderConsultations();
+                showToast("Error updating consultation status in Firestore.", 'error');
+            } finally {
+                savingIds.delete(docId);
             }
-        });
+        }
 
-        // Log out action
-        document.getElementById('logoutBtn').addEventListener('click', async (e) => {
-            e.preventDefault();
-            if (typeof activeNotifUnsub === 'function') {
-                activeNotifUnsub();
-                activeNotifUnsub = null;
+        async function startFacultyConsultationsListener(fbUser = auth.currentUser) {
+            await hydrateFacultyProfileFromCloud(fbUser);
+            syncProfPushButton();
+
+            const nextKey = `${facultyName}|${facultyEmail}`;
+            if (nextKey === activeFacultyKey && activeListenerUnsubs.length > 0) return;
+            activeFacultyKey = nextKey;
+
+            activeListenerUnsubs.forEach(fn => {
+                if (typeof fn === 'function') fn();
+            });
+            activeListenerUnsubs = [];
+            seenPendingIds = new Set();
+            hasInitialPendingSnap = false;
+
+            const colRef = collection(db, "consultations");
+            const nameMap = new Map();
+            const emailMap = new Map();
+            let nameReady = false;
+            let emailReady = false;
+
+            const syncMap = () => {
+                const readyNow = (!facultyName || nameReady) && (!facultyEmail || emailReady);
+                const merged = new Map();
+                nameMap.forEach((v, k) => merged.set(k, v));
+                emailMap.forEach((v, k) => merged.set(k, v));
+                consultations = Array.from(merged.values());
+
+                if (readyNow) {
+                    const currentPending = consultations.filter(
+                        c => String(c.status || 'Pending').toLowerCase() === 'pending'
+                    );
+                    if (!hasInitialPendingSnap) {
+                        currentPending.forEach(item => seenPendingIds.add(String(item.id)));
+                        hasInitialPendingSnap = true;
+                    } else {
+                        currentPending.forEach(item => {
+                            const itemId = String(item.id);
+                            if (!seenPendingIds.has(itemId)) {
+                                seenPendingIds.add(itemId);
+                                sendProfBrowserPush(item);
+                                showToast(`New consultation request from ${item.studentName || item.studentEmail || 'a student'}.`, 'info');
+                            }
+                        });
+                    }
+                    consultationsLoaded = true;
+                }
+
+                renderConsultations();
+            };
+
+            if (!facultyName && !facultyEmail) {
+                consultationsLoaded = true;
+                renderConsultations();
+                return;
             }
+
+            if (facultyName) {
+                activeListenerUnsubs.push(onSnapshot(query(colRef, where("facultyName", "==", facultyName)), (snap) => {
+                    nameReady = true;
+                    nameMap.clear();
+                    snap.forEach(d => nameMap.set(d.id, { id: d.id, ...d.data() }));
+                    syncMap();
+                }, (err) => {
+                    nameReady = true;
+                    console.warn("facultyName snapshot notice:", err);
+                    syncMap();
+                }));
+            }
+
+            if (facultyEmail) {
+                activeListenerUnsubs.push(onSnapshot(query(colRef, where("facultyEmail", "==", facultyEmail)), (snap) => {
+                    emailReady = true;
+                    emailMap.clear();
+                    snap.forEach(d => emailMap.set(d.id, { id: d.id, ...d.data() }));
+                    syncMap();
+                }, (err) => {
+                    emailReady = true;
+                    console.warn("facultyEmail snapshot notice:", err);
+                    syncMap();
+                }));
+            }
+        }
+
+        async function performLogout() {
             try {
                 await signOut(auth);
             } catch (err) {
@@ -636,7 +898,44 @@
                 'cs_sync_avatar'
             ].forEach((key) => localStorage.removeItem(key));
             window.location.replace('index.html');
+        }
+
+        document.getElementById('logoutBtn')?.addEventListener('click', async (e) => {
+            e.preventDefault();
+            await performLogout();
         });
+
+        document.getElementById('mobileDrawerLogoutBtn')?.addEventListener('click', async () => {
+            await performLogout();
+        });
+
+        onAuthStateChanged(auth, (fbUser) => {
+            startFacultyConsultationsListener(fbUser);
+        });
+        startFacultyConsultationsListener(auth.currentUser);
+        window.addEventListener('cssync:auth-ready', () => startFacultyConsultationsListener(auth.currentUser));
+    </script>
+
+    <!-- Global Theme Script -->
+    <script>
+        function applyPortalTheme() {
+            const currentTheme = localStorage.getItem('cs_sync_theme') || 'device';
+            const isDark = currentTheme === 'dark' || (currentTheme === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+            document.querySelectorAll('.mobile-only-header, .mobile-bottom-nav, .mobile-drawer-panel').forEach(el => {
+                el.style.background = isDark ? '#1e1e1e' : '#ffffff';
+                el.style.color = isDark ? '#f1f3f5' : '#111111';
+                el.style.borderColor = isDark ? '#333' : '#e5e7eb';
+            });
+
+            document.querySelectorAll('.mobile-quote-banner').forEach(banner => {
+                banner.style.background = isDark ? '#2a1618' : '#fceeee';
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', applyPortalTheme);
+        window.addEventListener('cssync:auth-ready', applyPortalTheme);
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyPortalTheme);
     </script>
 </body>
 </html>

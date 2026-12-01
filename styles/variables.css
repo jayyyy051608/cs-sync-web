@@ -1,7 +1,7 @@
 :root {
     --up-maroon: #800000;
     --up-maroon-dark: #600000;
-    --bg-color: #f4f6f9;
+    --bg-color: #faf8f5;
     --card-bg: #ffffff;
     --text-main: #333333;
     --text-muted: #666666;
@@ -9,5 +9,5 @@
     --green-text: #155724;
     --pink-accent: #f8d7da;
     --pink-text: #721c24;
-    --border-color: #e0e0e0;
+    --border-color: #e6dfd7;
 }

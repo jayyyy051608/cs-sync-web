@@ -12,15 +12,37 @@ body {
     line-height: 1.45;
 }
 
-/* Top Navigation Bar */
-.top-navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+/* Mobile-Only Elements Hidden on Desktop */
+.mobile-only-header,
+.mobile-quote-banner,
+.mobile-bottom-nav,
+.mobile-drawer-backdrop {
+    display: none;
+}
+
+/* Top Navigation Bar (supports both .top-navbar and inline <header> layouts) */
+.top-navbar,
+body > header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 24px !important;
     background-color: var(--card-bg);
-    padding: 12px 28px;
+    padding: 12px 32px !important;
     border-bottom: 1px solid var(--border-color);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+body > header > div:first-child {
+    display: flex !important;
+    align-items: center !important;
+    gap: 32px !important;
+    flex: 1 1 auto !important;
+    min-width: 0;
+}
+
+body > header > div:first-child > a:first-child {
+    flex: 0 0 auto;
 }
 
 .nav-left {
@@ -44,33 +66,66 @@ body {
     color: var(--up-maroon);
 }
 
-.nav-center {
-    display: flex;
+/* Navigation links styled as clean rectangle boxes with comfortable spacing */
+.nav-center,
+body > header nav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 1 auto !important;
+    max-width: none !important;
+    gap: 18px !important;
+    flex-wrap: wrap;
+}
+
+body > header nav a {
+    display: inline-flex;
     align-items: center;
-    gap: 16px;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 16px !important;
+    font-weight: 500;
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background-color: #faf8f5;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+body > header nav a i {
+    font-size: 16px;
+}
+
+body > header nav a:hover {
+    color: var(--up-maroon) !important;
+    background-color: rgba(123, 17, 19, 0.07);
+    border-color: rgba(123, 17, 19, 0.18);
 }
 
 .nav-item {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     text-decoration: none;
     color: var(--text-muted);
-    font-size: 12px;
-    gap: 6px;
-    padding: 8px 14px;
+    font-size: 15px;
+    gap: 8px;
+    padding: 9px 18px;
     border-radius: 8px;
-    transition: color 0.2s, background-color 0.2s;
+    border: 1px solid transparent;
+    background-color: #faf8f5;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
 }
 
 .nav-item .icon {
-    font-size: 18px;
+    font-size: 16px;
 }
 
 .nav-item.active,
 .nav-item:hover {
     color: var(--up-maroon);
-    background-color: rgba(123, 17, 19, 0.06);
+    background-color: rgba(123, 17, 19, 0.08);
+    border-color: rgba(123, 17, 19, 0.2);
     font-weight: 600;
 }
 
@@ -78,6 +133,35 @@ body {
     display: flex;
     align-items: center;
     gap: 20px;
+}
+
+/* Header Quote Slot (toggles with notification bell when unread count is 0) */
+.header-dynamic-slot {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 420px;
+    min-width: 0;
+}
+
+.header-quote-text {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.header-quote-text:hover {
+    color: var(--up-maroon);
+    border-color: rgba(123, 17, 19, 0.25);
 }
 
 .notification-icon,
@@ -443,6 +527,12 @@ body {
 }
 
 /* Automatic Small-Screen Adaptation */
+@media (max-width: 1100px) {
+    .header-dynamic-slot {
+        display: none;
+    }
+}
+
 @media (max-width: 900px) {
     .dashboard-container,
     .overlap-container,
@@ -454,39 +544,360 @@ body {
 }
 
 @media (max-width: 768px) {
-    .top-navbar {
-        flex-wrap: wrap;
+    /* Swap Desktop Header for Clean Mobile Top Bar + Bottom Nav */
+    .top-navbar,
+    body > header:first-of-type {
+        display: none !important;
+    }
+
+    body.dashboard-body {
+        background-color: #f6f6f6 !important;
+        padding-bottom: 84px !important;
+    }
+
+    /* 1. Mobile Sticky Top Bar (Hamburger + Page Title | Bell + User Icon) */
+    .mobile-only-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        background: #ffffff;
+        border-top: 4px solid var(--up-maroon, #7b1113);
+        border-bottom: 1px solid #e5e7eb;
+        padding: 12px 16px;
+        position: sticky;
+        top: 0;
+        z-index: 1050;
+    }
+
+    .mobile-header-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .mobile-menu-btn {
+        background: none;
+        border: none;
+        font-size: 20px;
+        color: #111111;
+        padding: 4px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mobile-page-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #111111;
+        margin: 0;
+    }
+
+    .mobile-header-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .mobile-icon-btn {
+        background: none;
+        border: none;
+        color: #111111;
+        font-size: 19px;
+        position: relative;
+        cursor: pointer;
+        padding: 4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+
+    .mobile-notif-dot {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background-color: #111111;
+    }
+
+    /* Mobile Side Drawer for Settings / Profile / Help / Logout */
+    .mobile-drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 1200;
+    }
+
+    .mobile-drawer-backdrop.open {
+        display: block;
+    }
+
+    .mobile-drawer-panel {
+        width: 260px;
+        max-width: 80vw;
+        height: 100%;
+        background: #ffffff;
+        padding: 20px 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .mobile-drawer-links {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 16px;
+    }
+
+    .mobile-drawer-links a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 12px;
+        border-radius: 8px;
+        color: #212529;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .mobile-drawer-links a:hover {
+        background: #f8f9fa;
+        color: var(--up-maroon, #7b1113);
+    }
+
+    /* 2. Soft Coral/Blush Quote Hero Banner */
+    .mobile-quote-banner {
+        display: block !important;
+        margin: 14px 16px 6px 16px;
+        padding: 16px 18px;
+        background-color: #f4c6c6;
+        border-radius: 12px;
+        cursor: pointer;
+    }
+
+    .mobile-quote-title {
+        margin: 0 0 6px 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: #1a1a1a;
+        line-height: 1.3;
+    }
+
+    .mobile-quote-highlight {
+        color: #198754;
+    }
+
+    .mobile-quote-subtext {
+        margin: 0;
+        font-size: 11.5px;
+        line-height: 1.4;
+        color: #495057;
+    }
+
+    /* 3. Single-Column Mobile Section Layout (Your Schedule first, Upcoming Consultations second) */
+    .dashboard-container {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 18px !important;
+        margin: 12px auto !important;
+        padding: 0 16px !important;
+    }
+
+    .dashboard-container .schedule-section {
+        order: 1;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .dashboard-container .consultations-section {
+        order: 2;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .mobile-section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+    .mobile-section-header h2 {
+        font-size: 17px !important;
+        font-weight: 700 !important;
+        color: #111111 !important;
+        margin: 0 !important;
+    }
+
+    .mobile-section-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #111111;
+        text-decoration: none;
+    }
+
+    /* Timeline Schedule Card (21 OCT + Vertical Track + Open Window Pill) */
+    .mobile-timeline-card {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 16px;
+    }
+
+    .mobile-date-badge {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #f4c6c6;
+        color: #111111;
+        border-radius: 10px;
+        padding: 4px 10px;
+        margin-bottom: 12px;
+        line-height: 1.15;
+    }
+
+    .mobile-date-badge .day-num {
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+    .mobile-date-badge .month-lbl {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+    }
+
+    .mobile-timeline-track {
+        position: relative;
+        padding-left: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .mobile-timeline-track::before {
+        content: "";
+        position: absolute;
+        left: 11px;
+        top: 6px;
+        bottom: 6px;
+        width: 2.5px;
+        background: #111111;
+    }
+
+    .mobile-timeline-row {
+        display: flex;
+        align-items: center;
         gap: 10px;
-        padding: 10px 16px;
+        position: relative;
     }
 
-    .nav-center {
-        order: 3;
-        width: 100%;
-        justify-content: space-around;
-        gap: 4px;
-        padding-top: 8px;
-        border-top: 1px solid var(--border-color);
+    .mobile-timeline-dot {
+        position: absolute;
+        left: -18px;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        border: 1.5px solid #111111;
     }
 
-    .nav-item {
-        padding: 6px 8px;
+    .mobile-timeline-dot.busy-dot {
+        background-color: #dc3545;
+    }
+
+    .mobile-timeline-dot.free-dot {
+        background-color: #7ac943;
+    }
+
+    .mobile-timeline-time {
+        width: 62px;
+        flex-shrink: 0;
         font-size: 11px;
-        gap: 4px;
+        font-weight: 600;
+        color: #212529;
     }
 
-    .nav-right {
-        gap: 10px;
+    .mobile-timeline-pill {
+        flex: 1;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background-color: #fdf2f2;
+    }
+
+    .mobile-timeline-pill.open-window {
+        background-color: #a7f3d0;
+    }
+
+    .mobile-timeline-pill strong {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #111111;
+    }
+
+    .mobile-timeline-pill span {
+        display: block;
+        font-size: 10.5px;
+        color: #374151;
+    }
+
+    /* Mobile Upcoming Consultations Row (Avatar Circle + Rounded Detail Card) */
+    .mobile-consult-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .mobile-consult-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 2px solid #111111;
+        background: #ffffff;
+        color: #111111;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .mobile-consult-box {
+        flex: 1;
+        min-height: 54px;
+        background: #ffffff;
+        border: 1.5px solid #4b5563;
+        border-radius: 14px;
+        padding: 10px 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
     }
 
     .directory-container,
-    .consultations-section,
-    .schedule-section,
     .overlap-sidebar,
     .overlap-matrix-main,
     .calendar-matrix-main {
         padding: 16px;
-        margin: 16px auto;
+        margin: 12px auto;
     }
 
     .faculty-grid {
@@ -497,5 +908,40 @@ body {
     .modal-card {
         width: 100%;
         padding: 20px;
+    }
+
+    /* 4. Fixed Bottom Navigation Bar (Home, Overlap, Faculty, Calendar) */
+    .mobile-bottom-nav {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-top: 1px solid #e5e7eb;
+        padding: 8px 4px 10px 4px;
+        z-index: 1100;
+    }
+
+    .mobile-bottom-nav a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        text-decoration: none;
+        color: #4b5563;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .mobile-bottom-nav a i {
+        font-size: 19px;
+    }
+
+    .mobile-bottom-nav a.active {
+        color: #111111;
+        font-weight: 700;
     }
 }

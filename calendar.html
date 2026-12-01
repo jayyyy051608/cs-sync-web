@@ -122,9 +122,90 @@
         .picker-day-btn.today-ring {
             border: 1px solid var(--up-maroon, #7b1113);
         }
+        .cal-mobile-preview {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .cal-fab {
+                right: 18px;
+                bottom: 84px;
+                width: 48px;
+                height: 48px;
+                border-radius: 14px;
+            }
+            .cal-mobile-preview {
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+                margin-top: 18px;
+            }
+            .cal-mobile-card-shell {
+                background: #ffffff;
+                border: 1px solid #e5e7eb;
+                border-radius: 16px;
+                padding: 16px;
+            }
+        }
     </style>
 </head>
 <body class="dashboard-body" style="background: var(--bg-color, #f4f6f8); margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+
+    <!-- Mobile Sticky Top Bar (<= 768px) -->
+    <div class="mobile-only-header">
+        <div class="mobile-header-left">
+            <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <h1 class="mobile-page-title">Calendar</h1>
+        </div>
+        <div class="mobile-header-right">
+            <button type="button" id="mobileNotifBtn" class="mobile-icon-btn" aria-label="Notifications">
+                <i class="fa-regular fa-bell"></i>
+                <span id="mobileNotifDot" class="mobile-notif-dot" style="display: none;"></span>
+            </button>
+            <a href="profile.html" class="mobile-icon-btn" aria-label="My Profile" style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #111111; font-size: 14px;">
+                <i class="fa-regular fa-user"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer (<= 768px) -->
+    <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop">
+        <div class="mobile-drawer-panel" onclick="event.stopPropagation()">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
+                        <strong style="color: var(--up-maroon, #7b1113); font-size: 16px;">CS-Sync</strong>
+                    </div>
+                    <button type="button" id="closeMobileDrawerBtn" style="background: none; border: none; font-size: 20px; color: #495057; cursor: pointer;">&times;</button>
+                </div>
+                <div class="mobile-drawer-links">
+                    <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+                    <a href="overlap.html"><i class="fa-solid fa-users"></i> Overlap</a>
+                    <a href="faculty.html"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
+                    <a href="calendar.html"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                    <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 6px 0;">
+                    <a href="profile.html"><i class="fa-regular fa-user"></i> My Profile</a>
+                    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help & Support</a>
+                </div>
+            </div>
+            <button type="button" id="mobileDrawerLogoutBtn" style="width: 100%; padding: 10px; background: #fff5f5; color: #dc3545; border: 1px solid #f1aeb5; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <i class="fa-solid fa-right-from-bracket"></i> Log Out
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Soft Coral/Blush Quote Banner (<= 768px) -->
+    <section id="mobileQuoteBanner" class="mobile-quote-banner" title="Tap for another quote">
+        <p class="mobile-quote-title">
+            Make time for <span id="mobileQuoteHighlight" class="mobile-quote-highlight">good questions.</span>
+        </p>
+        <p id="mobileQuoteSubtext" class="mobile-quote-subtext">
+            Your calendar is full, but your best work happens when the right people have a little room.
+        </p>
+    </section>
 
     <!-- In-Page Toast Container -->
     <div id="toastContainer" style="position: fixed; top: 76px; right: 24px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; max-width: 360px; pointer-events: none;"></div>
@@ -144,27 +225,31 @@
             </nav>
         </div>
 
-        <!-- Right Side Icons & Profile Dropdown -->
+        <!-- Right Side Quote/Bell Slot & Profile Dropdown -->
         <div style="display: flex; align-items: center; gap: 20px; position: relative;">
 
-            <!-- Notification Bell Icon -->
-            <div style="position: relative;">
-                <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; position: relative;">
-                    <i class="fa-regular fa-bell"></i>
-                    <span id="notifBadge" style="position: absolute; top: -4px; right: -4px; background: #dc3545; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
-                </button>
+            <!-- Rotating Quote (when 0 notifications) / Notification Bell (when notifications exist) -->
+            <div id="headerDynamicSlot" class="header-dynamic-slot">
+                <span id="headerQuoteText" class="header-quote-text" title="Click for another quote"></span>
 
-                <!-- Notifications Dropdown Center -->
-                <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 340px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 16px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; gap: 8px;">
-                        <h4 style="margin: 0; font-size: 14px; color: var(--up-maroon);">Notifications & Invites</h4>
-                        <div style="display: flex; align-items: center; gap: 10px;">
-                            <button type="button" id="enablePushCalBtn" style="background: #fff8e7; color: #664d03; border: 1px solid #ffecb5; border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: 600; cursor: pointer;">Enable Push</button>
-                            <span style="font-size: 11px; color: var(--text-muted); cursor: pointer;" id="clearAllNotifs">Clear all</span>
+                <div style="position: relative;">
+                    <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; position: relative;">
+                        <i class="fa-regular fa-bell"></i>
+                        <span id="notifBadge" style="position: absolute; top: -4px; right: -4px; background: #dc3545; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
+                    </button>
+
+                    <!-- Notifications Dropdown Center -->
+                    <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 340px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; gap: 8px;">
+                            <h4 style="margin: 0; font-size: 14px; color: var(--up-maroon);">Notifications & Invites</h4>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <button type="button" id="enablePushCalBtn" style="background: #fff8e7; color: #664d03; border: 1px solid #ffecb5; border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: 600; cursor: pointer;">Enable Push</button>
+                                <span style="font-size: 11px; color: var(--text-muted); cursor: pointer;" id="clearAllNotifs">Clear all</span>
+                            </div>
                         </div>
-                    </div>
-                    <div id="notifListBody" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
-                        <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">No new notifications.</p>
+                        <div id="notifListBody" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+                            <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">No new notifications.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -248,7 +333,54 @@
                 </div>
             </div>
         </div>
+
+        <!-- Mobile Wireframe Schedule & Upcoming Consultations Cards (<= 768px) -->
+        <div id="mobileCalendarCards" class="cal-mobile-preview">
+            <div>
+                <div class="mobile-section-header">
+                    <h2>Your Schedule</h2>
+                    <button type="button" id="mobileOpenDayBtn" class="mobile-section-link" style="background: none; border: none; cursor: pointer; padding: 0;">
+                        Open Calendar <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="cal-mobile-card-shell">
+                    <div class="mobile-date-badge">
+                        <span id="mobileDateDay" class="day-num">21</span>
+                        <span id="mobileDateMonth" class="month-lbl">OCT</span>
+                    </div>
+                    <div id="mobileTimelineList" class="mobile-timeline-track"></div>
+                </div>
+            </div>
+
+            <div>
+                <div class="mobile-section-header">
+                    <h2>Upcoming Consultations</h2>
+                    <a href="faculty.html" class="mobile-section-link">See all <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div id="mobileConsultList" style="display: flex; flex-direction: column; gap: 12px;"></div>
+            </div>
+        </div>
     </main>
+
+    <!-- Mobile Fixed Bottom Navigation Bar (<= 768px) -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <a href="dashboard.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="overlap.html">
+            <i class="fa-solid fa-users"></i>
+            <span>Overlap</span>
+        </a>
+        <a href="faculty.html">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Faculty</span>
+        </a>
+        <a href="calendar.html" class="active">
+            <i class="fa-regular fa-calendar"></i>
+            <span>Calendar</span>
+        </a>
+    </nav>
 
     <!-- Floating "+" Action Button -->
     <button id="addEventBtn" type="button" class="cal-fab" title="Add Schedule Block">
@@ -429,6 +561,161 @@
         let calendarInitialized = false;
         let activeSessionKey = '';
         const DEFAULT_BLOCK_MINUTES = 60;
+
+        // Rotating header & mobile banner quote state
+        const HEADER_QUOTES = [
+            { highlight: "good questions.", sub: "Your calendar is full, but your best work happens when the right people have a little room." },
+            { highlight: "big momentum.", sub: "Small overlaps build real progress when teammates coordinate early." },
+            { highlight: "deep work.", sub: "Clear schedules leave room for focused problem-solving without last-minute cramming." },
+            { highlight: "shared clarity.", sub: "Good coordination beats last-minute cramming across classes and group work." },
+            { highlight: "focus blocks.", sub: "Protect your study windows like scheduled class hours." }
+        ];
+        let headerQuoteIndex = 0;
+        let headerQuoteTimer = null;
+
+        function getNextHeaderQuote() {
+            const entry = HEADER_QUOTES[headerQuoteIndex % HEADER_QUOTES.length];
+            headerQuoteIndex += 1;
+            return entry;
+        }
+
+        function applyQuoteText(entry) {
+            const quoteEl = document.getElementById("headerQuoteText");
+            if (quoteEl) {
+                quoteEl.textContent = `"Make time for ${entry.highlight}"`;
+            }
+            const mobileHighlight = document.getElementById("mobileQuoteHighlight");
+            const mobileSubtext = document.getElementById("mobileQuoteSubtext");
+            if (mobileHighlight) mobileHighlight.textContent = entry.highlight;
+            if (mobileSubtext) mobileSubtext.textContent = entry.sub;
+        }
+
+        function syncHeaderBellAndQuote(unreadCount = cloudNotifications.length) {
+            const notifBtn = document.getElementById("notifBtn");
+            const quoteEl = document.getElementById("headerQuoteText");
+            const mobileDot = document.getElementById("mobileNotifDot");
+            const hasNotifs = Number(unreadCount) > 0;
+
+            if (mobileDot) {
+                mobileDot.style.display = hasNotifs ? "block" : "none";
+            }
+
+            if (!notifBtn || !quoteEl) return;
+
+            if (hasNotifs) {
+                notifBtn.style.display = "inline-flex";
+                quoteEl.style.display = "none";
+                if (headerQuoteTimer) {
+                    clearInterval(headerQuoteTimer);
+                    headerQuoteTimer = null;
+                }
+            } else {
+                notifBtn.style.display = "none";
+                quoteEl.style.display = "inline-block";
+                if (!quoteEl.textContent) {
+                    applyQuoteText(getNextHeaderQuote());
+                }
+                if (!headerQuoteTimer) {
+                    headerQuoteTimer = setInterval(() => {
+                        applyQuoteText(getNextHeaderQuote());
+                    }, 12000);
+                }
+            }
+        }
+
+        window.syncHeaderBellAndQuote = syncHeaderBellAndQuote;
+
+        document.getElementById("headerQuoteText")?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            applyQuoteText(getNextHeaderQuote());
+        });
+
+        document.getElementById("mobileQuoteBanner")?.addEventListener("click", () => {
+            applyQuoteText(getNextHeaderQuote());
+        });
+
+        function renderMobileWireframeCards(customItems) {
+            const dayNumEl = document.getElementById('mobileDateDay');
+            const monthLblEl = document.getElementById('mobileDateMonth');
+            const timelineEl = document.getElementById('mobileTimelineList');
+            const consultEl = document.getElementById('mobileConsultList');
+            if (!timelineEl || !consultEl) return;
+
+            if (dayNumEl) dayNumEl.textContent = String(focusedDate.getDate());
+            if (monthLblEl) monthLblEl.textContent = focusedDate.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+
+            const weekdaysShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const dayShort = weekdaysShort[focusedDate.getDay()];
+            const dayItems = customItems
+                .filter(item => normalizeDayShort(item.day) === dayShort)
+                .sort((a, b) => (parseScheduleItemRange(a)?.start ?? 0) - (parseScheduleItemRange(b)?.start ?? 0));
+
+            if (dayItems.length === 0) {
+                timelineEl.innerHTML = `
+                    <div class="mobile-timeline-row">
+                        <span class="mobile-timeline-dot free-dot"></span>
+                        <span class="mobile-timeline-time">All Day</span>
+                        <div class="mobile-timeline-pill open-window">
+                            <strong>Open Window</strong>
+                            <span>Everyone is available</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                const rows = [];
+                dayItems.forEach((item, idx) => {
+                    const range = parseScheduleItemRange(item);
+                    const startLabel = range ? formatCompactHour(range.start) : (item.time || '');
+                    rows.push(`
+                        <div class="mobile-timeline-row">
+                            <span class="mobile-timeline-dot busy-dot"></span>
+                            <span class="mobile-timeline-time">${escapeHtml(startLabel)}</span>
+                            <div class="mobile-timeline-pill">
+                                <strong>${escapeHtml(item.title)}</strong>
+                                <span>${escapeHtml(item.location || item.notes || 'Scheduled block')}</span>
+                            </div>
+                        </div>
+                    `);
+                    const nextItem = dayItems[idx + 1];
+                    const nextRange = nextItem ? parseScheduleItemRange(nextItem) : null;
+                    if (range && nextRange && nextRange.start - range.end >= 30) {
+                        rows.push(`
+                            <div class="mobile-timeline-row">
+                                <span class="mobile-timeline-dot free-dot"></span>
+                                <span class="mobile-timeline-time">${escapeHtml(formatCompactHour(range.end))}</span>
+                                <div class="mobile-timeline-pill open-window">
+                                    <strong>Open Window</strong>
+                                    <span>Everyone is available</span>
+                                </div>
+                            </div>
+                        `);
+                    }
+                });
+                timelineEl.innerHTML = rows.join('');
+            }
+
+            const consultSource = acceptedConsultations.length > 0
+                ? acceptedConsultations.slice(0, 2)
+                : [{}, {}];
+
+            consultEl.innerHTML = consultSource.map((c) => {
+                const hasData = Boolean(c && c.title);
+                return `
+                    <div class="mobile-consult-row">
+                        <div class="mobile-consult-avatar">
+                            <i class="fa-regular fa-user"></i>
+                        </div>
+                        <div class="mobile-consult-box">
+                            ${hasData
+                                ? `<strong style="font-size: 12.5px; color: #111111;">${escapeHtml(c.title)}</strong>
+                                   <span style="font-size: 11px; color: #4b5563;">${escapeHtml(c.day || '')} • ${escapeHtml(formatRangeCompact(c))}${c.location ? ` • ${escapeHtml(c.location)}` : ''}</span>`
+                                : ''
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
 
         function escapeHtml(value = '') {
             return String(value)
@@ -975,6 +1262,7 @@
         function renderCalendarNotifications() {
             const listBody = document.getElementById('notifListBody');
             const badge = document.getElementById('notifBadge');
+            syncHeaderBellAndQuote(cloudNotifications.length);
             if (!listBody || !badge) return;
 
             badge.textContent = String(cloudNotifications.length);
@@ -1080,13 +1368,19 @@
 
         function subscribeToCalendarNotificationsLive() {
             const docId = getUserDocId();
-            if (!docId) return () => {};
+            if (!docId) {
+                syncHeaderBellAndQuote(0);
+                return () => {};
+            }
             const userRef = doc(db, "users", docId);
             seenCalNotifIds = new Set();
             hasInitialCalNotifSnap = false;
 
             return onSnapshot(userRef, (snap) => {
-                if (!snap.exists()) return;
+                if (!snap.exists()) {
+                    syncHeaderBellAndQuote(0);
+                    return;
+                }
                 const data = snap.data() || {};
                 if (Array.isArray(data.notifications)) {
                     if (!hasInitialCalNotifSnap) {
@@ -1106,9 +1400,13 @@
                     }
                     cloudNotifications = data.notifications;
                     renderCalendarNotifications();
+                } else {
+                    cloudNotifications = [];
+                    renderCalendarNotifications();
                 }
             }, (err) => {
                 console.warn("Calendar notifications listener error:", err);
+                syncHeaderBellAndQuote(cloudNotifications.length);
             });
         }
 
@@ -1443,6 +1741,7 @@
             const nextKey = `${session.email}|${session.uid}|${session.name}`;
             syncHeaderIdentity(fbUser);
             syncCalPushButton();
+            syncHeaderBellAndQuote(cloudNotifications.length);
 
             if (!session.email && !session.uid && !session.name) {
                 return;
@@ -1478,6 +1777,7 @@
             void initializeCalendarSession(fbUser);
         });
         window.addEventListener('DOMContentLoaded', () => {
+            syncHeaderBellAndQuote(cloudNotifications.length);
             void initializeCalendarSession(auth.currentUser);
         });
         window.addEventListener('cssync:auth-ready', () => {
@@ -1810,6 +2110,8 @@
 
                 container.innerHTML = `${headerHtml}<div style="display: grid; grid-template-columns: repeat(7, 1fr);">${cells.join('')}</div>`;
             }
+
+            renderMobileWireframeCards(customItems);
         };
 
         function updateViewButtonsUI(activeView) {
@@ -1828,6 +2130,12 @@
                 updateViewButtonsUI(viewType);
                 renderCalendarView(viewType);
             });
+        });
+
+        document.getElementById('mobileOpenDayBtn')?.addEventListener('click', () => {
+            currentView = 'day';
+            updateViewButtonsUI('day');
+            renderCalendarView('day');
         });
 
         document.getElementById('todayJumpBtn')?.addEventListener('click', () => {
@@ -2131,6 +2439,7 @@
         cancelOcrBtn.onclick = () => ocrReviewModal.style.display = 'none';
 
         const notifBtn = document.getElementById('notifBtn');
+        const mobileNotifBtn = document.getElementById('mobileNotifBtn');
         const notifDropdown = document.getElementById('notifDropdown');
         const profileTrigger = document.getElementById('profileTrigger');
         const profileDropdown = document.getElementById('profileDropdown');
@@ -2139,6 +2448,28 @@
             e.stopPropagation();
             notifDropdown.style.display = notifDropdown.style.display === 'block' ? 'none' : 'block';
             profileDropdown.style.display = 'none';
+        });
+
+        mobileNotifBtn?.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (!notifDropdown) return;
+            notifDropdown.style.position = 'fixed';
+            notifDropdown.style.top = '58px';
+            notifDropdown.style.right = '16px';
+            notifDropdown.style.display = notifDropdown.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Mobile Drawer Controls
+        const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobileDrawerBackdrop?.classList.add('open');
+        });
+        document.getElementById('closeMobileDrawerBtn')?.addEventListener('click', () => {
+            mobileDrawerBackdrop?.classList.remove('open');
+        });
+        mobileDrawerBackdrop?.addEventListener('click', () => {
+            mobileDrawerBackdrop.classList.remove('open');
         });
 
         profileTrigger.addEventListener('click', function(e) {
@@ -2156,8 +2487,7 @@
             await window.clearAllCalendarNotifications();
         });
 
-        document.getElementById('logoutBtn').addEventListener('click', async function(e) {
-            e.preventDefault();
+        async function performLogout() {
             const activeScheduleKey = getActiveScheduleStorageKey();
             try {
                 await signOut(auth);
@@ -2177,6 +2507,15 @@
                 'cs_sync_avatar'
             ].forEach((key) => localStorage.removeItem(key));
             window.location.replace('index.html');
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', async function(e) {
+            e.preventDefault();
+            await performLogout();
+        });
+
+        document.getElementById('mobileDrawerLogoutBtn')?.addEventListener('click', async function() {
+            await performLogout();
         });
 
         const modal = document.getElementById('eventModal');

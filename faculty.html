@@ -8,8 +8,176 @@
     <link rel="stylesheet" href="styles/variables.css">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .header-dynamic-slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            min-height: 32px;
+        }
+        .header-quote-text {
+            font-size: 12px;
+            font-style: italic;
+            color: var(--text-muted, #6c757d);
+            max-width: 340px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            user-select: none;
+        }
+        .header-quote-text:hover {
+            color: var(--up-maroon, #7b1113);
+        }
+        .mobile-fac-view-btn {
+            display: none;
+        }
+        .mobile-fac-subline {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .fac-main-container {
+                margin: 12px auto 0 auto !important;
+                padding: 0 16px !important;
+            }
+            .fac-desktop-heading {
+                display: none !important;
+            }
+            .fac-search-input {
+                border-radius: 999px !important;
+                padding: 10px 16px !important;
+                font-size: 13px !important;
+                border-color: #d1d5db !important;
+            }
+            .fac-filter-select {
+                border-radius: 999px !important;
+                padding: 8px 14px !important;
+                font-size: 12px !important;
+                border-color: #d1d5db !important;
+            }
+            .available-toggle-btn {
+                border-radius: 999px !important;
+                padding: 8px 14px !important;
+                font-size: 12px !important;
+            }
+            .faculty-grid {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 12px !important;
+            }
+            .faculty-card {
+                border-radius: 16px !important;
+                padding: 14px 16px !important;
+                display: flex !important;
+                align-items: center !important;
+                justify-content: space-between !important;
+                gap: 12px !important;
+            }
+            .faculty-card-left {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-width: 0;
+                flex: 1;
+            }
+            .faculty-card .status-badge,
+            .faculty-card .faculty-title,
+            .faculty-card .faculty-courses {
+                display: none !important;
+            }
+            .mobile-fac-subline {
+                display: block !important;
+                font-size: 11px;
+                color: #6b7280;
+                margin-top: 2px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .mobile-fac-view-btn {
+                display: inline-flex !important;
+                align-items: center;
+                justify-content: center;
+                padding: 7px 14px;
+                background: #f3f4f6;
+                color: #111111;
+                border: none;
+                border-radius: 999px;
+                font-size: 12px;
+                font-weight: 600;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+            .fac-bookings-card {
+                border-radius: 16px !important;
+                margin-top: 18px !important;
+            }
+            .slot-container {
+                margin: 12px auto 0 auto !important;
+                padding: 16px !important;
+                border-radius: 16px !important;
+            }
+        }
+    </style>
 </head>
 <body class="dashboard-body" style="background: var(--bg-color, #f4f6f8); margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+
+    <!-- Mobile Sticky Top Bar (<= 768px) -->
+    <div class="mobile-only-header">
+        <div class="mobile-header-left">
+            <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <h1 class="mobile-page-title">Faculty</h1>
+        </div>
+        <div class="mobile-header-right">
+            <button type="button" id="mobileNotifBtn" class="mobile-icon-btn" aria-label="Notifications">
+                <i class="fa-regular fa-bell"></i>
+                <span id="mobileNotifDot" class="mobile-notif-dot" style="display: none;"></span>
+            </button>
+            <a href="profile.html" class="mobile-icon-btn" aria-label="My Profile" style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #111111; font-size: 14px;">
+                <i class="fa-regular fa-user"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer (<= 768px) -->
+    <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop">
+        <div class="mobile-drawer-panel" onclick="event.stopPropagation()">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
+                        <strong style="color: var(--up-maroon, #7b1113); font-size: 16px;">CS-Sync</strong>
+                    </div>
+                    <button type="button" id="closeMobileDrawerBtn" style="background: none; border: none; font-size: 20px; color: #495057; cursor: pointer;">&times;</button>
+                </div>
+                <div class="mobile-drawer-links">
+                    <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+                    <a href="overlap.html"><i class="fa-solid fa-users"></i> Overlap</a>
+                    <a href="faculty.html"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
+                    <a href="calendar.html"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                    <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 6px 0;">
+                    <a href="profile.html"><i class="fa-regular fa-user"></i> My Profile</a>
+                    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help & Support</a>
+                </div>
+            </div>
+            <button type="button" id="mobileDrawerLogoutBtn" style="width: 100%; padding: 10px; background: #fff5f5; color: #dc3545; border: 1px solid #f1aeb5; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <i class="fa-solid fa-right-from-bracket"></i> Log Out
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Soft Coral/Blush Quote Banner (<= 768px) -->
+    <section id="mobileQuoteBanner" class="mobile-quote-banner" title="Tap for another quote">
+        <p class="mobile-quote-title">
+            Make time for <span id="mobileQuoteHighlight" class="mobile-quote-highlight">good questions.</span>
+        </p>
+        <p id="mobileQuoteSubtext" class="mobile-quote-subtext">
+            Your calendar is full, but your best work happens when the right people have a little room.
+        </p>
+    </section>
 
     <!-- In-Page Toast Container -->
     <div id="toastContainer" style="position: fixed; top: 76px; right: 24px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; max-width: 360px; pointer-events: none;"></div>
@@ -29,24 +197,28 @@
             </nav>
         </div>
 
-        <!-- Right Side Icons & Profile Dropdown -->
+        <!-- Right Side Quote/Bell Slot & Profile Dropdown -->
         <div style="display: flex; align-items: center; gap: 20px; position: relative;">
 
-            <!-- Notification Bell Icon -->
-            <div style="position: relative;">
-                <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; position: relative;">
-                    <i class="fa-regular fa-bell"></i>
-                    <span id="notifBadge" style="position: absolute; top: -4px; right: -4px; background: #dc3545; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
-                </button>
+            <!-- Dynamic Quote / Notification Bell Slot -->
+            <div id="headerDynamicSlot" class="header-dynamic-slot">
+                <span id="headerQuoteText" class="header-quote-text" title="Click for another quote"></span>
 
-                <!-- Notifications Dropdown Center -->
-                <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 340px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 16px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
-                        <h4 style="margin: 0; font-size: 14px; color: var(--up-maroon);">Notifications & Consultations</h4>
-                        <span style="font-size: 11px; color: var(--text-muted); cursor: pointer;" id="clearAllNotifs">Clear all</span>
-                    </div>
-                    <div id="notifListBody" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
-                        <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">Loading notifications...</p>
+                <div style="position: relative;">
+                    <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; position: relative; display: none; align-items: center; justify-content: center;">
+                        <i class="fa-regular fa-bell"></i>
+                        <span id="notifBadge" style="position: absolute; top: -4px; right: -4px; background: #dc3545; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
+                    </button>
+
+                    <!-- Notifications Dropdown Center -->
+                    <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 340px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                            <h4 style="margin: 0; font-size: 14px; color: var(--up-maroon);">Notifications & Consultations</h4>
+                            <span style="font-size: 11px; color: var(--text-muted); cursor: pointer;" id="clearAllNotifs">Clear all</span>
+                        </div>
+                        <div id="notifListBody" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+                            <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">Loading notifications...</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -84,7 +256,7 @@
     </header>
 
     <!-- Faculty Live Consultation Queue View (Shown for Faculty Accounts) -->
-    <div id="facultyQueueView" style="display: none; max-width: 1000px; margin: 32px auto; padding: 0 16px;">
+    <div id="facultyQueueView" class="fac-main-container" style="display: none; max-width: 1000px; margin: 32px auto; padding: 0 16px;">
         <div style="background: white; padding: 24px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 20px;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
                 <div>
@@ -103,12 +275,12 @@
     </div>
 
     <!-- Main Faculty Directory View (Shown for Student Accounts) -->
-    <div id="directoryView" class="directory-container" style="display: block; max-width: 1100px; margin: 32px auto; padding: 0 16px;">
+    <div id="directoryView" class="directory-container fac-main-container" style="display: block; max-width: 1100px; margin: 32px auto; padding: 0 16px;">
         <div class="directory-header" style="margin-bottom: 20px;">
-            <h2 style="margin: 0;">Faculty Directory</h2>
-            <div class="search-filter-bar" style="display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap;">
-                <input id="facultySearchInput" type="text" placeholder="Search by name or specialty..." class="search-input" style="flex: 1; min-width: 220px; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; background: white;">
-                <select id="facultyDeptFilter" class="filter-select" style="padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; background: white;">
+            <h2 class="fac-desktop-heading" style="margin: 0;">Faculty Directory</h2>
+            <div class="search-filter-bar" style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; align-items: center;">
+                <input id="facultySearchInput" type="text" placeholder="Search by name or specialty..." class="search-input fac-search-input" style="flex: 1 1 100%; min-width: 220px; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; background: white; box-sizing: border-box;">
+                <select id="facultyDeptFilter" class="filter-select fac-filter-select" style="padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; background: white;">
                     <option value="all">All departments</option>
                     <option value="Department of Computer Science">Department of Computer Science</option>
                     <option value="Computer Science">Computer Science</option>
@@ -130,7 +302,7 @@
         </div>
 
         <!-- Student Live Consultation Bookings Tracker -->
-        <div style="background: white; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); margin-top: 24px;">
+        <div class="fac-bookings-card" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); margin-top: 24px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                 <h3 style="margin: 0; font-size: 16px; color: var(--up-maroon);">My Consultation Bookings</h3>
                 <span id="studentBookingsCount" style="font-size: 12px; color: var(--text-muted);">Loading...</span>
@@ -210,6 +382,26 @@
         </div>
     </div>
 
+    <!-- Mobile Fixed Bottom Navigation Bar (<= 768px) -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <a href="dashboard.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="overlap.html">
+            <i class="fa-solid fa-users"></i>
+            <span>Overlap</span>
+        </a>
+        <a href="faculty.html" class="active">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Faculty</span>
+        </a>
+        <a href="calendar.html">
+            <i class="fa-regular fa-calendar"></i>
+            <span>Calendar</span>
+        </a>
+    </nav>
+
     <!-- Scripts for Dynamic Firestore Faculty Directory & Live Consultation Booking -->
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -234,7 +426,7 @@
             authDomain: "cs-sync-8a6a0.firebaseapp.com",
             projectId: "cs-sync-8a6a0",
             storageBucket: "cs-sync-8a6a0.firebasestorage.app",
-            messagingSenderId: "34056179764",
+            messagingSenderId: "340561797624",
             appId: "1:34056179764:web:f417af5001d576882d360d",
             measurementId: "G-F663CN4012"
         };
@@ -244,6 +436,78 @@
         const db = getFirestore(app);
         const consultationsRef = collection(db, "consultations");
         const usersRef = collection(db, "users");
+
+        // Rotating header & mobile banner quote state
+        const HEADER_QUOTES = [
+            { highlight: "good questions.", sub: "Your calendar is full, but your best work happens when the right people have a little room." },
+            { highlight: "big momentum.", sub: "Small overlaps build real progress when teammates coordinate early." },
+            { highlight: "deep work.", sub: "Clear schedules leave room for focused problem-solving without last-minute cramming." },
+            { highlight: "shared clarity.", sub: "Good coordination beats last-minute cramming across classes and group work." },
+            { highlight: "focus blocks.", sub: "Protect your study windows like scheduled class hours." }
+        ];
+        let headerQuoteIndex = 0;
+        let headerQuoteTimer = null;
+
+        function getNextHeaderQuote() {
+            const entry = HEADER_QUOTES[headerQuoteIndex % HEADER_QUOTES.length];
+            headerQuoteIndex += 1;
+            return entry;
+        }
+
+        function applyQuoteText(entry) {
+            const quoteEl = document.getElementById("headerQuoteText");
+            if (quoteEl) {
+                quoteEl.textContent = `"Make time for ${entry.highlight}"`;
+            }
+            const mobileHighlight = document.getElementById("mobileQuoteHighlight");
+            const mobileSubtext = document.getElementById("mobileQuoteSubtext");
+            if (mobileHighlight) mobileHighlight.textContent = entry.highlight;
+            if (mobileSubtext) mobileSubtext.textContent = entry.sub;
+        }
+
+        function syncHeaderBellAndQuote(unreadCount = 0) {
+            const notifBtn = document.getElementById("notifBtn");
+            const quoteEl = document.getElementById("headerQuoteText");
+            const mobileDot = document.getElementById("mobileNotifDot");
+            const hasNotifs = Number(unreadCount) > 0;
+
+            if (mobileDot) {
+                mobileDot.style.display = hasNotifs ? "block" : "none";
+            }
+
+            if (!notifBtn || !quoteEl) return;
+
+            if (hasNotifs) {
+                notifBtn.style.display = "inline-flex";
+                quoteEl.style.display = "none";
+                if (headerQuoteTimer) {
+                    clearInterval(headerQuoteTimer);
+                    headerQuoteTimer = null;
+                }
+            } else {
+                notifBtn.style.display = "none";
+                quoteEl.style.display = "inline-block";
+                if (!quoteEl.textContent) {
+                    applyQuoteText(getNextHeaderQuote());
+                }
+                if (!headerQuoteTimer) {
+                    headerQuoteTimer = setInterval(() => {
+                        applyQuoteText(getNextHeaderQuote());
+                    }, 12000);
+                }
+            }
+        }
+
+        window.syncHeaderBellAndQuote = syncHeaderBellAndQuote;
+
+        document.getElementById("headerQuoteText")?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            applyQuoteText(getNextHeaderQuote());
+        });
+
+        document.getElementById("mobileQuoteBanner")?.addEventListener("click", () => {
+            applyQuoteText(getNextHeaderQuote());
+        });
 
         function escapeHtml(value = '') {
             return String(value)
@@ -407,6 +671,7 @@
         }
 
         const notifBtn = document.getElementById('notifBtn');
+        const mobileNotifBtn = document.getElementById('mobileNotifBtn');
         const notifDropdown = document.getElementById('notifDropdown');
         const notifBadge = document.getElementById('notifBadge');
         const notifListBody = document.getElementById('notifListBody');
@@ -420,6 +685,7 @@
         let activeSessionKey = '';
         let activeUnsubs = [];
         const cancellingBookingIds = new Set();
+        const isMobileViewport = () => window.matchMedia('(max-width: 768px)').matches;
 
         function getStatusColors(status = '') {
             const norm = String(status).trim().toLowerCase();
@@ -512,6 +778,7 @@
 
             notifBadge.textContent = String(visibleItems.length);
             notifBadge.style.display = visibleItems.length > 0 ? 'flex' : 'none';
+            syncHeaderBellAndQuote(visibleItems.length);
 
             if (visibleItems.length === 0) {
                 notifListBody.innerHTML = '<p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">No new notifications.</p>';
@@ -538,6 +805,28 @@
             profileDropdown.style.display = 'none';
         });
 
+        mobileNotifBtn?.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (!notifDropdown) return;
+            notifDropdown.style.position = 'fixed';
+            notifDropdown.style.top = '58px';
+            notifDropdown.style.right = '16px';
+            notifDropdown.style.display = notifDropdown.style.display === 'block' ? 'none' : 'block';
+        });
+
+        // Mobile Drawer Controls
+        const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobileDrawerBackdrop?.classList.add('open');
+        });
+        document.getElementById('closeMobileDrawerBtn')?.addEventListener('click', () => {
+            mobileDrawerBackdrop?.classList.remove('open');
+        });
+        mobileDrawerBackdrop?.addEventListener('click', () => {
+            mobileDrawerBackdrop.classList.remove('open');
+        });
+
         profileTrigger.addEventListener('click', function(e) {
             e.stopPropagation();
             profileDropdown.style.display = profileDropdown.style.display === 'block' ? 'none' : 'block';
@@ -550,8 +839,7 @@
             showToast("Cleared notifications in dropdown.", 'info');
         });
 
-        document.getElementById('logoutBtn').addEventListener('click', async function(e) {
-            e.preventDefault();
+        async function performLogout() {
             try {
                 await signOut(auth);
             } catch (err) {
@@ -568,6 +856,15 @@
                 'cs_sync_avatar'
             ].forEach((key) => localStorage.removeItem(key));
             window.location.replace('index.html');
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', async function(e) {
+            e.preventDefault();
+            await performLogout();
+        });
+
+        document.getElementById('mobileDrawerLogoutBtn')?.addEventListener('click', async function() {
+            await performLogout();
         });
 
         const directoryView = document.getElementById('directoryView');
@@ -836,20 +1133,23 @@
                     const shortCode = course.split('-')[0].trim();
                     return `<span class="course-tag" style="background: #e9ecef; padding: 4px 8px; border-radius: 4px; font-size: 11px;">${escapeHtml(shortCode)}</span>`;
                 }).join('');
+                const shortCodesLine = fac.courses.slice(0, 3).map(c => c.split('-')[0].trim()).join(' • ');
 
                 return `
                     <div class="faculty-card faculty-profile-trigger" data-id="${escapeHtml(fac.id)}" data-index="${idx}" data-dept="${escapeHtml(fac.dept)}" data-available="${fac.available}" style="background: white; padding: 16px; border-radius: 8px; border: 1px solid var(--border-color); cursor: pointer; transition: transform 0.1s, border-color 0.1s;">
-                        <div class="faculty-top" style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                            <div class="faculty-avatar-box" style="width: 40px; height: 40px; background: ${avatarBg}; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">${escapeHtml(fac.initials)}</div>
-                            <div>
-                                <h3 style="font-size: 16px; margin: 0;">${escapeHtml(fac.name)}</h3>
+                        <div class="faculty-card-left">
+                            <div class="faculty-avatar-box" style="width: 40px; height: 40px; background: ${avatarBg}; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;">${escapeHtml(fac.initials)}</div>
+                            <div style="min-width: 0; flex: 1;">
+                                <h3 style="font-size: 15px; margin: 0; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(fac.name)}</h3>
+                                <span class="mobile-fac-subline">${escapeHtml(shortCodesLine || fac.dept)}</span>
                                 <span class="status-badge ${statusClass}" style="font-size: 11px; color: ${statusColor}; font-weight: 600;">${statusText}</span>
                             </div>
                         </div>
-                        <p class="faculty-title" style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">${escapeHtml(fac.title)}</p>
+                        <p class="faculty-title" style="font-size: 13px; color: var(--text-muted); margin: 10px 0 12px 0;">${escapeHtml(fac.title)}</p>
                         <div class="faculty-courses" style="display: flex; gap: 6px; flex-wrap: wrap;">
                             ${courseTags}
                         </div>
+                        <span class="mobile-fac-view-btn">View slots</span>
                     </div>
                 `;
             }).join('');
@@ -1066,6 +1366,27 @@
                 const canCancel = Boolean(c.id) && ['pending', 'accepted'].includes(normalizedStatus);
                 const isCancelling = cancellingBookingIds.has(String(c.id || ''));
 
+                if (isMobileViewport()) {
+                    return `
+                        <div class="mobile-consult-row student-booking-card" data-booking-id="${escapeHtml(c.id || '')}">
+                            <div class="mobile-consult-avatar">
+                                <i class="fa-regular fa-user"></i>
+                            </div>
+                            <div class="mobile-consult-box" style="flex-direction: row; align-items: center; justify-content: space-between; gap: 8px;">
+                                <div style="min-width: 0;">
+                                    <strong style="font-size: 12px; color: #111111; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(c.facultyName || 'Faculty')} • ${escapeHtml(c.slot || '')}</strong>
+                                    <span style="font-size: 11px; color: #4b5563; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(c.course || '')} (${escapeHtml(status)})</span>
+                                </div>
+                                ${canCancel ? `
+                                    <button type="button" class="cancel-student-booking-btn" data-id="${escapeHtml(c.id)}" ${isCancelling ? 'disabled' : ''} style="padding: 4px 8px; background: #fff5f5; color: #842029; border: 1px solid #f5c2c7; border-radius: 6px; font-size: 10.5px; font-weight: 600; cursor: ${isCancelling ? 'not-allowed' : 'pointer'}; flex-shrink: 0;">
+                                        ${isCancelling ? '...' : 'Cancel'}
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    `;
+                }
+
                 return `
                     <div class="student-booking-card" data-booking-id="${escapeHtml(c.id || '')}" style="border: 1px solid var(--border-color); border-radius: 6px; padding: 12px; background: #fafafa; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
                         <div>
@@ -1110,6 +1431,7 @@
             const nextKey = `${session.email}|${session.uid}|${session.name}|${session.role}`;
             syncHeaderIdentity(fbUser);
             applyRoleLayout(session.isFaculty);
+            syncHeaderBellAndQuote(latestConsultations.filter(c => !clearedNotificationIds.has(c.id)).length);
 
             if (!session.email && !session.uid && !session.name) {
                 return;
@@ -1263,10 +1585,15 @@
             initializeFacultyPage(fbUser);
         });
         window.addEventListener('DOMContentLoaded', () => {
+            syncHeaderBellAndQuote(0);
             initializeFacultyPage(auth.currentUser);
         });
         window.addEventListener('cssync:auth-ready', () => {
             initializeFacultyPage(auth.currentUser);
+        });
+
+        window.matchMedia('(max-width: 768px)').addEventListener('change', () => {
+            renderStudentBookings(latestConsultations);
         });
 
         window.addEventListener('click', (e) => {

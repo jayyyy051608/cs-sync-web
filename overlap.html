@@ -9,13 +9,106 @@
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        .header-dynamic-slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            min-height: 32px;
+        }
+        .header-quote-text {
+            font-size: 12px;
+            font-style: italic;
+            color: var(--text-muted, #6c757d);
+            max-width: 340px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            user-select: none;
+        }
+        .header-quote-text:hover {
+            color: var(--up-maroon, #7b1113);
+        }
         .matrix-slot { cursor: pointer; transition: transform 0.1s, filter 0.1s; }
         .matrix-slot:hover { transform: scale(1.02); filter: brightness(0.95); }
         .group-item { cursor: pointer; transition: background 0.2s; }
         .group-item:hover { background: #f8f9fa !important; }
+        @media (max-width: 768px) {
+            #overlapMainWrapper.overlap-container {
+                grid-template-columns: 1fr !important;
+                margin: 12px auto 0 auto !important;
+                padding: 0 16px !important;
+                gap: 16px !important;
+            }
+            .overlap-sidebar,
+            .overlap-matrix-main {
+                border-radius: 16px !important;
+                padding: 16px !important;
+            }
+            .matrix-grid-box {
+                overflow-x: auto;
+                padding-bottom: 4px;
+            }
+            .matrix-row {
+                min-width: 460px;
+            }
+        }
     </style>
 </head>
 <body class="dashboard-body" style="background: var(--bg-color, #f4f6f8); margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+
+    <!-- Mobile Sticky Top Bar (<= 768px) -->
+    <div class="mobile-only-header">
+        <div class="mobile-header-left">
+            <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <h1 class="mobile-page-title">Overlap</h1>
+        </div>
+        <div class="mobile-header-right">
+            <a href="profile.html" class="mobile-icon-btn" aria-label="My Profile" style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #111111; font-size: 14px;">
+                <i class="fa-regular fa-user"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer (<= 768px) -->
+    <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop">
+        <div class="mobile-drawer-panel" onclick="event.stopPropagation()">
+            <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
+                        <strong style="color: var(--up-maroon, #7b1113); font-size: 16px;">CS-Sync</strong>
+                    </div>
+                    <button type="button" id="closeMobileDrawerBtn" style="background: none; border: none; font-size: 20px; color: #495057; cursor: pointer;">&times;</button>
+                </div>
+                <div class="mobile-drawer-links">
+                    <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+                    <a href="overlap.html" class="active"><i class="fa-solid fa-users"></i> Overlap</a>
+                    <a href="faculty.html"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
+                    <a href="calendar.html"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                    <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 6px 0;">
+                    <a href="profile.html"><i class="fa-regular fa-user"></i> My Profile</a>
+                    <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help & Support</a>
+                </div>
+            </div>
+            <button type="button" id="mobileDrawerLogoutBtn" style="width: 100%; padding: 10px; background: #fff5f5; color: #dc3545; border: 1px solid #f1aeb5; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                <i class="fa-solid fa-right-from-bracket"></i> Log Out
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Soft Coral/Blush Quote Banner (<= 768px) -->
+    <section id="mobileQuoteBanner" class="mobile-quote-banner" title="Tap for another quote">
+        <p class="mobile-quote-title">
+            Make time for <span id="mobileQuoteHighlight" class="mobile-quote-highlight">good questions.</span>
+        </p>
+        <p id="mobileQuoteSubtext" class="mobile-quote-subtext">
+            Your calendar is full, but your best work happens when the right people have a little room.
+        </p>
+    </section>
 
     <!-- Top Navigation Bar matching Dashboard design -->
     <header style="background: white; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
@@ -32,23 +125,27 @@
             </nav>
         </div>
 
-        <!-- Right Side Icons & Profile Dropdown -->
+        <!-- Right Side Quote/Bell Slot & Profile Dropdown -->
         <div style="display: flex; align-items: center; gap: 20px; position: relative;">
 
-            <!-- Notification Bell Icon -->
-            <div style="position: relative;">
-                <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; position: relative;">
-                    <i class="fa-regular fa-bell"></i>
-                    <span id="notifBadge" style="position: absolute; top: -4px; right: -4px; background: #dc3545; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
-                </button>
+            <!-- Dynamic Quote / Notification Bell Slot -->
+            <div id="headerDynamicSlot" class="header-dynamic-slot">
+                <span id="headerQuoteText" class="header-quote-text" title="Click for another quote"></span>
 
-                <!-- Notifications Dropdown Center -->
-                <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 340px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 16px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
-                        <h4 style="margin: 0; font-size: 14px; color: var(--up-maroon);">Notifications & Invites</h4>
-                        <span style="font-size: 11px; color: var(--text-muted); cursor: pointer;" id="clearAllNotifs">Clear all</span>
+                <div style="position: relative;">
+                    <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; position: relative; display: none; align-items: center; justify-content: center;">
+                        <i class="fa-regular fa-bell"></i>
+                        <span id="notifBadge" style="position: absolute; top: -4px; right: -4px; background: #dc3545; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
+                    </button>
+
+                    <!-- Notifications Dropdown Center -->
+                    <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 340px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                            <h4 style="margin: 0; font-size: 14px; color: var(--up-maroon);">Notifications & Invites</h4>
+                            <span style="font-size: 11px; color: var(--text-muted); cursor: pointer;" id="clearAllNotifs">Clear all</span>
+                        </div>
+                        <div id="notifListBody" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;"></div>
                     </div>
-                    <div id="notifListBody" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;"></div>
                 </div>
             </div>
 
@@ -175,6 +272,26 @@
         </main>
 
     </div>
+
+    <!-- Mobile Fixed Bottom Navigation Bar (<= 768px) -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <a href="dashboard.html">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="overlap.html" class="active">
+            <i class="fa-solid fa-users"></i>
+            <span>Overlap</span>
+        </a>
+        <a href="faculty.html">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Faculty</span>
+        </a>
+        <a href="calendar.html">
+            <i class="fa-regular fa-calendar"></i>
+            <span>Calendar</span>
+        </a>
+    </nav>
 
     <!-- Interactive Availability Breakdown Modal -->
     <div id="slotModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; z-index: 1100;">
@@ -320,6 +437,86 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
+        // Rotating header & mobile banner quote state (switches back to notification bell when notifications exist)
+        const HEADER_QUOTES = [
+            { highlight: "good questions.", sub: "Your calendar is full, but your best work happens when the right people have a little room." },
+            { highlight: "big momentum.", sub: "Small overlaps build real progress when teammates coordinate early." },
+            { highlight: "deep work.", sub: "Clear schedules leave room for focused problem-solving without last-minute cramming." },
+            { highlight: "shared clarity.", sub: "Good coordination beats last-minute cramming across classes and group work." },
+            { highlight: "focus blocks.", sub: "Protect your study windows like scheduled class hours." }
+        ];
+        let headerQuoteIndex = 0;
+        let headerQuoteTimer = null;
+
+        function getNextHeaderQuote() {
+            const entry = HEADER_QUOTES[headerQuoteIndex % HEADER_QUOTES.length];
+            headerQuoteIndex += 1;
+            return entry;
+        }
+
+        function applyQuoteText(entry) {
+            const quoteEl = document.getElementById("headerQuoteText");
+            if (quoteEl) {
+                quoteEl.textContent = `"Make time for ${entry.highlight}"`;
+            }
+            const mobileHighlight = document.getElementById("mobileQuoteHighlight");
+            const mobileSubtext = document.getElementById("mobileQuoteSubtext");
+            if (mobileHighlight) mobileHighlight.textContent = entry.highlight;
+            if (mobileSubtext) mobileSubtext.textContent = entry.sub;
+        }
+
+        function syncHeaderBellAndQuote(unreadCount = 0) {
+            const notifBtn = document.getElementById("notifBtn");
+            const quoteEl = document.getElementById("headerQuoteText");
+            if (!notifBtn || !quoteEl) return;
+
+            const hasNotifs = Number(unreadCount) > 0;
+
+            if (hasNotifs) {
+                notifBtn.style.display = "inline-flex";
+                quoteEl.style.display = "none";
+                if (headerQuoteTimer) {
+                    clearInterval(headerQuoteTimer);
+                    headerQuoteTimer = null;
+                }
+            } else {
+                notifBtn.style.display = "none";
+                quoteEl.style.display = "inline-block";
+                if (!quoteEl.textContent) {
+                    applyQuoteText(getNextHeaderQuote());
+                }
+                if (!headerQuoteTimer) {
+                    headerQuoteTimer = setInterval(() => {
+                        applyQuoteText(getNextHeaderQuote());
+                    }, 12000);
+                }
+            }
+        }
+
+        window.syncHeaderBellAndQuote = syncHeaderBellAndQuote;
+
+        document.getElementById("headerQuoteText")?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            applyQuoteText(getNextHeaderQuote());
+        });
+
+        document.getElementById("mobileQuoteBanner")?.addEventListener("click", () => {
+            applyQuoteText(getNextHeaderQuote());
+        });
+
+        // Mobile Drawer Controls
+        const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            mobileDrawerBackdrop?.classList.add('open');
+        });
+        document.getElementById('closeMobileDrawerBtn')?.addEventListener('click', () => {
+            mobileDrawerBackdrop?.classList.remove('open');
+        });
+        mobileDrawerBackdrop?.addEventListener('click', () => {
+            mobileDrawerBackdrop.classList.remove('open');
+        });
+
         function formatFirestoreError(err, fallback = 'Error updating cloud group.') {
             const code = String(err?.code || '').trim();
             const message = String(err?.message || '').trim();
@@ -453,6 +650,8 @@
         let hasInitializedCloudNotifs = false;
         let registeredStudents = [];
         let notifUnsubscribers = [];
+
+        syncHeaderBellAndQuote(0);
 
         function getCandidateUserDocIds(nameOrEmail = '') {
             const ids = new Set();
@@ -625,6 +824,7 @@
 
             notifBadge.textContent = String(notifications.length);
             notifBadge.style.display = notifications.length > 0 ? 'flex' : 'none';
+            syncHeaderBellAndQuote(notifications.length);
 
             if (notifications.length === 0) {
                 notifListBody.innerHTML = '<p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">No new notifications.</p>';
@@ -727,8 +927,7 @@
             await persistNotificationsToCloud([]);
         });
 
-        document.getElementById('logoutBtn').addEventListener('click', async function(e) {
-            e.preventDefault();
+        async function performLogout() {
             try {
                 await signOut(auth);
             } catch (err) {
@@ -745,6 +944,15 @@
                 'cs_sync_avatar'
             ].forEach((key) => localStorage.removeItem(key));
             window.location.replace('index.html');
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', async function(e) {
+            e.preventDefault();
+            await performLogout();
+        });
+
+        document.getElementById('mobileDrawerLogoutBtn')?.addEventListener('click', async function() {
+            await performLogout();
         });
 
         const overlapMainWrapper = document.getElementById('overlapMainWrapper');
@@ -1892,6 +2100,28 @@
         });
         bootOverlap(auth.currentUser);
         window.addEventListener('cssync:auth-ready', () => bootOverlap(auth.currentUser));
+    </script>
+
+    <!-- Global Theme Script -->
+    <script>
+        function applyOverlapTheme() {
+            const currentTheme = localStorage.getItem('cs_sync_theme') || 'device';
+            const isDark = currentTheme === 'dark' || (currentTheme === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+            document.querySelectorAll('.mobile-only-header, .mobile-bottom-nav, .mobile-drawer-panel').forEach(el => {
+                el.style.background = isDark ? '#1e1e1e' : '#ffffff';
+                el.style.color = isDark ? '#f1f3f5' : '#111111';
+                el.style.borderColor = isDark ? '#333' : '#e5e7eb';
+            });
+
+            document.querySelectorAll('.mobile-quote-banner').forEach(banner => {
+                banner.style.background = isDark ? '#2a1618' : '#fceeee';
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', applyOverlapTheme);
+        window.addEventListener('cssync:auth-ready', applyOverlapTheme);
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyOverlapTheme);
     </script>
 </body>
 </html>
