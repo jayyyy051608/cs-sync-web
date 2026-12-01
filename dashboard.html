@@ -17,7 +17,10 @@
     <!-- Top Navigation Bar matching wireframes -->
     <header style="background: white; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
         <div style="display: flex; align-items: center; gap: 32px;">
-            <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
+            <a href="dashboard.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 30px; height: 30px; object-fit: cover; border-radius: 6px;">
+                <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
+            </a>
             <nav style="display: flex; gap: 24px;">
                 <a href="dashboard.html" style="color: var(--up-maroon); font-weight: 600; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="overlap.html" style="color: var(--text-muted, #6c757d); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
@@ -51,17 +54,20 @@
             <!-- Profile Avatar & Dropdown Trigger -->
             <div style="position: relative;">
                 <div id="profileTrigger" style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 8px; border-radius: 20px; transition: background 0.2s;">
-                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px;">MS</div>
-                    <span id="userNameDisplay" style="font-size: 13px; font-weight: 600; color: #333;">Maria Santos</span>
+                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; overflow: hidden;">
+                        <span id="userAvatarInitials">--</span>
+                        <img id="userAvatarImg" src="" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    </div>
+                    <span id="userNameDisplay" style="font-size: 13px; font-weight: 600; color: #333;">Loading...</span>
                     <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: var(--text-muted);"></i>
                 </div>
 
                 <!-- Profile Settings Drawer Menu -->
                 <div id="profileDropdown" style="display: none; position: absolute; right: 0; top: 46px; width: 240px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; overflow: hidden;">
                     <div style="padding: 16px; border-bottom: 1px solid var(--border-color); background: #fdfdfd;">
-                        <p id="profileDropdownName" style="margin: 0; font-weight: bold; font-size: 13px; color: #333;">Maria Santos</p>
-                        <p id="profileDropdownEmail" style="margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted);">mahalkosiya@up.edu.ph</p>
-                        <span id="roleBadge" style="display: inline-block; margin-top: 6px; background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #495057;">Student • BSCS</span>
+                        <p id="profileDropdownName" style="margin: 0; font-weight: bold; font-size: 13px; color: #333;">Loading...</p>
+                        <p id="profileDropdownEmail" style="margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted);"></p>
+                        <span id="roleBadge" style="display: inline-block; margin-top: 6px; background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #495057;"></span>
                     </div>
                     <div style="padding: 6px 0;">
                         <a href="profile.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-user" style="width: 16px;"></i> My Profile</a>
@@ -99,7 +105,7 @@
                         </div>
                         <div style="display: flex; align-items: center; gap: 12px;">
                             <div id="todayDateBadge" style="background: #f8f9fa; border: 1px solid var(--border-color); padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; text-align: center;">
-                                23<br><span style="font-size: 10px; color: var(--up-maroon);">NOV</span>
+                                --<br><span style="font-size: 10px; color: var(--up-maroon);">---</span>
                             </div>
                             <a href="calendar.html" style="font-size: 12px; color: var(--up-maroon); text-decoration: none; font-weight: 600;">Open Calendar</a>
                         </div>
@@ -137,22 +143,25 @@
             <!-- Right Column: Quick Profile Card -->
             <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border-color); height: fit-content; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
                 <div style="text-align: center; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 20px;">
-                    <div id="sidebarAvatar" style="width: 64px; height: 64px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 22px; margin: 0 auto 12px auto;">MS</div>
-                    <h3 id="sidebarName" style="margin: 0; font-size: 16px; color: #212529;">Maria Santos</h3>
-                    <p id="sidebarEmail" style="margin: 4px 0 0 0; font-size: 12px; color: var(--text-muted);">mahalkosiya@up.edu.ph</p>
+                    <div id="sidebarAvatar" style="width: 64px; height: 64px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 22px; margin: 0 auto 12px auto; overflow: hidden;">
+                        <span id="sidebarAvatarInitials">--</span>
+                        <img id="sidebarAvatarImg" src="" alt="Profile Avatar" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    </div>
+                    <h3 id="sidebarName" style="margin: 0; font-size: 16px; color: #212529;">Loading...</h3>
+                    <p id="sidebarEmail" style="margin: 4px 0 0 0; font-size: 12px; color: var(--text-muted);"></p>
                 </div>
                 <div id="sidebarDetails" style="font-size: 13px; display: flex; flex-direction: column; gap: 10px; color: #495057;">
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: var(--text-muted);">Program:</span>
-                        <strong>BS Computer Science</strong>
+                        <strong>Loading...</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: var(--text-muted);">Batch Year:</span>
-                        <strong>2026 (Freshie)</strong>
+                        <strong>Loading...</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
                         <span style="color: var(--text-muted);">Department:</span>
-                        <strong>Computer Science</strong>
+                        <strong>Loading...</strong>
                     </div>
                 </div>
             </div>
@@ -162,7 +171,7 @@
     <!-- Dashboard Interactive & Firestore Real-Time Sync Scripts -->
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, collection, query, where, doc, setDoc, updateDoc, arrayUnion, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -176,6 +185,20 @@
             sat: 'Saturday', s: 'Saturday',
             sun: 'Sunday'
         };
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA2v0d2x50ze6we6hiDG999ecj1ZV3o9AI",
+            authDomain: "cs-sync-8a6a0.firebaseapp.com",
+            projectId: "cs-sync-8a6a0",
+            storageBucket: "cs-sync-8a6a0.appspot.com",
+            messagingSenderId: "340561797624",
+            appId: "1:34056179764:web:f417af5001d576882d360d",
+            measurementId: "G-F663CN4012"
+        };
+
+        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
 
         function escapeHtml(value = '') {
             return String(value)
@@ -348,75 +371,143 @@
             }
         }
 
-        const storedUser = localStorage.getItem('cs_sync_user') || 'Maria Santos';
-        const storedEmail = localStorage.getItem('cs_sync_email') || 'mahalkosiya@up.edu.ph';
-        const storedRole = (localStorage.getItem('cs_sync_role') || detectUserRole(storedUser, storedEmail)).toLowerCase();
-        const storedProgram = localStorage.getItem('cs_sync_program') || 'BS Computer Science';
-        const storedBatch = localStorage.getItem('cs_sync_batch') || '2026 (Freshie)';
-        const storedDept = localStorage.getItem('cs_sync_dept') || 'Computer Science';
+        function getSessionIdentity(fbUser = auth.currentUser) {
+            const authEmail = (fbUser?.email || '').trim().toLowerCase();
+            const localEmail = (
+                localStorage.getItem('cs_sync_email') ||
+                localStorage.getItem('cs_sync_registered_email') ||
+                ''
+            ).trim().toLowerCase();
+            const email = authEmail || localEmail;
 
-        localStorage.setItem('cs_sync_role', storedRole);
-        const isFaculty = storedRole === 'faculty' || storedRole === 'professor';
+            const authName = (fbUser?.displayName || '').trim();
+            const localName = (localStorage.getItem('cs_sync_user') || '').trim();
+            const name = authName || localName;
 
-        document.getElementById('userNameDisplay').textContent = storedUser;
-        document.getElementById('profileDropdownName').textContent = storedUser;
-        document.getElementById('profileDropdownEmail').textContent = storedEmail;
-        document.getElementById('sidebarName').textContent = storedUser;
-        document.getElementById('sidebarEmail').textContent = storedEmail;
+            const program = (localStorage.getItem('cs_sync_program') || '').trim();
+            const batch = (localStorage.getItem('cs_sync_batch') || '').trim();
+            const dept = (localStorage.getItem('cs_sync_dept') || '').trim();
+            const avatar = localStorage.getItem('cs_sync_avatar') || fbUser?.photoURL || '';
+            const rawRole = (localStorage.getItem('cs_sync_role') || '').trim().toLowerCase();
+            const role = rawRole || (email || name ? detectUserRole(name, email) : '');
 
-        const initials = storedUser
-            .split(' ')
-            .filter(Boolean)
-            .map(n => n[0])
-            .join('')
-            .substring(0, 2)
-            .toUpperCase();
-
-        document.getElementById('userAvatar').textContent = initials || 'MS';
-        document.getElementById('sidebarAvatar').textContent = initials || 'MS';
-
-        const roleBadge = document.getElementById('roleBadge');
-        if (roleBadge) {
-            roleBadge.textContent = isFaculty ? 'Faculty • CS' : 'Student • BSCS';
-        }
-
-        const sidebarDetails = document.getElementById('sidebarDetails');
-        if (sidebarDetails) {
-            if (isFaculty) {
-                sidebarDetails.innerHTML = `
-                    <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--text-muted);">Role:</span>
-                        <strong>Faculty / Professor</strong>
-                    </div>
-                    <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--text-muted);">Department:</span>
-                        <strong>${escapeHtml(storedDept)}</strong>
-                    </div>
-                    <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--text-muted);">Consultations:</span>
-                        <strong>Faculty Host</strong>
-                    </div>
-                `;
-            } else {
-                sidebarDetails.innerHTML = `
-                    <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--text-muted);">Program:</span>
-                        <strong>${escapeHtml(storedProgram)}</strong>
-                    </div>
-                    <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--text-muted);">Batch Year:</span>
-                        <strong>${escapeHtml(storedBatch)}</strong>
-                    </div>
-                    <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--text-muted);">Department:</span>
-                        <strong>${escapeHtml(storedDept)}</strong>
-                    </div>
-                `;
+            if (email) {
+                localStorage.setItem('cs_sync_email', email);
+                localStorage.setItem('cs_sync_registered_email', email);
             }
+            if (name) {
+                localStorage.setItem('cs_sync_user', name);
+            }
+            if (role) {
+                localStorage.setItem('cs_sync_role', role);
+            }
+
+            const isFaculty = role === 'faculty' || role === 'professor';
+            return {
+                name,
+                email,
+                role,
+                isFaculty,
+                program,
+                batch,
+                dept,
+                avatar,
+                uid: fbUser?.uid || ''
+            };
         }
 
-        if (isFaculty) {
-            document.getElementById('dashboardSubtitle').textContent = 'Manage consultation hours, student requests, and daily schedule overview.';
+        function syncProfileUI(fbUser = auth.currentUser) {
+            const session = getSessionIdentity(fbUser);
+            const displayName = session.name || 'Account';
+            document.getElementById('userNameDisplay').textContent = displayName;
+            document.getElementById('profileDropdownName').textContent = displayName;
+            document.getElementById('profileDropdownEmail').textContent = session.email;
+            document.getElementById('sidebarName').textContent = displayName;
+            document.getElementById('sidebarEmail').textContent = session.email;
+
+            const initials = session.name
+                .split(/\s+/)
+                .filter(Boolean)
+                .map(n => n[0])
+                .join('')
+                .substring(0, 2)
+                .toUpperCase() || '--';
+
+            const userAvatarInitials = document.getElementById('userAvatarInitials');
+            const userAvatarImg = document.getElementById('userAvatarImg');
+            const sidebarAvatarInitials = document.getElementById('sidebarAvatarInitials');
+            const sidebarAvatarImg = document.getElementById('sidebarAvatarImg');
+
+            if (userAvatarInitials) userAvatarInitials.textContent = initials;
+            if (sidebarAvatarInitials) sidebarAvatarInitials.textContent = initials;
+
+            if (session.avatar) {
+                if (userAvatarImg) {
+                    userAvatarImg.src = session.avatar;
+                    userAvatarImg.style.display = 'block';
+                }
+                if (userAvatarInitials) userAvatarInitials.style.display = 'none';
+                if (sidebarAvatarImg) {
+                    sidebarAvatarImg.src = session.avatar;
+                    sidebarAvatarImg.style.display = 'block';
+                }
+                if (sidebarAvatarInitials) sidebarAvatarInitials.style.display = 'none';
+            } else {
+                if (userAvatarImg) userAvatarImg.style.display = 'none';
+                if (userAvatarInitials) userAvatarInitials.style.display = 'block';
+                if (sidebarAvatarImg) sidebarAvatarImg.style.display = 'none';
+                if (sidebarAvatarInitials) sidebarAvatarInitials.style.display = 'block';
+            }
+
+            const roleBadge = document.getElementById('roleBadge');
+            if (roleBadge) {
+                const roleLabel = session.isFaculty ? 'Faculty' : (session.role ? 'Student' : '');
+                roleBadge.textContent = roleLabel && session.program
+                    ? `${roleLabel} • ${session.program}`
+                    : (roleLabel || session.program);
+            }
+
+            const sidebarDetails = document.getElementById('sidebarDetails');
+            if (sidebarDetails) {
+                if (session.isFaculty) {
+                    sidebarDetails.innerHTML = `
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-muted);">Role:</span>
+                            <strong>Faculty / Professor</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-muted);">Department:</span>
+                            <strong>${escapeHtml(session.dept || 'Not set')}</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-muted);">Consultations:</span>
+                            <strong>Faculty Host</strong>
+                        </div>
+                    `;
+                } else {
+                    sidebarDetails.innerHTML = `
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-muted);">Program:</span>
+                            <strong>${escapeHtml(session.program || 'Not set')}</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-muted);">Batch Year:</span>
+                            <strong>${escapeHtml(session.batch || 'Not set')}</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="color: var(--text-muted);">Department:</span>
+                            <strong>${escapeHtml(session.dept || 'Not set')}</strong>
+                        </div>
+                    `;
+                }
+            }
+
+            const subtitleEl = document.getElementById('dashboardSubtitle');
+            if (subtitleEl) {
+                subtitleEl.textContent = session.isFaculty
+                    ? 'Manage consultation hours, student requests, and daily schedule overview.'
+                    : 'Upcoming consultations and daily schedule overview.';
+            }
         }
 
         const todayInfo = getTodayInfo();
@@ -438,7 +529,21 @@
         let latestConsultationItems = [];
         let consultationsLoaded = false;
         let userDocLoaded = false;
+        let activeSessionKey = '';
+        let activeDashboardUnsubs = [];
         const cancellingBookingIds = new Set();
+
+        function getScopedScheduleKey(fbUser = auth.currentUser) {
+            const session = getSessionIdentity(fbUser);
+            const identity = (session.email || session.uid || session.name || 'default').trim().toLowerCase();
+            return `cs_sync_schedule_${encodeURIComponent(identity)}`;
+        }
+
+        function getScopedLocalSchedule(fbUser = auth.currentUser) {
+            const userKey = getScopedScheduleKey(fbUser);
+            const rawUserList = readJsonStorage(userKey, null);
+            return Array.isArray(rawUserList) ? rawUserList : [];
+        }
 
         function renderTodaySchedule(rawItems = []) {
             if (!scheduleContainer) return;
@@ -482,33 +587,6 @@
             }
         }
 
-        function getScopedLocalSchedule() {
-            const identity = (storedEmail || storedUser || 'default').trim().toLowerCase();
-            const userKey = `cs_sync_schedule_${encodeURIComponent(identity)}`;
-            const rawUserList = readJsonStorage(userKey, null);
-            if (Array.isArray(rawUserList)) return rawUserList;
-            const legacyList = readJsonStorage('cs_sync_schedule', []);
-            return Array.isArray(legacyList) ? legacyList : [];
-        }
-
-        renderTodaySchedule(getScopedLocalSchedule());
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyA2v0d2x50ze6we6hiDG999ecj1ZV3o9AI",
-            authDomain: "cs-sync-8a6a0.firebaseapp.com",
-            projectId: "cs-sync-8a6a0",
-            storageBucket: "cs-sync-8a6a0.appspot.com",
-            messagingSenderId: "340561797624",
-            appId: "1:34056179764:web:f417af5001d576882d360d",
-            measurementId: "G-F663CN4012"
-        };
-
-        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const userDocId = toDocSlug(storedEmail || storedUser) || 'current_student';
-        const scopedScheduleKey = `cs_sync_schedule_${encodeURIComponent((storedEmail || storedUser || 'default').trim().toLowerCase())}`;
-
         function getStatusBadgeStyle(status = 'Pending') {
             const normalized = String(status).trim().toLowerCase();
             if (normalized === 'accepted') return 'background: #d1e7dd; color: #155724;';
@@ -519,6 +597,7 @@
         }
 
         async function notifyFacultyOfCancellation(booking) {
+            const session = getSessionIdentity();
             const targets = new Set();
             [booking.facultyUid, booking.facultyEmail, booking.facultyName].forEach((val) => {
                 const raw = String(val || '').trim().toLowerCase();
@@ -531,7 +610,7 @@
                 }
             });
 
-            const studentLabel = storedUser || storedEmail || 'A student';
+            const studentLabel = session.name || session.email || 'A student';
             const slotLabel = booking.slot || booking.time || 'requested slot';
             const courseLabel = booking.course || 'Consultation';
             const notifPayload = {
@@ -560,6 +639,7 @@
             const currentStatus = String(target.status || 'Pending').trim().toLowerCase();
             if (!['pending', 'accepted'].includes(currentStatus)) return;
 
+            const session = getSessionIdentity();
             cancellingBookingIds.add(String(docId));
             renderConsultations(latestConsultationItems);
 
@@ -567,7 +647,7 @@
                 await updateDoc(doc(db, "consultations", String(docId)), {
                     status: 'Cancelled',
                     cancelledAt: new Date().toISOString(),
-                    cancelledBy: storedEmail || storedUser || 'Student',
+                    cancelledBy: session.email || session.name || 'Student',
                     updatedAt: new Date().toISOString()
                 });
                 await notifyFacultyOfCancellation(target);
@@ -588,6 +668,7 @@
                 return;
             }
 
+            const session = getSessionIdentity();
             const combined = [
                 ...cloudNotifications.map(n => ({
                     id: n.id || '',
@@ -598,7 +679,7 @@
                 ...latestConsultationItems.map(item => ({
                     id: item.id || '',
                     title: `Consultation Request (${item.status || 'Pending'})`,
-                    message: `${isFaculty ? (item.studentName || 'Student') : (item.facultyName || 'Faculty')} • ${item.slot || item.time || ''}`,
+                    message: `${session.isFaculty ? (item.studentName || 'Student') : (item.facultyName || 'Faculty')} • ${item.slot || item.time || ''}`,
                     timeAgo: ''
                 }))
             ];
@@ -633,12 +714,13 @@
                 return;
             }
 
+            const session = getSessionIdentity();
             if (!items || items.length === 0) {
                 consultationsContainer.innerHTML = `
                     <div style="padding: 24px; text-align: center; color: var(--text-muted); background: #fdfdfd; border: 1px dashed var(--border-color); border-radius: 6px;">
                         <i class="fa-regular fa-clock" style="font-size: 24px; margin-bottom: 8px; color: #adb5bd; display: block;"></i>
-                        <p style="margin: 0 0 8px 0; font-size: 13px;">${isFaculty ? 'No student consultations scheduled yet.' : 'No upcoming consultations scheduled.'}</p>
-                        ${!isFaculty ? `<a href="faculty.html" style="font-size: 12px; color: var(--up-maroon); font-weight: 600; text-decoration: none;">Browse Faculty Directory & Book a Slot →</a>` : ''}
+                        <p style="margin: 0 0 8px 0; font-size: 13px;">${session.isFaculty ? 'No student consultations scheduled yet.' : 'No upcoming consultations scheduled.'}</p>
+                        ${!session.isFaculty ? `<a href="faculty.html" style="font-size: 12px; color: var(--up-maroon); font-weight: 600; text-decoration: none;">Browse Faculty Directory & Book a Slot →</a>` : ''}
                     </div>
                 `;
                 return;
@@ -648,11 +730,11 @@
                 const status = item.status || 'Pending';
                 const normalizedStatus = String(status).trim().toLowerCase();
                 const isPending = normalizedStatus === 'pending';
-                const canStudentCancel = !isFaculty && Boolean(item.id) && ['pending', 'accepted'].includes(normalizedStatus);
+                const canStudentCancel = !session.isFaculty && Boolean(item.id) && ['pending', 'accepted'].includes(normalizedStatus);
                 const isCancelling = cancellingBookingIds.has(String(item.id || ''));
                 const badgeStyle = getStatusBadgeStyle(status);
 
-                const facultyButtons = (isFaculty && item.id && isPending) ? `
+                const facultyButtons = (session.isFaculty && item.id && isPending) ? `
                     <div class="consultation-action-row" style="display: flex; gap: 6px; margin-top: 8px;">
                         <button type="button" class="consultation-status-btn" data-id="${escapeHtml(item.id)}" data-status="Accepted" style="padding: 4px 10px; background: #198754; color: white; border: none; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: pointer;">Accept</button>
                         <button type="button" class="consultation-status-btn" data-id="${escapeHtml(item.id)}" data-status="Declined" style="padding: 4px 10px; background: #e9ecef; color: #333; border: 1px solid var(--border-color); border-radius: 4px; font-size: 11px; font-weight: 600; cursor: pointer;">Decline</button>
@@ -671,7 +753,7 @@
                     <div class="consultation-item-card" data-booking-id="${escapeHtml(item.id || '')}" style="padding: 14px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 10px; background: #fcfcfd;">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
                             <div>
-                                <strong style="font-size: 13px; color: #212529; display: block;">${escapeHtml(isFaculty ? (item.studentName || 'Student') : (item.facultyName || 'Faculty'))} • ${escapeHtml(item.course || 'Consultation')}</strong>
+                                <strong style="font-size: 13px; color: #212529; display: block;">${escapeHtml(session.isFaculty ? (item.studentName || 'Student') : (item.facultyName || 'Faculty'))} • ${escapeHtml(item.course || 'Consultation')}</strong>
                                 <span style="font-size: 12px; color: var(--text-muted); display: block; margin-top: 2px;">${escapeHtml(item.reason || '')}</span>
                             </div>
                             <div style="text-align: right;">
@@ -711,48 +793,115 @@
             });
         }
 
-        onSnapshot(doc(db, "users", userDocId), (snap) => {
-            userDocLoaded = true;
-            if (!snap.exists()) {
-                renderTodaySchedule(getScopedLocalSchedule());
-                refreshNotificationDropdown();
+        function initializeDashboardSession(fbUser = auth.currentUser) {
+            const session = getSessionIdentity(fbUser);
+            const nextKey = `${session.email}|${session.uid}|${session.name}`;
+            syncProfileUI(fbUser);
+
+            if (!session.email && !session.uid && !session.name) {
                 return;
             }
-            const data = snap.data() || {};
-            if (Array.isArray(data.schedule)) {
-                const deduped = deduplicateScheduleItems(data.schedule);
-                localStorage.setItem(scopedScheduleKey, JSON.stringify(deduped));
-                renderTodaySchedule(deduped);
+            if (nextKey === activeSessionKey && activeDashboardUnsubs.length > 0) {
+                return;
+            }
+            activeSessionKey = nextKey;
+
+            activeDashboardUnsubs.forEach(fn => {
+                if (typeof fn === 'function') fn();
+            });
+            activeDashboardUnsubs = [];
+            cloudNotifications = [];
+            latestConsultationItems = [];
+            userDocLoaded = false;
+            consultationsLoaded = false;
+
+            const userDocId = toDocSlug(session.email || session.uid || session.name);
+            const scopedScheduleKey = getScopedScheduleKey(fbUser);
+            renderTodaySchedule(getScopedLocalSchedule(fbUser));
+
+            if (userDocId) {
+                activeDashboardUnsubs.push(
+                    onSnapshot(doc(db, "users", userDocId), (snap) => {
+                        userDocLoaded = true;
+                        if (!snap.exists()) {
+                            renderTodaySchedule(getScopedLocalSchedule(fbUser));
+                            refreshNotificationDropdown();
+                            return;
+                        }
+                        const data = snap.data() || {};
+                        const cloudName = String(data.name || data.fullName || data.displayName || '').trim();
+                        const cloudProgram = String(data.program || '').trim();
+                        const cloudBatch = String(data.batch || data.batchYear || '').trim();
+                        const cloudDept = String(data.dept || data.department || '').trim();
+                        const cloudRole = String(data.role || '').trim().toLowerCase();
+                        const cloudAvatar = typeof data.avatar === 'string' && data.avatar ? data.avatar : '';
+
+                        if (cloudName) localStorage.setItem('cs_sync_user', cloudName);
+                        if (cloudProgram) localStorage.setItem('cs_sync_program', cloudProgram);
+                        if (cloudBatch) localStorage.setItem('cs_sync_batch', cloudBatch);
+                        if (cloudDept) localStorage.setItem('cs_sync_dept', cloudDept);
+                        if (cloudRole) localStorage.setItem('cs_sync_role', cloudRole);
+                        if (cloudAvatar) localStorage.setItem('cs_sync_avatar', cloudAvatar);
+                        syncProfileUI(fbUser);
+
+                        if (Array.isArray(data.schedule)) {
+                            const deduped = deduplicateScheduleItems(data.schedule);
+                            localStorage.setItem(scopedScheduleKey, JSON.stringify(deduped));
+                            renderTodaySchedule(deduped);
+                        } else {
+                            renderTodaySchedule(getScopedLocalSchedule(fbUser));
+                        }
+                        if (Array.isArray(data.notifications)) {
+                            cloudNotifications = data.notifications;
+                        }
+                        refreshNotificationDropdown();
+                    }, (err) => {
+                        userDocLoaded = true;
+                        console.warn("Dashboard user snapshot error:", err);
+                        renderTodaySchedule(getScopedLocalSchedule(fbUser));
+                        refreshNotificationDropdown();
+                    })
+                );
             } else {
-                renderTodaySchedule(getScopedLocalSchedule());
+                userDocLoaded = true;
+                renderTodaySchedule(getScopedLocalSchedule(fbUser));
             }
-            if (Array.isArray(data.notifications)) {
-                cloudNotifications = data.notifications;
+
+            const updatedSession = getSessionIdentity(fbUser);
+            const consultationsQuery = updatedSession.isFaculty
+                ? query(collection(db, "consultations"), where("facultyName", "==", updatedSession.name))
+                : query(collection(db, "consultations"), where("studentEmail", "==", updatedSession.email));
+
+            if ((updatedSession.isFaculty && updatedSession.name) || (!updatedSession.isFaculty && updatedSession.email)) {
+                activeDashboardUnsubs.push(
+                    onSnapshot(consultationsQuery, (snap) => {
+                        consultationsLoaded = true;
+                        latestConsultationItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        renderConsultations(latestConsultationItems);
+                        refreshNotificationDropdown();
+                    }, (err) => {
+                        consultationsLoaded = true;
+                        console.error("Error streaming consultations from Firestore:", err);
+                        latestConsultationItems = [];
+                        renderConsultations(latestConsultationItems);
+                        refreshNotificationDropdown();
+                    })
+                );
+            } else {
+                consultationsLoaded = true;
+                renderConsultations([]);
+                refreshNotificationDropdown();
             }
-            refreshNotificationDropdown();
-        }, (err) => {
-            userDocLoaded = true;
-            console.warn("Dashboard user snapshot error:", err);
-            renderTodaySchedule(getScopedLocalSchedule());
-            refreshNotificationDropdown();
+        }
+
+        onAuthStateChanged(auth, (fbUser) => {
+            initializeDashboardSession(fbUser);
         });
-
-        const consultationsQuery = isFaculty
-            ? query(collection(db, "consultations"), where("facultyName", "==", storedUser))
-            : query(collection(db, "consultations"), where("studentEmail", "==", storedEmail.toLowerCase()));
-
-        onSnapshot(consultationsQuery, (snap) => {
-            consultationsLoaded = true;
-            latestConsultationItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-            renderConsultations(latestConsultationItems);
-            refreshNotificationDropdown();
-        }, (err) => {
-            consultationsLoaded = true;
-            console.error("Error streaming consultations from Firestore:", err);
-            const localConsultations = readJsonStorage('cs_sync_consultations', []);
-            latestConsultationItems = Array.isArray(localConsultations) ? localConsultations : [];
-            renderConsultations(latestConsultationItems);
-            refreshNotificationDropdown();
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeDashboardSession(auth.currentUser);
+        });
+        window.addEventListener('cssync:auth-ready', () => {
+            initializeDashboardSession(auth.currentUser);
         });
 
         // Toggle Notification Dropdown
@@ -779,10 +928,13 @@
         });
 
         document.getElementById('clearAllNotifs').addEventListener('click', async function() {
+            const session = getSessionIdentity();
+            const userDocId = toDocSlug(session.email || session.uid || session.name);
             cloudNotifications = [];
             latestConsultationItems = [];
             localStorage.removeItem('cs_sync_notifications');
             refreshNotificationDropdown();
+            if (!userDocId) return;
             try {
                 await setDoc(doc(db, "users", userDocId), { notifications: [] }, { merge: true });
                 showToast("All notifications cleared.", 'info');
@@ -794,18 +946,24 @@
 
         document.getElementById('logoutBtn').addEventListener('click', async function(e) {
             e.preventDefault();
+            const scopedKey = getScopedScheduleKey();
             try {
                 await signOut(auth);
             } catch (err) {
                 console.warn("Sign out error:", err);
             }
-            localStorage.removeItem('cs_sync_user');
-            localStorage.removeItem('cs_sync_email');
-            localStorage.removeItem('cs_sync_role');
-            localStorage.removeItem('cs_sync_program');
-            localStorage.removeItem('cs_sync_batch');
-            localStorage.removeItem('cs_sync_dept');
-            localStorage.removeItem('cs_sync_avatar');
+            [
+                scopedKey,
+                'cs_sync_schedule',
+                'cs_sync_user',
+                'cs_sync_email',
+                'cs_sync_registered_email',
+                'cs_sync_role',
+                'cs_sync_program',
+                'cs_sync_batch',
+                'cs_sync_dept',
+                'cs_sync_avatar'
+            ].forEach((key) => localStorage.removeItem(key));
             window.location.replace('index.html');
         });
     </script>

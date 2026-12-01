@@ -14,7 +14,10 @@
     <!-- Top Navigation Bar -->
     <header style="background: white; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
         <div style="display: flex; align-items: center; gap: 32px;">
-            <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
+            <a href="dashboard.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 30px; height: 30px; object-fit: cover; border-radius: 6px;">
+                <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
+            </a>
             <nav style="display: flex; gap: 24px;">
                 <a href="dashboard.html" style="color: var(--text-muted, #6c757d); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="overlap.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
@@ -110,7 +113,7 @@
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-        import { getAuth, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, EmailAuthProvider, reauthenticateWithCredential, updatePassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA2v0d2x50ze6we6hiDG999ecj1ZV3o9AI",
@@ -134,10 +137,15 @@
                 .replace(/^_|_$/g, '');
         }
 
-        function getUserDocId() {
-            const storedUser = (localStorage.getItem('cs_sync_user') || '').trim();
-            const storedEmail = (localStorage.getItem('cs_sync_email') || '').trim().toLowerCase();
-            return toDocSlug(storedEmail || storedUser) || 'default_user';
+        function getUserDocId(fbUser = auth.currentUser) {
+            const authEmail = (fbUser?.email || '').trim().toLowerCase();
+            const localEmail = (
+                localStorage.getItem('cs_sync_email') ||
+                localStorage.getItem('cs_sync_registered_email') ||
+                ''
+            ).trim().toLowerCase();
+            const storedUser = (fbUser?.displayName || localStorage.getItem('cs_sync_user') || '').trim();
+            return toDocSlug(authEmail || localEmail || fbUser?.uid || storedUser);
         }
 
         function shouldUseDarkTheme(themeMode) {
@@ -194,7 +202,7 @@
             applyTheme(themeSelect.value);
         }
 
-        async function loadSavedSettings() {
+        async function loadSavedSettings(fbUser = auth.currentUser) {
             const localSettings = {
                 theme: localStorage.getItem('cs_sync_theme') || 'device',
                 privacy: localStorage.getItem('cs_sync_privacy') || 'everyone',
@@ -208,8 +216,11 @@
 
             applySettingsToForm(localSettings);
 
+            const userDocId = getUserDocId(fbUser);
+            if (!userDocId) return;
+
             try {
-                const snap = await getDoc(doc(db, "users", getUserDocId()));
+                const snap = await getDoc(doc(db, "users", userDocId));
                 if (snap.exists()) {
                     const cloudSettings = snap.data()?.settings || {};
                     const merged = {
@@ -284,6 +295,7 @@
             [
                 'cs_sync_user',
                 'cs_sync_email',
+                'cs_sync_registered_email',
                 'cs_sync_role',
                 'cs_sync_program',
                 'cs_sync_batch',
@@ -333,7 +345,10 @@
                     document.getElementById('confirmPassword').value = '';
                 }
 
-                await setDoc(doc(db, "users", getUserDocId()), payload, { merge: true });
+                const userDocId = getUserDocId(auth.currentUser);
+                if (userDocId) {
+                    await setDoc(doc(db, "users", userDocId), payload, { merge: true });
+                }
 
                 setStatusMessage(
                     passResult.passwordChanged
@@ -357,8 +372,11 @@
             }
         });
 
-        loadSavedSettings();
-        window.addEventListener('cssync:auth-ready', loadSavedSettings);
+        onAuthStateChanged(auth, (fbUser) => {
+            loadSavedSettings(fbUser);
+        });
+        loadSavedSettings(auth.currentUser);
+        window.addEventListener('cssync:auth-ready', () => loadSavedSettings(auth.currentUser));
     </script>
 </body>
 </html>

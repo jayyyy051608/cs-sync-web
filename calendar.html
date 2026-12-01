@@ -3,22 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Calendar | CS-Sync UP Mindanao</title>
+    <title>Calendar | CS-Sync UP Mindanao</title>
     <script type="module" src="auth-guard.js"></script>
     <link rel="stylesheet" href="styles/variables.css">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <style>
+        .cal-pill-group {
+            display: inline-flex;
+            align-items: center;
+            background: #f1f3f5;
+            padding: 3px;
+            border-radius: 999px;
+            gap: 2px;
+        }
+        .cal-pill-btn {
+            padding: 6px 14px;
+            border: none;
+            background: transparent;
+            color: #495057;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .cal-pill-btn:hover {
+            background: rgba(123, 17, 19, 0.08);
+            color: var(--up-maroon, #7b1113);
+        }
+        .cal-pill-btn.active {
+            background: var(--up-maroon, #7b1113);
+            color: #ffffff;
+        }
+        .cal-nav-arrow {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color, #dee2e6);
+            background: #ffffff;
+            color: #333;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.15s ease;
+        }
+        .cal-nav-arrow:hover {
+            background: #f8f9fa;
+        }
+        .cal-fab {
+            position: fixed;
+            right: 28px;
+            bottom: 28px;
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: var(--up-maroon, #7b1113);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 6px 18px rgba(123, 17, 19, 0.32);
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 950;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .cal-fab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(123, 17, 19, 0.4);
+        }
+        .cal-now-line {
+            position: relative;
+            height: 2px;
+            background: #212529;
+            margin: 6px 0;
+        }
+        .cal-now-line::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: -4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #212529;
+        }
+        .picker-day-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            font-size: 12px;
+            font-weight: 500;
+            color: #212529;
+            cursor: pointer;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .picker-day-btn:hover {
+            background: #f1f3f5;
+        }
+        .picker-day-btn.selected {
+            background: var(--up-maroon, #7b1113);
+            color: #ffffff;
+            font-weight: 700;
+        }
+        .picker-day-btn.today-ring {
+            border: 1px solid var(--up-maroon, #7b1113);
+        }
+    </style>
 </head>
 <body class="dashboard-body" style="background: var(--bg-color, #f4f6f8); margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
     <!-- In-Page Toast Container -->
     <div id="toastContainer" style="position: fixed; top: 76px; right: 24px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; max-width: 360px; pointer-events: none;"></div>
 
-    <!-- Top Navigation Bar matching Dashboard design -->
+    <!-- Top Navigation Bar -->
     <header style="background: white; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
         <div style="display: flex; align-items: center; gap: 32px;">
-            <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
+            <a href="dashboard.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 30px; height: 30px; object-fit: cover; border-radius: 6px;">
+                <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
+            </a>
             <nav style="display: flex; gap: 24px;">
                 <a href="dashboard.html" style="color: var(--text-muted, #6c757d); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="overlap.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
@@ -55,17 +172,20 @@
             <!-- Profile Avatar & Dropdown Trigger -->
             <div style="position: relative;">
                 <div id="profileTrigger" style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 8px; border-radius: 20px; transition: background 0.2s;">
-                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px;">MS</div>
-                    <span id="userNameDisplay" style="font-size: 13px; font-weight: 600; color: #333;">Maria Santos</span>
+                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; overflow: hidden; position: relative;">
+                        <span id="navAvatarInitials">--</span>
+                        <img id="navAvatarImg" src="" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    </div>
+                    <span id="userNameDisplay" style="font-size: 13px; font-weight: 600; color: #333;">Loading...</span>
                     <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: var(--text-muted);"></i>
                 </div>
 
                 <!-- Profile Settings Drawer Menu -->
                 <div id="profileDropdown" style="display: none; position: absolute; right: 0; top: 46px; width: 240px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; overflow: hidden;">
                     <div style="padding: 16px; border-bottom: 1px solid var(--border-color); background: #fdfdfd;">
-                        <p id="profileDropdownName" style="margin: 0; font-weight: bold; font-size: 13px; color: #333;">Maria Santos</p>
-                        <p id="profileDropdownEmail" style="margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted);">mahalkosiya@up.edu.ph</p>
-                        <span id="roleBadge" style="display: inline-block; margin-top: 6px; background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #495057;">Student • BSCS</span>
+                        <p id="profileDropdownName" style="margin: 0; font-weight: bold; font-size: 13px; color: #333;">Loading...</p>
+                        <p id="profileDropdownEmail" style="margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted);"></p>
+                        <span id="roleBadge" style="display: inline-block; margin-top: 6px; background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #495057;"></span>
                     </div>
                     <div style="padding: 6px 0;">
                         <a href="profile.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-user" style="width: 16px;"></i> My Profile</a>
@@ -81,60 +201,89 @@
         </div>
     </header>
 
-    <!-- Main Content: Calendar & Schedule -->
-    <main style="max-width: 1200px; margin: 32px auto; padding: 0 20px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px;">
-            <div>
-                <h1 style="margin: 0; font-size: 24px; color: #212529;">My Calendar & Schedule</h1>
-                <p style="margin: 4px 0 0 0; font-size: 13px; color: var(--text-muted);">Unified schedule, OCR image scanner, and dynamic view controller.</p>
+    <!-- Main Calendar Workspace -->
+    <main style="max-width: 1240px; margin: 20px auto 64px auto; padding: 0 20px;">
+
+        <!-- Clean Inspiration-Style Calendar Control Header -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                <h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #212529;">Calendar</h1>
+                <div style="display: inline-flex; align-items: center; gap: 6px; margin-left: 4px;">
+                    <button type="button" id="prevRangeBtn" class="cal-nav-arrow" title="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button type="button" id="nextRangeBtn" class="cal-nav-arrow" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <button type="button" id="openDatePickerBtn" style="background: none; border: none; padding: 6px 10px; border-radius: 8px; font-size: 18px; font-weight: 600; color: #212529; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                    <span id="currentViewLabel">December 2026</span>
+                    <i class="fa-solid fa-caret-down" style="font-size: 12px; color: var(--text-muted);"></i>
+                </button>
             </div>
 
-            <!-- View Mode Choices & Actions -->
-            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                <div style="background: white; border: 1px solid var(--border-color); border-radius: 6px; display: flex; overflow: hidden; font-size: 12px;">
-                    <button type="button" class="view-btn" data-view="today" style="padding: 6px 12px; background: none; border: none; cursor: pointer; border-right: 1px solid var(--border-color);">Today</button>
-                    <button type="button" class="view-btn" data-view="schedule" style="padding: 6px 12px; background: none; border: none; cursor: pointer; border-right: 1px solid var(--border-color);">Schedule</button>
-                    <button type="button" class="view-btn" data-view="day" style="padding: 6px 12px; background: none; border: none; cursor: pointer; border-right: 1px solid var(--border-color);">Day</button>
-                    <button type="button" class="view-btn active-view" data-view="week" style="padding: 6px 12px; background: var(--up-maroon); color: white; border: none; cursor: pointer; border-right: 1px solid var(--border-color); font-weight: 600;">Week</button>
-                    <button type="button" class="view-btn" data-view="month" style="padding: 6px 12px; background: none; border: none; cursor: pointer;">Month</button>
+            <!-- Pill View Switcher & Compact Actions -->
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <button type="button" id="todayJumpBtn" style="padding: 7px 14px; background: white; border: 1px solid var(--border-color); border-radius: 999px; font-size: 12px; font-weight: 600; color: #333; cursor: pointer;">Today</button>
+
+                <div class="cal-pill-group" role="tablist" aria-label="Calendar Views">
+                    <button type="button" class="cal-pill-btn view-btn" data-view="schedule"><i class="fa-solid fa-bars-staggered"></i> Schedule</button>
+                    <button type="button" class="cal-pill-btn view-btn" data-view="day"><i class="fa-regular fa-square"></i> Day</button>
+                    <button type="button" class="cal-pill-btn view-btn active" data-view="week"><i class="fa-solid fa-table-columns"></i> Week</button>
+                    <button type="button" class="cal-pill-btn view-btn" data-view="month"><i class="fa-regular fa-calendar-days"></i> Month</button>
                 </div>
+
                 <input type="file" id="scanImageInput" accept="image/*" style="display: none;">
-                <button id="scanImageBtn" type="button" style="padding: 8px 14px; background: white; color: var(--up-maroon); border: 1px solid var(--up-maroon); border-radius: 6px; font-size: 13px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 6px;">
-                    <i class="fa-solid fa-camera"></i> Scan Schedule Image
+                <button id="scanImageBtn" type="button" title="Scan Schedule Image (OCR)" style="padding: 7px 12px; background: white; color: var(--up-maroon); border: 1px solid var(--border-color); border-radius: 999px; font-size: 12px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="fa-solid fa-camera"></i> Scan Image
                 </button>
-                <button id="exportIcsBtn" type="button" style="padding: 8px 14px; background: white; color: #333; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+                <button id="exportIcsBtn" type="button" title="Export schedule as .ics file" style="padding: 7px 12px; background: white; color: #333; border: 1px solid var(--border-color); border-radius: 999px; font-size: 12px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
                     <i class="fa-solid fa-file-export"></i> Export .ics
                 </button>
-                <button id="addEventBtn" type="button" style="padding: 8px 14px; background: var(--up-maroon); color: white; border: none; border-radius: 6px; font-size: 13px; cursor: pointer; font-weight: 600;">+ Add Event</button>
             </div>
         </div>
 
-        <!-- Schedule Layer Controls Panel -->
-        <div style="background: white; padding: 16px 24px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 20px; display: flex; gap: 24px; align-items: center; font-size: 13px; flex-wrap: wrap;">
-            <span style="font-weight: bold; color: var(--up-maroon);">Schedule Layers:</span>
-            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" checked id="layerClasses" style="accent-color: var(--up-maroon);"> Personal Classes</label>
-            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" checked id="layerMeetings" style="accent-color: var(--up-maroon);"> Synced Group Meetings</label>
-            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;"><input type="checkbox" checked id="layerFaculty" style="accent-color: var(--up-maroon);"> Faculty Consultation Hours</label>
-        </div>
-
-        <!-- Dynamic Timetable Matrix Grid Box -->
-        <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px;">
-                <span id="currentViewLabel" style="font-weight: 600; font-size: 14px; color: #333;">Week View • Mon–Sun, November 2026</span>
-                <span id="activeGroupSyncStatus" style="font-size: 12px; color: #2e7d32; font-weight: 600;">⚡ Live Firestore Sync Active</span>
-            </div>
-
-            <!-- Scrollable Calendar Grid Container -->
-            <div style="max-height: 480px; overflow-y: auto; padding-right: 6px;">
-                <div id="calendarGridContainer" style="display: flex; flex-direction: column; gap: 10px;">
-                    <div style="padding: 36px; text-align: center; color: var(--text-muted); border: 1px dashed var(--border-color); border-radius: 8px; background: #fdfdfd;">
-                        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 22px; color: var(--up-maroon); margin-bottom: 10px; display: block;"></i>
-                        <p style="margin: 0; font-size: 13px;">Loading your schedule from Firestore...</p>
-                    </div>
+        <!-- Main Calendar Canvas Card -->
+        <div style="background: white; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 2px 12px rgba(0,0,0,0.03); overflow: hidden;">
+            <div id="calendarGridContainer" style="max-height: 620px; overflow-y: auto;">
+                <div style="padding: 48px; text-align: center; color: var(--text-muted);">
+                    <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 22px; color: var(--up-maroon); margin-bottom: 10px; display: block;"></i>
+                    <p style="margin: 0; font-size: 13px;">Loading your schedule from Firestore...</p>
                 </div>
             </div>
         </div>
     </main>
+
+    <!-- Floating "+" Action Button -->
+    <button id="addEventBtn" type="button" class="cal-fab" title="Add Schedule Block">
+        <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <!-- Mini Date Picker Modal -->
+    <div id="datePickerModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.35); display: none; align-items: center; justify-content: center; z-index: 1250; padding: 16px;">
+        <div style="background: white; width: 100%; max-width: 470px; border-radius: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.2); overflow: hidden; display: grid; grid-template-columns: 155px 1fr;">
+            <div style="background: #f8f9fa; padding: 20px 16px; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <div style="font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px;">Select Date</div>
+                    <div id="pickerBigDateLabel" style="font-size: 24px; font-weight: 700; color: #212529; line-height: 1.2;">Dec 1,<br>2026</div>
+                </div>
+                <div style="font-size: 11px; color: var(--text-muted);">Jump to any date</div>
+            </div>
+            <div style="padding: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span id="pickerMonthYearLabel" style="font-size: 13px; font-weight: 700; color: #212529;">December 2026</span>
+                    <div style="display: flex; gap: 4px;">
+                        <button type="button" id="pickerPrevMonthBtn" class="cal-nav-arrow" style="width: 26px; height: 26px;"><i class="fa-solid fa-chevron-left" style="font-size: 10px;"></i></button>
+                        <button type="button" id="pickerNextMonthBtn" class="cal-nav-arrow" style="width: 26px; height: 26px;"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i></button>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">
+                    <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                </div>
+                <div id="pickerDaysGrid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;"></div>
+                <div style="display: flex; justify-content: flex-end; gap: 14px; margin-top: 14px; padding-top: 8px;">
+                    <button type="button" id="cancelDatePickerBtn" style="background: none; border: none; color: var(--up-maroon); font-size: 12px; font-weight: 600; cursor: pointer;">Cancel</button>
+                    <button type="button" id="confirmDatePickerBtn" style="background: none; border: none; color: var(--up-maroon); font-size: 12px; font-weight: 700; cursor: pointer;">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Tesseract OCR Review & Verification Modal -->
     <div id="ocrReviewModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; z-index: 1200; padding: 16px;">
@@ -186,7 +335,14 @@
             <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
                 <div>
                     <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 4px;">EVENT NAME</label>
-                    <input type="text" id="inputName" placeholder="e.g. CMSC 123 Lecture" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box; background: white;">
+                    <input type="text" id="inputName" placeholder="e.g. CMSC 123 Lecture or Consultation Hours" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box; background: white;">
+                </div>
+                <div id="blockTypeGroup" style="display: none;">
+                    <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 4px;">BLOCK TYPE (FACULTY DIRECTORY)</label>
+                    <select id="inputBlockType" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box; background: white;">
+                        <option value="class" selected>Class / Busy Block (Unclickable in Directory)</option>
+                        <option value="consultation">Consultation Slot (Bookable by Students)</option>
+                    </select>
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                     <div>
@@ -222,7 +378,7 @@
                 </div>
                 <div>
                     <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 4px;">LOCATION</label>
-                    <input type="text" id="inputWhere" placeholder="e.g. Vel Amor Hall Lab 2" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box; background: white;">
+                    <input type="text" id="inputWhere" placeholder="e.g. Vel Amor Hall Lab 2 or Faculty Room" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box; background: white;">
                 </div>
                 <div>
                     <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 4px;">NOTES</label>
@@ -239,14 +395,14 @@
 
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
         import { getFirestore, collection, query, where, onSnapshot, doc, getDoc, setDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA2v0d2x50ze6we6hiDG999ecj1ZV3o9AI",
             authDomain: "cs-sync-8a6a0.firebaseapp.com",
             projectId: "cs-sync-8a6a0",
-            storageBucket: "cs-sync-8a6a0.appspot.com",
+            storageBucket: "cs-sync-8a6a0.firebasestorage.app",
             messagingSenderId: "340561797624",
             appId: "1:34056179764:web:f417af5001d576882d360d",
             measurementId: "G-F663CN4012"
@@ -258,6 +414,9 @@
 
         let teamCount = 1;
         let currentView = 'week';
+        let focusedDate = new Date();
+        let pickerMonthDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth(), 1);
+        let pickerTempDate = new Date(focusedDate);
         let editingScheduleIndex = null;
         let syncedGroupMeetings = [];
         let acceptedConsultations = [];
@@ -268,6 +427,7 @@
         let hasInitialCalNotifSnap = false;
         let activeCalendarUnsubs = [];
         let calendarInitialized = false;
+        let activeSessionKey = '';
         const DEFAULT_BLOCK_MINUTES = 60;
 
         function escapeHtml(value = '') {
@@ -277,6 +437,36 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        function isSameDay(a, b) {
+            return a.getFullYear() === b.getFullYear() &&
+                a.getMonth() === b.getMonth() &&
+                a.getDate() === b.getDate();
+        }
+
+        function getWeekDates(baseDate) {
+            const start = new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate());
+            start.setDate(start.getDate() - start.getDay());
+            return Array.from({ length: 7 }, (_, i) => {
+                const d = new Date(start);
+                d.setDate(start.getDate() + i);
+                return d;
+            });
+        }
+
+        function formatCompactHour(mins) {
+            const h24 = Math.floor(mins / 60);
+            const m = mins % 60;
+            const period = h24 >= 12 ? 'PM' : 'AM';
+            const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+            return m === 0 ? `${h12} ${period}` : `${h12}:${String(m).padStart(2, '0')} ${period}`;
+        }
+
+        function formatRangeCompact(item) {
+            const r = parseScheduleItemRange(item);
+            if (!r) return item.time || '';
+            return `${formatCompactHour(r.start)} – ${formatCompactHour(r.end)}`;
         }
 
         function showToast(message, type = 'info') {
@@ -401,42 +591,90 @@
             return 'student';
         }
 
-        function getSessionIdentity() {
-            const name = (localStorage.getItem('cs_sync_user') || 'Maria Santos').trim();
-            const email = (localStorage.getItem('cs_sync_email') || 'mahalkosiya@up.edu.ph').trim();
+        function getSessionIdentity(fbUser = auth.currentUser) {
+            const authEmail = (fbUser?.email || '').trim().toLowerCase();
+            const localEmail = (
+                localStorage.getItem('cs_sync_email') ||
+                localStorage.getItem('cs_sync_registered_email') ||
+                ''
+            ).trim().toLowerCase();
+            const email = authEmail || localEmail;
+
+            const authName = (fbUser?.displayName || '').trim();
+            const localName = (localStorage.getItem('cs_sync_user') || '').trim();
+            const name = authName || localName;
+
+            const program = (localStorage.getItem('cs_sync_program') || '').trim();
+            const avatar = localStorage.getItem('cs_sync_avatar') || fbUser?.photoURL || '';
             const rawRole = (localStorage.getItem('cs_sync_role') || '').trim().toLowerCase();
-            const role = rawRole || detectUserRole(name, email);
-            localStorage.setItem('cs_sync_role', role);
+            const role = rawRole || (email || name ? detectUserRole(name, email) : '');
+
+            if (email) {
+                localStorage.setItem('cs_sync_email', email);
+                localStorage.setItem('cs_sync_registered_email', email);
+            }
+            if (name) {
+                localStorage.setItem('cs_sync_user', name);
+            }
+            if (role) {
+                localStorage.setItem('cs_sync_role', role);
+            }
+
             const isFaculty = role === 'faculty' || role === 'professor';
-            return { name, email, role, isFaculty };
+            return { name, email, program, avatar, role, isFaculty, uid: fbUser?.uid || '' };
         }
 
-        function syncHeaderIdentity() {
-            const session = getSessionIdentity();
-            document.getElementById('userNameDisplay').textContent = session.name;
-            document.getElementById('profileDropdownName').textContent = session.name;
+        function syncHeaderIdentity(fbUser = auth.currentUser) {
+            const session = getSessionIdentity(fbUser);
+            const displayName = session.name || 'Account';
+            document.getElementById('userNameDisplay').textContent = displayName;
+            document.getElementById('profileDropdownName').textContent = displayName;
             document.getElementById('profileDropdownEmail').textContent = session.email;
-            document.getElementById('userAvatar').textContent = session.name
-                .split(' ')
+
+            const blockTypeGroup = document.getElementById('blockTypeGroup');
+            if (blockTypeGroup) {
+                blockTypeGroup.style.display = session.isFaculty ? 'block' : 'none';
+            }
+
+            const initials = session.name
+                .split(/\s+/)
                 .filter(Boolean)
                 .map(n => n[0])
                 .join('')
                 .substring(0, 2)
-                .toUpperCase() || 'MS';
+                .toUpperCase() || '--';
+
+            const navInitialsEl = document.getElementById('navAvatarInitials');
+            const navImgEl = document.getElementById('navAvatarImg');
+            if (navInitialsEl) navInitialsEl.textContent = initials;
+            if (navImgEl) {
+                if (session.avatar) {
+                    navImgEl.src = session.avatar;
+                    navImgEl.style.display = 'block';
+                    if (navInitialsEl) navInitialsEl.style.display = 'none';
+                } else {
+                    navImgEl.style.display = 'none';
+                    if (navInitialsEl) navInitialsEl.style.display = 'block';
+                }
+            }
+
             const roleBadge = document.getElementById('roleBadge');
             if (roleBadge) {
-                roleBadge.textContent = session.isFaculty ? 'Faculty • CS' : 'Student • BSCS';
+                const roleText = session.isFaculty ? 'Faculty' : (session.role ? 'Student' : '');
+                roleBadge.textContent = roleText && session.program
+                    ? `${roleText} • ${session.program}`
+                    : (roleText || session.program);
             }
         }
 
-        function getUserDocId() {
-            const session = getSessionIdentity();
-            return toDocSlug(session.email || session.name) || 'default_user';
+        function getUserDocId(fbUser = auth.currentUser) {
+            const session = getSessionIdentity(fbUser);
+            return toDocSlug(session.email || session.uid || session.name) || '';
         }
 
-        function getActiveScheduleStorageKey() {
-            const session = getSessionIdentity();
-            const identity = (session.email || session.name || 'default').trim().toLowerCase();
+        function getActiveScheduleStorageKey(fbUser = auth.currentUser) {
+            const session = getSessionIdentity(fbUser);
+            const identity = (session.email || session.uid || session.name || 'default').trim().toLowerCase();
             return `cs_sync_schedule_${encodeURIComponent(identity)}`;
         }
 
@@ -545,6 +783,7 @@
                     time: formatNormalizedTime(raw.time || '09:00 AM'),
                     location: String(raw.location || '').trim(),
                     notes: String(raw.notes || '').trim(),
+                    type: raw.type || (String(raw.title || '').toLowerCase().includes('consultation') ? 'consultation' : 'class'),
                     subjectTag: raw.subjectTag || inferSubjectTag(raw.title, raw.notes, raw.location)
                 };
                 const key = buildScheduleDedupeKey(normalizedItem);
@@ -570,16 +809,21 @@
         async function saveScheduleToFirestore(items) {
             const safeList = deduplicateScheduleItems(items);
             const docId = getUserDocId();
+            if (!docId) return;
             const session = getSessionIdentity();
 
             try {
-                await setDoc(doc(db, "users", docId), {
-                    fullName: session.name,
+                const payload = {
                     email: session.email,
-                    role: session.role,
+                    role: session.role || 'student',
                     schedule: safeList,
                     scheduleUpdatedAt: new Date().toISOString()
-                }, { merge: true });
+                };
+                if (session.name) {
+                    payload.name = session.name;
+                    payload.fullName = session.name;
+                }
+                await setDoc(doc(db, "users", docId), payload, { merge: true });
             } catch (err) {
                 console.warn("Could not sync schedule to Firestore users doc:", err);
             }
@@ -611,6 +855,11 @@
             document.getElementById('saveEventBtn').textContent = 'Update Event';
             document.getElementById('inputName').value = item.title || '';
 
+            const blockTypeSelect = document.getElementById('inputBlockType');
+            if (blockTypeSelect) {
+                blockTypeSelect.value = String(item.type || '').toLowerCase() === 'consultation' ? 'consultation' : 'class';
+            }
+
             const timeSelect = document.getElementById('inputTime');
             const normalizedTime = formatNormalizedTime(item.time || '09:00 AM');
             const startToken = normalizedTime.split(' - ')[0];
@@ -623,9 +872,13 @@
             document.getElementById('eventModal').style.display = 'flex';
         }
 
-        function upsertScheduleItemFromModal({ name, time, day, location, notes }) {
+        function upsertScheduleItemFromModal({ name, time, day, location, notes, blockType }) {
             const existing = readCustomSchedule();
             const subjectTag = inferSubjectTag(name, notes, location);
+            const resolvedType = blockType === 'consultation' || name.toLowerCase().includes('consultation')
+                ? 'consultation'
+                : 'class';
+
             if (typeof editingScheduleIndex === 'number' && editingScheduleIndex >= 0 && editingScheduleIndex < existing.length) {
                 const prev = existing[editingScheduleIndex] || {};
                 existing[editingScheduleIndex] = {
@@ -635,11 +888,12 @@
                     day,
                     location,
                     notes,
+                    type: resolvedType,
                     subjectTag,
                     updatedAt: new Date().toISOString()
                 };
             } else {
-                existing.push({ title: name, time, day, location, notes, subjectTag });
+                existing.push({ title: name, time, day, location, notes, type: resolvedType, subjectTag });
             }
             writeCustomSchedule(existing);
             renderCalendarView(currentView);
@@ -647,10 +901,21 @@
 
         async function syncScheduleFromCloud() {
             const docId = getUserDocId();
+            if (!docId) return;
             try {
                 const snap = await getDoc(doc(db, "users", docId));
                 if (snap.exists()) {
                     const data = snap.data() || {};
+                    const cloudName = String(data.name || data.fullName || data.displayName || '').trim();
+                    const cloudProgram = String(data.program || '').trim();
+                    const cloudRole = String(data.role || '').trim().toLowerCase();
+                    const cloudAvatar = typeof data.avatar === 'string' && data.avatar ? data.avatar : '';
+                    if (cloudName) localStorage.setItem('cs_sync_user', cloudName);
+                    if (cloudProgram) localStorage.setItem('cs_sync_program', cloudProgram);
+                    if (cloudRole) localStorage.setItem('cs_sync_role', cloudRole);
+                    if (cloudAvatar) localStorage.setItem('cs_sync_avatar', cloudAvatar);
+                    syncHeaderIdentity();
+
                     if (Array.isArray(data.schedule)) {
                         const cloudDeduped = deduplicateScheduleItems(data.schedule);
                         localStorage.setItem(getActiveScheduleStorageKey(), JSON.stringify(cloudDeduped));
@@ -667,6 +932,11 @@
 
         function subscribeToUserScheduleLive() {
             const docId = getUserDocId();
+            if (!docId) {
+                calendarInitialized = true;
+                renderCalendarView(currentView);
+                return () => {};
+            }
             const userRef = doc(db, "users", docId);
             return onSnapshot(
                 userRef,
@@ -677,6 +947,16 @@
                         return;
                     }
                     const data = snap.data() || {};
+                    const cloudName = String(data.name || data.fullName || data.displayName || '').trim();
+                    const cloudProgram = String(data.program || '').trim();
+                    const cloudRole = String(data.role || '').trim().toLowerCase();
+                    const cloudAvatar = typeof data.avatar === 'string' && data.avatar ? data.avatar : '';
+                    if (cloudName) localStorage.setItem('cs_sync_user', cloudName);
+                    if (cloudProgram) localStorage.setItem('cs_sync_program', cloudProgram);
+                    if (cloudRole) localStorage.setItem('cs_sync_role', cloudRole);
+                    if (cloudAvatar) localStorage.setItem('cs_sync_avatar', cloudAvatar);
+                    syncHeaderIdentity();
+
                     if (Array.isArray(data.schedule)) {
                         const cloudDeduped = deduplicateScheduleItems(data.schedule);
                         localStorage.setItem(getActiveScheduleStorageKey(), JSON.stringify(cloudDeduped));
@@ -728,11 +1008,14 @@
                     renderCalendarNotifications();
 
                     const session = getSessionIdentity();
+                    const docId = getUserDocId();
                     const userUpdates = { notifications: nextList };
                     if (target?.meetingBlock) {
                         userUpdates.schedule = arrayUnion(target.meetingBlock);
                     }
-                    await setDoc(doc(db, "users", getUserDocId()), userUpdates, { merge: true });
+                    if (docId) {
+                        await setDoc(doc(db, "users", docId), userUpdates, { merge: true });
+                    }
 
                     if (target?.meetingBlock) {
                         const updatedLocal = deduplicateScheduleItems([...readCustomSchedule(), target.meetingBlock]);
@@ -741,12 +1024,14 @@
                     }
 
                     if (target?.groupName) {
-                        const slug = toDocSlug(target.groupName) || 'final_project_cmsc_3';
-                        localStorage.setItem('cs_sync_active_group', target.groupName);
-                        await setDoc(doc(db, "groups", slug), {
-                            groupName: target.groupName,
-                            teammates: arrayUnion(session.name)
-                        }, { merge: true });
+                        const slug = toDocSlug(target.groupName);
+                        if (slug) {
+                            localStorage.setItem('cs_sync_active_group', target.groupName);
+                            await setDoc(doc(db, "groups", slug), {
+                                groupName: target.groupName,
+                                teammates: arrayUnion(session.name || session.email)
+                            }, { merge: true });
+                        }
                     }
 
                     const senderEmail = target?.senderEmail || target?.requesterEmail || '';
@@ -755,7 +1040,7 @@
                             toEmail: senderEmail,
                             toName: target?.senderName || target?.requesterName || '',
                             subject: `CS-Sync Invite Accepted: ${target?.title || 'Request'}`,
-                            message: `${session.name} accepted "${target?.title || 'Request'}".`,
+                            message: `${session.name || session.email} accepted "${target?.title || 'Request'}".`,
                             requestType: 'invite_accepted'
                         });
                     }
@@ -771,7 +1056,10 @@
                     const nextList = cloudNotifications.filter(x => x.id !== id);
                     cloudNotifications = nextList;
                     renderCalendarNotifications();
-                    await setDoc(doc(db, "users", getUserDocId()), { notifications: nextList }, { merge: true });
+                    const docId = getUserDocId();
+                    if (docId) {
+                        await setDoc(doc(db, "users", docId), { notifications: nextList }, { merge: true });
+                    }
 
                     const senderEmail = target?.senderEmail || target?.requesterEmail || '';
                     if (senderEmail) {
@@ -780,7 +1068,7 @@
                             toEmail: senderEmail,
                             toName: target?.senderName || target?.requesterName || '',
                             subject: `CS-Sync Invite Declined: ${target?.title || 'Request'}`,
-                            message: `${session.name} declined "${target?.title || 'Request'}".`,
+                            message: `${session.name || session.email} declined "${target?.title || 'Request'}".`,
                             requestType: 'invite_declined'
                         });
                     }
@@ -791,7 +1079,9 @@
         }
 
         function subscribeToCalendarNotificationsLive() {
-            const userRef = doc(db, "users", getUserDocId());
+            const docId = getUserDocId();
+            if (!docId) return () => {};
+            const userRef = doc(db, "users", docId);
             seenCalNotifIds = new Set();
             hasInitialCalNotifSnap = false;
 
@@ -825,8 +1115,10 @@
         window.clearAllCalendarNotifications = async function() {
             cloudNotifications = [];
             renderCalendarNotifications();
+            const docId = getUserDocId();
+            if (!docId) return;
             try {
-                await setDoc(doc(db, "users", getUserDocId()), { notifications: [] }, { merge: true });
+                await setDoc(doc(db, "users", docId), { notifications: [] }, { merge: true });
                 showToast("Notifications cleared.", 'info');
             } catch (err) {
                 console.warn("Could not clear notifications in Firestore:", err);
@@ -861,17 +1153,6 @@
                 endMins = startMins + DEFAULT_BLOCK_MINUTES;
             }
             return { start: startMins, end: endMins };
-        }
-
-        function getRowSlotRange(slotTimeStr, durationMinutes = DEFAULT_BLOCK_MINUTES) {
-            const start = parseClockToMinutes(slotTimeStr);
-            if (start === null) return null;
-            return { start, end: start + durationMinutes };
-        }
-
-        function rangesOverlap(a, b) {
-            if (!a || !b) return false;
-            return a.start < b.end && a.end > b.start;
         }
 
         function parseConsultationSlot(slotStr = '') {
@@ -969,21 +1250,22 @@
             const session = getSessionIdentity();
             const userLower = session.name.trim().toLowerCase();
             const emailLower = session.email.trim().toLowerCase();
-            const statusEl = document.getElementById('activeGroupSyncStatus');
+
+            if (!userLower && !emailLower) {
+                return () => {};
+            }
 
             return onSnapshot(
                 collection(db, "groups"),
                 (snap) => {
                     const merged = new Map();
-                    let activeGroupsCount = 0;
 
                     snap.forEach((docSnap) => {
                         const data = docSnap.data() || {};
                         const mates = Array.isArray(data.teammates) ? data.teammates.map(m => String(m).trim().toLowerCase()) : [];
-                        const isMember = mates.includes(userLower) || mates.includes(emailLower);
+                        const isMember = (userLower && mates.includes(userLower)) || (emailLower && mates.includes(emailLower));
                         if (!isMember) return;
 
-                        activeGroupsCount++;
                         const { count, parsedMeetings } = extractGroupMeetingsFromDoc(docSnap.id, data);
                         teamCount = count;
                         parsedMeetings.forEach(m => {
@@ -992,11 +1274,6 @@
                     });
 
                     syncedGroupMeetings = Array.from(merged.values());
-                    if (statusEl) {
-                        statusEl.textContent = activeGroupsCount > 0
-                            ? `⚡ Live Sync (${activeGroupsCount} Group${activeGroupsCount > 1 ? 's' : ''})`
-                            : '⚡ Live Firestore Sync Active';
-                    }
                     renderCalendarView(currentView);
                 },
                 (err) => {
@@ -1006,42 +1283,44 @@
         }
 
         function getCombinedCalendarItems() {
-            const showClasses = document.getElementById('layerClasses')?.checked !== false;
-            const showMeetings = document.getElementById('layerMeetings')?.checked !== false;
-            const showFaculty = document.getElementById('layerFaculty')?.checked !== false;
-
             const customList = readCustomSchedule();
-            const personalItems = showClasses
-                ? customList
-                    .filter(item => item?.type !== 'group_meeting')
-                    .map((item) => {
-                        const originalIdx = customList.indexOf(item);
-                        return { ...item, customIndex: originalIdx };
-                    })
-                : [];
-            const consultationItems = showFaculty ? acceptedConsultations : [];
+            const personalItems = customList
+                .filter(item => item?.type !== 'group_meeting')
+                .map((item) => {
+                    const originalIdx = customList.indexOf(item);
+                    return { ...item, customIndex: originalIdx };
+                });
 
             const meetingMap = new Map();
-            if (showMeetings) {
-                syncedGroupMeetings.forEach(m => {
-                    const key = m.id || buildScheduleDedupeKey(m);
-                    meetingMap.set(key, m);
-                });
-                customList.filter(item => item?.type === 'group_meeting').forEach((m, idx) => {
-                    const key = m.id || buildScheduleDedupeKey(m);
-                    if (!meetingMap.has(key)) {
-                        meetingMap.set(key, {
-                            ...m,
-                            id: m.id || `local_group_mtg_${idx}`,
-                            type: 'group_meeting',
-                            isGroupMeeting: true,
-                            teammateCount: Array.isArray(m.teammates) && m.teammates.length > 0 ? m.teammates.length : teamCount
-                        });
-                    }
-                });
-            }
+            syncedGroupMeetings.forEach(m => {
+                const key = m.id || buildScheduleDedupeKey(m);
+                meetingMap.set(key, m);
+            });
+            customList.filter(item => item?.type === 'group_meeting').forEach((m, idx) => {
+                const key = m.id || buildScheduleDedupeKey(m);
+                if (!meetingMap.has(key)) {
+                    meetingMap.set(key, {
+                        ...m,
+                        id: m.id || `local_group_mtg_${idx}`,
+                        type: 'group_meeting',
+                        isGroupMeeting: true,
+                        teammateCount: Array.isArray(m.teammates) && m.teammates.length > 0 ? m.teammates.length : teamCount
+                    });
+                }
+            });
 
-            return [...personalItems, ...consultationItems, ...Array.from(meetingMap.values())];
+            return [...personalItems, ...acceptedConsultations, ...Array.from(meetingMap.values())];
+        }
+
+        function getEventCardColors(item) {
+            const isMtg = Boolean(item.isGroupMeeting || item.type === 'group_meeting');
+            if (isMtg) {
+                return { bg: '#d1e7dd', text: '#0f5132', border: '#a3cfbb' };
+            }
+            if (item.isConsultation || item.type === 'consultation') {
+                return { bg: '#fff3cd', text: '#664d03', border: '#ffecb5' };
+            }
+            return { bg: '#f8d7da', text: '#7b1113', border: '#f1aeb5' };
         }
 
         function escapeIcsText(str = '') {
@@ -1152,8 +1431,27 @@
         window.openEditScheduleItem = openEditScheduleItem;
         window.upsertScheduleItemFromModal = upsertScheduleItemFromModal;
         window.syncScheduleFromCloud = syncScheduleFromCloud;
+        window.jumpToCalendarDate = function(year, month, day) {
+            focusedDate = new Date(year, month, day);
+            currentView = 'day';
+            updateViewButtonsUI('day');
+            renderCalendarView('day');
+        };
 
-        async function initializeCalendarSession() {
+        async function initializeCalendarSession(fbUser = auth.currentUser) {
+            const session = getSessionIdentity(fbUser);
+            const nextKey = `${session.email}|${session.uid}|${session.name}`;
+            syncHeaderIdentity(fbUser);
+            syncCalPushButton();
+
+            if (!session.email && !session.uid && !session.name) {
+                return;
+            }
+            if (nextKey === activeSessionKey && activeCalendarUnsubs.length > 0) {
+                return;
+            }
+            activeSessionKey = nextKey;
+
             activeCalendarUnsubs.forEach(fn => {
                 if (typeof fn === 'function') fn();
             });
@@ -1164,8 +1462,6 @@
             facultyAcceptedConsultations = [];
             cloudNotifications = [];
 
-            syncHeaderIdentity();
-            syncCalPushButton();
             await syncScheduleFromCloud();
             calendarInitialized = true;
             renderCalendarView(currentView);
@@ -1178,25 +1474,46 @@
             );
         }
 
-        window.addEventListener('DOMContentLoaded', initializeCalendarSession);
-        window.addEventListener('cssync:auth-ready', initializeCalendarSession);
-
-        ['layerClasses', 'layerMeetings', 'layerFaculty'].forEach(id => {
-            const checkbox = document.getElementById(id);
-            if (checkbox) {
-                checkbox.addEventListener('change', () => renderCalendarView(currentView));
-            }
+        onAuthStateChanged(auth, (fbUser) => {
+            void initializeCalendarSession(fbUser);
         });
+        window.addEventListener('DOMContentLoaded', () => {
+            void initializeCalendarSession(auth.currentUser);
+        });
+        window.addEventListener('cssync:auth-ready', () => {
+            void initializeCalendarSession(auth.currentUser);
+        });
+
+        function updateHeaderDateTitle(viewType) {
+            const viewLabel = document.getElementById('currentViewLabel');
+            if (!viewLabel) return;
+
+            if (viewType === 'week') {
+                const weekDates = getWeekDates(focusedDate);
+                const first = weekDates[0];
+                const last = weekDates[6];
+                if (first.getMonth() === last.getMonth()) {
+                    viewLabel.textContent = first.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+                } else {
+                    const m1 = first.toLocaleDateString('en-US', { month: 'short' });
+                    const m2 = last.toLocaleDateString('en-US', { month: 'short' });
+                    viewLabel.textContent = `${m1} – ${m2} ${last.getFullYear()}`;
+                }
+            } else {
+                viewLabel.textContent = focusedDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+            }
+        }
 
         window.renderCalendarView = function(viewType = currentView) {
             currentView = viewType;
+            updateHeaderDateTitle(viewType);
+
             const container = document.getElementById('calendarGridContainer');
-            const viewLabel = document.getElementById('currentViewLabel');
-            if (!container || !viewLabel) return;
+            if (!container) return;
 
             if (!calendarInitialized) {
                 container.innerHTML = `
-                    <div style="padding: 36px; text-align: center; color: var(--text-muted); border: 1px dashed var(--border-color); border-radius: 8px; background: #fdfdfd;">
+                    <div style="padding: 48px; text-align: center; color: var(--text-muted);">
                         <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 22px; color: var(--up-maroon); margin-bottom: 10px; display: block;"></i>
                         <p style="margin: 0; font-size: 13px;">Loading your schedule from Firestore...</p>
                     </div>
@@ -1204,205 +1521,406 @@
                 return;
             }
 
+            const now = new Date();
+            const nowMinutes = now.getHours() * 60 + now.getMinutes();
             const customItems = getCombinedCalendarItems();
+            const weekdaysShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-            if (viewType === 'week') {
-                viewLabel.textContent = 'Week View • Mon–Sun, November 2026';
-                const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-                const colTemplate = '100px repeat(7, 1fr)';
-                const timeSlots = ['07:00 AM', '08:00 AM', '10:00 AM', '01:00 PM', '03:00 PM', '05:00 PM', '07:00 PM'];
+            // 1. SCHEDULE VIEW
+            if (viewType === 'schedule') {
+                const weekDates = getWeekDates(focusedDate);
+                const rowsHtml = weekDates.map((dateObj) => {
+                    const dayShort = weekdaysShort[dateObj.getDay()];
+                    const isFocused = isSameDay(dateObj, focusedDate);
+                    const isToday = isSameDay(dateObj, now);
+                    const dayItems = customItems
+                        .filter(item => normalizeDayShort(item.day) === dayShort)
+                        .sort((a, b) => (parseScheduleItemRange(a)?.start ?? 0) - (parseScheduleItemRange(b)?.start ?? 0));
 
-                const headerRow = `
-                    <div style="display: grid; grid-template-columns: ${colTemplate}; font-weight: bold; font-size: 13px; text-align: center; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">
-                        <span>Time</span>
-                        ${days.map(d => `<span>${d}</span>`).join('')}
-                    </div>
-                `;
+                    let insertedNowLine = false;
+                    const eventCardsHtml = dayItems.map((item) => {
+                        const range = parseScheduleItemRange(item);
+                        const colors = getEventCardColors(item);
+                        const isMtg = Boolean(item.isGroupMeeting || item.type === 'group_meeting');
+                        const canEditDelete = !item.isConsultation && !isMtg && typeof item.customIndex === 'number' && item.customIndex >= 0;
 
-                const bodyRows = timeSlots.map((t, idx) => {
-                    const nextSlot = timeSlots[idx + 1];
-                    const slotStart = parseClockToMinutes(t);
-                    const nextStart = nextSlot ? parseClockToMinutes(nextSlot) : (slotStart !== null ? slotStart + 120 : null);
-                    const slotDuration = (slotStart !== null && nextStart !== null && nextStart > slotStart)
-                        ? (nextStart - slotStart)
-                        : DEFAULT_BLOCK_MINUTES;
-                    const slotRange = getRowSlotRange(t, slotDuration);
-
-                    const cells = days.map((d) => {
-                        const matched = customItems.filter(item => {
-                            const itemDay = normalizeDayShort(item.day);
-                            if (itemDay !== d) return false;
-                            const itemRange = parseScheduleItemRange(item);
-                            return rangesOverlap(slotRange, itemRange);
-                        });
-
-                        if (matched.length > 0) {
-                            const cards = [];
-                            matched.forEach(m => {
-                                const isMtg = Boolean(m.isGroupMeeting || m.type === 'group_meeting');
-                                const cardStyle = isMtg
-                                    ? 'background: #c3e6cb; color: #155724; border: 2px solid #28a745;'
-                                    : (m.isConsultation
-                                        ? 'background: #e7f1ff; color: #084298; border: 1px solid #9ec5fe;'
-                                        : 'background: #f8d7da; color: #7b1113; border: 1px solid #f1aeb5;');
-                                const canEditDelete = !m.isConsultation && !isMtg && typeof m.customIndex === 'number' && m.customIndex >= 0;
-                                const actionControls = canEditDelete
-                                    ? `
-                                        <div style="position:absolute; top:3px; right:4px; display:flex; gap:2px; align-items:center;">
-                                            <button type="button" onclick="window.openEditScheduleItem(${m.customIndex})" title="Edit block" style="background:none; border:none; color:inherit; font-weight:bold; cursor:pointer; font-size:11px; line-height:1; padding:0 2px;"><i class="fa-solid fa-pen"></i></button>
-                                            <button type="button" onclick="window.removeCustomScheduleItem(${m.customIndex})" title="Delete block" style="background:none; border:none; color:inherit; font-weight:bold; cursor:pointer; font-size:12px; line-height:1; padding:0 2px;">&times;</button>
-                                        </div>
-                                    `
-                                    : '';
-                                const prefix = isMtg ? '🚀 ' : (m.isConsultation ? '🤝 ' : '');
-                                const countSuffix = isMtg && m.teammateCount ? ` (${m.teammateCount})` : '';
-                                cards.push(`
-                                    <div title="${escapeHtml(m.location || '')}" style="position:relative; ${cardStyle} padding: 8px 30px 8px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; line-height: 1.3;">
-                                        ${actionControls}
-                                        <div>${prefix}${escapeHtml(m.title)}${countSuffix}</div>
-                                        ${m.time ? `<div style="font-size: 9px; font-weight: 600; opacity: 0.9;">${escapeHtml(m.time)}</div>` : ''}
-                                        ${m.location ? `<div style="font-size: 10px; font-weight: 400; opacity: 0.85;">${escapeHtml(m.location)}</div>` : ''}
-                                    </div>
-                                `);
-                            });
-                            return `<div style="display: flex; flex-direction: column; gap: 4px;">${cards.join('')}</div>`;
+                        let nowBar = '';
+                        if (isToday && !insertedNowLine && range && range.start >= nowMinutes) {
+                            insertedNowLine = true;
+                            nowBar = `<div class="cal-now-line"></div>`;
                         }
 
-                        return `<div style="background: #f8f9fa; border: 1px dashed var(--border-color); padding: 12px 8px; border-radius: 4px; color: var(--text-muted); min-height: 44px; display: flex; align-items: center; justify-content: center;">-</div>`;
+                        const actionsHtml = canEditDelete
+                            ? `
+                                <div style="display: flex; gap: 6px; align-items: center;">
+                                    <button type="button" onclick="window.openEditScheduleItem(${item.customIndex})" title="Edit block" style="background: rgba(255,255,255,0.65); border: none; color: inherit; width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-size: 11px;"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" onclick="window.removeCustomScheduleItem(${item.customIndex})" title="Delete block" style="background: rgba(255,255,255,0.65); border: none; color: inherit; width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold;">&times;</button>
+                                </div>
+                            `
+                            : '';
+
+                        const timeLocLine = `${escapeHtml(formatRangeCompact(item))}${item.location ? ` at ${escapeHtml(item.location)}` : ''}`;
+
+                        return `
+                            ${nowBar}
+                            <div style="background: ${colors.bg}; color: ${colors.text}; border: 1px solid ${colors.border}; border-radius: 12px; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+                                <div>
+                                    <div style="font-size: 13px; font-weight: 700;">${escapeHtml(item.title)}</div>
+                                    <div style="font-size: 12px; opacity: 0.9; margin-top: 2px;">${timeLocLine}</div>
+                                </div>
+                                ${actionsHtml}
+                            </div>
+                        `;
                     }).join('');
 
+                    const trailingNowBar = (isToday && !insertedNowLine) ? `<div class="cal-now-line"></div>` : '';
+                    const badgeStyle = (isFocused || isToday)
+                        ? 'background: var(--up-maroon); color: white;'
+                        : 'background: transparent; color: #212529;';
+
                     return `
-                        <div style="display: grid; grid-template-columns: ${colTemplate}; gap: 6px; align-items: stretch; font-size: 12px; text-align: center; min-height: 55px;">
-                            <span style="font-weight: 600; color: var(--text-muted); text-align: left; display: flex; align-items: center;">${t}</span>
-                            ${cells}
+                        <div style="display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 16px 24px; border-bottom: 1px solid #f1f3f5; align-items: start;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 11px; font-weight: 600; color: ${(isFocused || isToday) ? 'var(--up-maroon)' : 'var(--text-muted)'}; margin-bottom: 4px;">${dayShort}</div>
+                                <div style="width: 38px; height: 38px; border-radius: 50%; ${badgeStyle} display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700;">${dateObj.getDate()}</div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 8px;">
+                                ${eventCardsHtml || `<div style="padding: 10px 14px; border-radius: 10px; background: #f8f9fa; color: var(--text-muted); font-size: 12px;">No events scheduled</div>`}
+                                ${trailingNowBar}
+                            </div>
                         </div>
                     `;
                 }).join('');
 
-                const emptyBanner = customItems.length === 0
-                    ? `<div style="padding: 12px 16px; background: #fdfdfd; border: 1px dashed var(--border-color); border-radius: 6px; text-align: center; font-size: 12px; color: var(--text-muted);">No schedule blocks yet for this account. Click <strong>+ Add Event</strong> or <strong>Scan Schedule Image</strong> to add your classes or availability.</div>`
-                    : '';
+                container.innerHTML = rowsHtml;
 
-                container.innerHTML = headerRow + bodyRows + emptyBanner;
+            // 2. DAY VIEW
+            } else if (viewType === 'day') {
+                const startHour = 7;
+                const endHour = 21;
+                const hourHeight = 56;
+                const totalHeight = (endHour - startHour) * hourHeight;
+                const dayShort = weekdaysShort[focusedDate.getDay()];
+                const isToday = isSameDay(focusedDate, now);
+                const dayItems = customItems.filter(item => normalizeDayShort(item.day) === dayShort);
 
-            } else if (viewType === 'schedule') {
-                viewLabel.textContent = 'Schedule List View • Scrollable';
-                const customRowsHtml = customItems.map(item => {
+                const hourLabelsHtml = Array.from({ length: endHour - startHour }, (_, idx) => {
+                    const h = startHour + idx;
+                    const label = h === 12 ? '12 PM' : (h > 12 ? `${h - 12} PM` : `${h} AM`);
+                    return `<div style="height: ${hourHeight}px; font-size: 11px; color: var(--text-muted); text-align: right; padding-right: 12px; transform: translateY(-7px);">${label}</div>`;
+                }).join('');
+
+                const gridLinesHtml = Array.from({ length: endHour - startHour }, (_, idx) => {
+                    return `<div style="position: absolute; left: 0; right: 0; top: ${idx * hourHeight}px; height: ${hourHeight}px; border-top: 1px solid #eceff3;"></div>`;
+                }).join('');
+
+                const eventBlocksHtml = dayItems.map(item => {
+                    const range = parseScheduleItemRange(item);
+                    if (!range) return '';
+                    const clampedStart = Math.max(startHour * 60, range.start);
+                    const clampedEnd = Math.min(endHour * 60, Math.max(clampedStart + 30, range.end));
+                    const topPx = ((clampedStart - startHour * 60) / 60) * hourHeight + 2;
+                    const heightPx = Math.max(36, ((clampedEnd - clampedStart) / 60) * hourHeight - 4);
+                    const colors = getEventCardColors(item);
                     const isMtg = Boolean(item.isGroupMeeting || item.type === 'group_meeting');
-                    const rowStyle = isMtg
-                        ? 'background: #e8f5e9; border: 1px solid #c8e6c9;'
-                        : (item.isConsultation
-                            ? 'background: #f0f7ff; border: 1px solid #b6d4fe;'
-                            : 'background: #fff5f5; border: 1px solid #f1aeb5;');
-                    const badgeColor = isMtg ? '#2e7d32' : (item.isConsultation ? '#084298' : 'var(--up-maroon)');
                     const canEditDelete = !item.isConsultation && !isMtg && typeof item.customIndex === 'number' && item.customIndex >= 0;
-                    const actionBtns = canEditDelete
+                    const actionsHtml = canEditDelete
                         ? `
-                            <span style="display:inline-flex; gap:6px; margin-left:8px;">
-                                <button type="button" onclick="window.openEditScheduleItem(${item.customIndex})" style="background: var(--up-maroon); color: white; border: none; border-radius: 4px; padding: 2px 8px; font-size: 11px; cursor: pointer;">Edit</button>
-                                <button type="button" onclick="window.removeCustomScheduleItem(${item.customIndex})" style="background: #dc3545; color: white; border: none; border-radius: 4px; padding: 2px 7px; font-size: 11px; cursor: pointer;">Delete</button>
-                            </span>
+                            <div style="display: flex; gap: 4px;">
+                                <button type="button" onclick="window.openEditScheduleItem(${item.customIndex})" title="Edit" style="background: rgba(255,255,255,0.7); border: none; color: inherit; width: 22px; height: 22px; border-radius: 5px; cursor: pointer; font-size: 10px;"><i class="fa-solid fa-pen"></i></button>
+                                <button type="button" onclick="window.removeCustomScheduleItem(${item.customIndex})" title="Delete" style="background: rgba(255,255,255,0.7); border: none; color: inherit; width: 22px; height: 22px; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold;">&times;</button>
+                            </div>
                         `
                         : '';
+
                     return `
-                        <div style="display: grid; grid-template-columns: 150px 1.5fr 1fr 1.5fr; align-items: center; padding: 10px; ${rowStyle} border-radius: 6px;">
-                            <span style="font-weight: 600; color: ${badgeColor};">${escapeHtml(item.day || 'Mon')} ${escapeHtml(item.time || '')}</span>
-                            <span><strong>${escapeHtml(item.title || 'Schedule Block')}</strong></span>
-                            <span>${escapeHtml(item.location || 'TBA')}</span>
-                            <span style="color: #495057; font-size: 12px; display: flex; justify-content: space-between; align-items: center;"><span>${escapeHtml(item.notes || 'Added via CS-Sync')}</span>${actionBtns}</span>
+                        <div style="position: absolute; left: 10px; right: 16px; top: ${topPx}px; height: ${heightPx}px; background: ${colors.bg}; color: ${colors.text}; border: 1px solid ${colors.border}; border-radius: 10px; padding: 8px 14px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-start; overflow: hidden;">
+                            <div>
+                                <div style="font-size: 13px; font-weight: 700; line-height: 1.2;">${escapeHtml(item.title)}</div>
+                                <div style="font-size: 11px; opacity: 0.9; margin-top: 2px;">${escapeHtml(formatRangeCompact(item))}${item.location ? ` • ${escapeHtml(item.location)}` : ''}</div>
+                            </div>
+                            ${actionsHtml}
+                        </div>
+                    `;
+                }).join('');
+
+                let nowIndicatorHtml = '';
+                if (isToday && nowMinutes >= startHour * 60 && nowMinutes <= endHour * 60) {
+                    const nowTop = ((nowMinutes - startHour * 60) / 60) * hourHeight;
+                    nowIndicatorHtml = `<div class="cal-now-line" style="position: absolute; left: 0; right: 0; top: ${nowTop}px; margin: 0; z-index: 5;"></div>`;
+                }
+
+                container.innerHTML = `
+                    <div style="display: grid; grid-template-columns: 84px 1fr; padding: 16px 16px 8px 16px; border-bottom: 1px solid var(--border-color); align-items: center;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 11px; font-weight: 700; color: var(--up-maroon); margin-bottom: 4px;">${dayShort}</div>
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--up-maroon); color: white; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700;">${focusedDate.getDate()}</div>
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-muted); padding-left: 10px;">
+                            ${focusedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 84px 1fr; padding-top: 14px;">
+                        <div>${hourLabelsHtml}</div>
+                        <div style="position: relative; height: ${totalHeight}px; border-left: 1px solid #eceff3;">
+                            ${gridLinesHtml}
+                            ${eventBlocksHtml}
+                            ${nowIndicatorHtml}
+                        </div>
+                    </div>
+                `;
+
+            // 3. WEEK VIEW
+            } else if (viewType === 'week') {
+                const startHour = 7;
+                const endHour = 21;
+                const hourHeight = 52;
+                const totalHeight = (endHour - startHour) * hourHeight;
+                const weekDates = getWeekDates(focusedDate);
+
+                const headerColsHtml = weekDates.map(d => {
+                    const dayShort = weekdaysShort[d.getDay()];
+                    const isHighlighted = isSameDay(d, focusedDate) || isSameDay(d, now);
+                    const circleStyle = isHighlighted
+                        ? 'background: var(--up-maroon); color: white;'
+                        : 'background: transparent; color: #212529;';
+                    return `
+                        <div onclick="window.jumpToCalendarDate(${d.getFullYear()}, ${d.getMonth()}, ${d.getDate()})" style="text-align: center; padding: 10px 4px; cursor: pointer;">
+                            <div style="font-size: 11px; font-weight: 600; color: ${isHighlighted ? 'var(--up-maroon)' : 'var(--text-muted)'}; margin-bottom: 4px;">${dayShort}</div>
+                            <div style="width: 34px; height: 34px; border-radius: 50%; ${circleStyle} display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700;">${d.getDate()}</div>
+                        </div>
+                    `;
+                }).join('');
+
+                const hourLabelsHtml = Array.from({ length: endHour - startHour }, (_, idx) => {
+                    const h = startHour + idx;
+                    const label = h === 12 ? '12 PM' : (h > 12 ? `${h - 12} PM` : `${h} AM`);
+                    return `<div style="height: ${hourHeight}px; font-size: 11px; color: var(--text-muted); text-align: right; padding-right: 10px; transform: translateY(-7px);">${label}</div>`;
+                }).join('');
+
+                const dayColumnsHtml = weekDates.map(d => {
+                    const dayShort = weekdaysShort[d.getDay()];
+                    const isToday = isSameDay(d, now);
+                    const dayItems = customItems.filter(item => normalizeDayShort(item.day) === dayShort);
+
+                    const rowCellsHtml = Array.from({ length: endHour - startHour }, (_, idx) => {
+                        return `<div style="position: absolute; left: 0; right: 0; top: ${idx * hourHeight}px; height: ${hourHeight}px; border-top: 1px solid #eceff3;"></div>`;
+                    }).join('');
+
+                    const blocksHtml = dayItems.map(item => {
+                        const range = parseScheduleItemRange(item);
+                        if (!range) return '';
+                        const clampedStart = Math.max(startHour * 60, range.start);
+                        const clampedEnd = Math.min(endHour * 60, Math.max(clampedStart + 30, range.end));
+                        const topPx = ((clampedStart - startHour * 60) / 60) * hourHeight + 2;
+                        const heightPx = Math.max(32, ((clampedEnd - clampedStart) / 60) * hourHeight - 4);
+                        const colors = getEventCardColors(item);
+                        const isMtg = Boolean(item.isGroupMeeting || item.type === 'group_meeting');
+                        const canEditDelete = !item.isConsultation && !isMtg && typeof item.customIndex === 'number' && item.customIndex >= 0;
+                        const editControls = canEditDelete
+                            ? `
+                                <div style="position: absolute; top: 4px; right: 4px; display: flex; gap: 2px;">
+                                    <button type="button" onclick="window.openEditScheduleItem(${item.customIndex})" title="Edit" style="background: rgba(255,255,255,0.75); border: none; color: inherit; width: 18px; height: 18px; border-radius: 4px; cursor: pointer; font-size: 9px; padding: 0;"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" onclick="window.removeCustomScheduleItem(${item.customIndex})" title="Delete" style="background: rgba(255,255,255,0.75); border: none; color: inherit; width: 18px; height: 18px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; padding: 0; line-height: 1;">&times;</button>
+                                </div>
+                            `
+                            : '';
+
+                        return `
+                            <div title="${escapeHtml(`${item.title} (${formatRangeCompact(item)})${item.location ? ' • ' + item.location : ''}`)}" style="position: absolute; left: 3px; right: 3px; top: ${topPx}px; height: ${heightPx}px; background: ${colors.bg}; color: ${colors.text}; border: 1px solid ${colors.border}; border-radius: 8px; padding: 6px 26px 6px 8px; box-sizing: border-box; overflow: hidden; line-height: 1.25;">
+                                ${editControls}
+                                <div style="font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(item.title)}</div>
+                                ${item.location ? `<div style="font-size: 10px; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(item.location)}</div>` : ''}
+                            </div>
+                        `;
+                    }).join('');
+
+                    let nowLineHtml = '';
+                    if (isToday && nowMinutes >= startHour * 60 && nowMinutes <= endHour * 60) {
+                        const nowTop = ((nowMinutes - startHour * 60) / 60) * hourHeight;
+                        nowLineHtml = `<div class="cal-now-line" style="position: absolute; left: 0; right: 0; top: ${nowTop}px; margin: 0; z-index: 5;"></div>`;
+                    }
+
+                    return `
+                        <div style="position: relative; height: ${totalHeight}px; border-left: 1px solid #eceff3;">
+                            ${rowCellsHtml}
+                            ${blocksHtml}
+                            ${nowLineHtml}
                         </div>
                     `;
                 }).join('');
 
                 container.innerHTML = `
-                    <div style="max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 13px; padding-right: 4px;">
-                        <div style="display: grid; grid-template-columns: 150px 1.5fr 1fr 1.5fr; font-weight: bold; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); color: var(--text-muted); position: sticky; top: 0; background: white;">
-                            <span>Time & Date</span><span>Event</span><span>Location</span><span>Notes</span>
-                        </div>
-                        ${customRowsHtml || '<div style="padding: 24px; text-align:center; color: var(--text-muted); border: 1px dashed var(--border-color); border-radius: 6px;">No scheduled blocks yet for this account.</div>'}
-                    </div>`;
-
-            } else if (viewType === 'day' || viewType === 'today') {
-                viewLabel.textContent = viewType === 'today' ? "Today's Scrollable Hourly Schedule" : "Scrollable Day View";
-                let html = `<div style="max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px;">`;
-                ['07:00 AM', '08:00 AM', '09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM', '05:00 PM', '06:00 PM', '07:00 PM', '08:00 PM'].forEach(hour => {
-                    const slotRange = getRowSlotRange(hour, DEFAULT_BLOCK_MINUTES);
-                    const matching = customItems.filter(item => rangesOverlap(slotRange, parseScheduleItemRange(item)));
-                    const cellContent = matching.length > 0
-                        ? `<span style="font-weight: 600; color: var(--up-maroon);">${matching.map(m => `${escapeHtml(m.title)} (${escapeHtml(m.day || 'Mon')}${m.time ? ' • ' + escapeHtml(m.time) : ''}${m.location ? ' • ' + escapeHtml(m.location) : ''})`).join(', ')}</span>`
-                        : `<span style="color: var(--text-muted); font-style: italic;">No events scheduled. Click '+ Add Event' or 'Scan Schedule Image' to add a block.</span>`;
-                    html += `<div style="display: grid; grid-template-columns: 90px 1fr; gap: 15px; align-items: center; padding: 12px; background: #fff; border: 1px solid var(--border-color); border-radius: 6px; font-size: 12px;">
-                        <span style="font-weight: bold; color: var(--up-maroon);">${hour}</span>
-                        ${cellContent}
-                    </div>`;
-                });
-                html += `</div>`;
-                container.innerHTML = html;
-
-            } else if (viewType === 'month') {
-                viewLabel.textContent = "Month Overview • November 2026 Calendar Grid";
-                const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-                const headerHtml = `
-                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); font-weight: bold; font-size: 12px; text-align: center; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); color: var(--text-muted);">
-                        ${weekdays.map(w => `<span>${w}</span>`).join('')}
+                    <div style="display: grid; grid-template-columns: 68px repeat(7, 1fr); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; background: white; z-index: 10;">
+                        <div></div>
+                        ${headerColsHtml}
+                    </div>
+                    <div style="display: grid; grid-template-columns: 68px repeat(7, 1fr); padding-top: 10px;">
+                        <div>${hourLabelsHtml}</div>
+                        ${dayColumnsHtml}
                     </div>
                 `;
 
-                const dayCells = [];
-                for (let i = 1; i <= 30; i++) {
-                    const dateObj = new Date(2026, 10, i);
-                    const weekdayShort = weekdays[dateObj.getDay()];
-                    const dayEvents = customItems.filter(item => normalizeDayShort(item.day) === weekdayShort);
+            // 4. MONTH VIEW
+            } else if (viewType === 'month') {
+                const year = focusedDate.getFullYear();
+                const month = focusedDate.getMonth();
+                const firstWeekday = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-                    const pills = [];
-                    dayEvents.forEach(ev => {
-                        const isMtg = Boolean(ev.isGroupMeeting || ev.type === 'group_meeting');
-                        const pillStyle = isMtg
-                            ? 'background: #c3e6cb; color: #155724; border: 1px solid #28a745;'
-                            : (ev.isConsultation
-                                ? 'background: #e7f1ff; color: #084298; border: 1px solid #9ec5fe;'
-                                : 'background: #f8d7da; color: #7b1113; border: 1px solid #f1aeb5;');
-                        const prefix = isMtg ? '🚀 ' : (ev.isConsultation ? '🤝 ' : '');
+                const headerHtml = `
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); font-weight: 700; font-size: 12px; text-align: center; padding: 12px 8px; border-bottom: 1px solid var(--border-color); color: var(--text-muted); background: #fcfcfd;">
+                        ${weekdaysShort.map(w => `<span>${w}</span>`).join('')}
+                    </div>
+                `;
+
+                const cells = [];
+                for (let b = 0; b < firstWeekday; b++) {
+                    cells.push(`<div style="min-height: 104px; background: #fafbfc; border-right: 1px solid #f1f3f5; border-bottom: 1px solid #f1f3f5;"></div>`);
+                }
+
+                for (let i = 1; i <= daysInMonth; i++) {
+                    const dateObj = new Date(year, month, i);
+                    const weekdayShort = weekdaysShort[dateObj.getDay()];
+                    const dayEvents = customItems.filter(item => normalizeDayShort(item.day) === weekdayShort);
+                    const isCurrentDay = isSameDay(dateObj, now);
+
+                    const pills = dayEvents.map(ev => {
+                        const colors = getEventCardColors(ev);
                         const timePrefix = ev.time ? `${ev.time.split(' - ')[0]} ` : '';
-                        pills.push(`<span title="${escapeHtml(`${ev.title} (${ev.day} ${ev.time || ''})`)}" style="${pillStyle} padding: 2px 5px; border-radius: 3px; font-size: 9px; font-weight: 600; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${prefix}${escapeHtml(timePrefix)}${escapeHtml(ev.title)}</span>`);
+                        return `<span title="${escapeHtml(`${ev.title} (${formatRangeCompact(ev)})`)}" style="background: ${colors.bg}; color: ${colors.text}; border: 1px solid ${colors.border}; padding: 2px 6px; border-radius: 5px; font-size: 10px; font-weight: 600; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(timePrefix)}${escapeHtml(ev.title)}</span>`;
                     });
 
-                    const isTodayNov23 = i === 23;
-                    dayCells.push(`
-                        <div style="min-height: 92px; background: ${isTodayNov23 ? '#fffaf0' : '#f8f9fa'}; border: 1px solid ${isTodayNov23 ? 'var(--up-maroon)' : 'var(--border-color)'}; border-radius: 6px; padding: 6px; font-size: 11px; display: flex; flex-direction: column; gap: 4px; overflow: hidden;">
+                    const dayBadge = isCurrentDay
+                        ? `<span style="width: 24px; height: 24px; border-radius: 50%; background: var(--up-maroon); color: white; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px;">${i}</span>`
+                        : `<span style="font-weight: 700; color: #495057; font-size: 12px;">${i}</span>`;
+
+                    cells.push(`
+                        <div onclick="window.jumpToCalendarDate(${year}, ${month}, ${i})" style="min-height: 104px; background: white; border-right: 1px solid #f1f3f5; border-bottom: 1px solid #f1f3f5; padding: 8px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; overflow: hidden;">
                             <div style="display: flex; justify-content: space-between; align-items: center;">
-                                <span style="font-weight: bold; color: ${isTodayNov23 ? 'var(--up-maroon)' : 'var(--text-muted)'};">${i}</span>
-                                <span style="font-size: 9px; color: var(--text-muted);">${weekdayShort}</span>
+                                ${dayBadge}
                             </div>
-                            <div style="display: flex; flex-direction: column; gap: 2px;">
+                            <div style="display: flex; flex-direction: column; gap: 3px;">
                                 ${pills.slice(0, 3).join('')}
-                                ${pills.length > 3 ? `<span style="font-size: 9px; color: var(--text-muted); font-weight: 600;">+${pills.length - 3} more</span>` : ''}
+                                ${pills.length > 3 ? `<span style="font-size: 10px; color: var(--text-muted); font-weight: 600;">+${pills.length - 3} more</span>` : ''}
                             </div>
                         </div>
                     `);
                 }
 
-                container.innerHTML = `${headerHtml}<div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 8px;">${dayCells.join('')}</div>`;
+                container.innerHTML = `${headerHtml}<div style="display: grid; grid-template-columns: repeat(7, 1fr);">${cells.join('')}</div>`;
             }
         };
 
-        const viewButtons = document.querySelectorAll('.view-btn');
-        viewButtons.forEach(btn => {
-            btn.addEventListener('click', function() {
-                viewButtons.forEach(b => {
-                    b.style.background = 'none';
-                    b.style.color = '#333';
-                    b.style.fontWeight = 'normal';
-                });
-                this.style.background = 'var(--up-maroon)';
-                this.style.color = 'white';
-                this.style.fontWeight = '600';
+        function updateViewButtonsUI(activeView) {
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                if (btn.getAttribute('data-view') === activeView) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
 
+        document.querySelectorAll('.view-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
                 const viewType = this.getAttribute('data-view');
+                updateViewButtonsUI(viewType);
                 renderCalendarView(viewType);
             });
         });
 
+        document.getElementById('todayJumpBtn')?.addEventListener('click', () => {
+            focusedDate = new Date();
+            renderCalendarView(currentView);
+        });
+
+        document.getElementById('prevRangeBtn')?.addEventListener('click', () => {
+            if (currentView === 'day') {
+                focusedDate.setDate(focusedDate.getDate() - 1);
+            } else if (currentView === 'month') {
+                focusedDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth() - 1, 1);
+            } else {
+                focusedDate.setDate(focusedDate.getDate() - 7);
+            }
+            renderCalendarView(currentView);
+        });
+
+        document.getElementById('nextRangeBtn')?.addEventListener('click', () => {
+            if (currentView === 'day') {
+                focusedDate.setDate(focusedDate.getDate() + 1);
+            } else if (currentView === 'month') {
+                focusedDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth() + 1, 1);
+            } else {
+                focusedDate.setDate(focusedDate.getDate() + 7);
+            }
+            renderCalendarView(currentView);
+        });
+
+        // Mini Date Picker Modal Logic
+        const datePickerModal = document.getElementById('datePickerModal');
+        function renderMiniDatePicker() {
+            const year = pickerMonthDate.getFullYear();
+            const month = pickerMonthDate.getMonth();
+            const firstWeekday = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const today = new Date();
+
+            document.getElementById('pickerMonthYearLabel').textContent = pickerMonthDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+            document.getElementById('pickerBigDateLabel').innerHTML = `${pickerTempDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })},<br>${pickerTempDate.getFullYear()}`;
+
+            const grid = document.getElementById('pickerDaysGrid');
+            const buttons = [];
+            for (let b = 0; b < firstWeekday; b++) {
+                buttons.push(`<span></span>`);
+            }
+            for (let d = 1; d <= daysInMonth; d++) {
+                const candidate = new Date(year, month, d);
+                const isSel = isSameDay(candidate, pickerTempDate);
+                const isToday = isSameDay(candidate, today);
+                buttons.push(`
+                    <button type="button" class="picker-day-btn ${isSel ? 'selected' : ''} ${isToday ? 'today-ring' : ''}" data-day="${d}">${d}</button>
+                `);
+            }
+            grid.innerHTML = buttons.join('');
+
+            grid.querySelectorAll('.picker-day-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const dayNum = parseInt(btn.getAttribute('data-day'), 10);
+                    pickerTempDate = new Date(year, month, dayNum);
+                    renderMiniDatePicker();
+                });
+            });
+        }
+
+        document.getElementById('openDatePickerBtn')?.addEventListener('click', () => {
+            pickerTempDate = new Date(focusedDate);
+            pickerMonthDate = new Date(focusedDate.getFullYear(), focusedDate.getMonth(), 1);
+            renderMiniDatePicker();
+            datePickerModal.style.display = 'flex';
+        });
+
+        document.getElementById('pickerPrevMonthBtn')?.addEventListener('click', () => {
+            pickerMonthDate = new Date(pickerMonthDate.getFullYear(), pickerMonthDate.getMonth() - 1, 1);
+            renderMiniDatePicker();
+        });
+
+        document.getElementById('pickerNextMonthBtn')?.addEventListener('click', () => {
+            pickerMonthDate = new Date(pickerMonthDate.getFullYear(), pickerMonthDate.getMonth() + 1, 1);
+            renderMiniDatePicker();
+        });
+
+        document.getElementById('cancelDatePickerBtn')?.addEventListener('click', () => {
+            datePickerModal.style.display = 'none';
+        });
+
+        document.getElementById('confirmDatePickerBtn')?.addEventListener('click', () => {
+            focusedDate = new Date(pickerTempDate);
+            datePickerModal.style.display = 'none';
+            renderCalendarView(currentView);
+        });
+
+        // Tesseract OCR Scanner
         const scanImageBtn = document.getElementById('scanImageBtn');
         const scanImageInput = document.getElementById('scanImageInput');
         const ocrReviewModal = document.getElementById('ocrReviewModal');
@@ -1646,15 +2164,18 @@
             } catch (err) {
                 console.warn("Sign out error:", err);
             }
-            localStorage.removeItem(activeScheduleKey);
-            localStorage.removeItem('cs_sync_schedule');
-            localStorage.removeItem('cs_sync_user');
-            localStorage.removeItem('cs_sync_email');
-            localStorage.removeItem('cs_sync_role');
-            localStorage.removeItem('cs_sync_program');
-            localStorage.removeItem('cs_sync_batch');
-            localStorage.removeItem('cs_sync_dept');
-            localStorage.removeItem('cs_sync_avatar');
+            [
+                activeScheduleKey,
+                'cs_sync_schedule',
+                'cs_sync_user',
+                'cs_sync_email',
+                'cs_sync_registered_email',
+                'cs_sync_role',
+                'cs_sync_program',
+                'cs_sync_batch',
+                'cs_sync_dept',
+                'cs_sync_avatar'
+            ].forEach((key) => localStorage.removeItem(key));
             window.location.replace('index.html');
         });
 
@@ -1664,8 +2185,10 @@
             document.getElementById('eventModalTitle').textContent = 'Create Schedule Block';
             document.getElementById('saveEventBtn').textContent = 'Save Event';
             document.getElementById('inputName').value = '';
+            const blockTypeSelect = document.getElementById('inputBlockType');
+            if (blockTypeSelect) blockTypeSelect.value = 'class';
             document.getElementById('inputTime').value = '09:00 AM';
-            document.getElementById('inputWhen').value = 'Monday';
+            document.getElementById('inputWhen').value = focusedDate.toLocaleDateString('en-US', { weekday: 'long' });
             document.getElementById('inputWhere').value = '';
             document.getElementById('inputNotes').value = '';
             modal.style.display = 'flex';
@@ -1680,6 +2203,7 @@
         };
         document.getElementById('saveEventBtn').onclick = () => {
             const name = document.getElementById('inputName').value.trim();
+            const blockType = document.getElementById('inputBlockType')?.value || 'class';
             const time = document.getElementById('inputTime').value;
             const day = document.getElementById('inputWhen').value;
             const location = document.getElementById('inputWhere').value.trim();
@@ -1691,7 +2215,7 @@
             }
 
             const wasEditing = typeof editingScheduleIndex === 'number' && editingScheduleIndex >= 0;
-            upsertScheduleItemFromModal({ name, time, day, location, notes });
+            upsertScheduleItemFromModal({ name, time, day, location, notes, blockType });
             editingScheduleIndex = null;
 
             showToast(wasEditing ? `Event "${name}" updated.` : `Event "${name}" saved to your schedule.`, 'success');

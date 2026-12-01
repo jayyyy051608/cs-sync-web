@@ -12,10 +12,8 @@
 
     <!-- Top Branding Header matching the wireframe -->
     <div style="text-align: center; color: white; margin-bottom: 24px; z-index: 10;">
-        <div style="display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 6px;">
-            <div style="width: 28px; height: 28px; background: white; color: var(--up-maroon, #7b1113); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px;">
-                <i class="fa-solid fa-graduation-cap"></i>
-            </div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 6px;">
+            <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 34px; height: 34px; object-fit: cover; border-radius: 8px; border: 1.5px solid rgba(255, 255, 255, 0.85);">
             <h2 style="margin: 0; font-size: 22px; font-weight: bold; letter-spacing: 0.5px;">CS-Sync</h2>
         </div>
         <h1 style="margin: 0 0 6px 0; font-size: 24px; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.2);">Synchronize availability. Coordinate efficiently.</h1>
@@ -27,7 +25,7 @@
         
         <div style="text-align: center; margin-bottom: 20px;">
             <h1 id="formTitle" style="color: var(--up-maroon, #7b1113); font-size: 20px; font-weight: bold; margin-bottom: 4px;">Welcome to CS-Sync</h1>
-            <p id="formSubtitle" style="font-size: 12px; color: var(--text-muted, #6c757d);">Set up your university account profile.</p>
+            <p id="formSubtitle" style="font-size: 12px; color: var(--text-muted, #6c757d);">Sign in with your university account.</p>
         </div>
 
         <!-- Main Login / Sign Up Form -->
@@ -36,13 +34,13 @@
             <!-- Full Name (Sign Up Only) -->
             <div id="nameFieldContainer" style="margin-bottom: 16px; display: none;">
                 <label for="fullNameInput" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">FULL NAME</label>
-                <input type="text" id="fullNameInput" placeholder="Maria Santos or Prof. Juan Dela Cruz" style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                <input type="text" id="fullNameInput" placeholder="Juan Dela Cruz or Prof. Juan Dela Cruz" style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
             </div>
 
             <!-- UP Mail Address -->
             <div style="margin-bottom: 16px;">
                 <label for="upMailInput" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">UP MAIL ADDRESS</label>
-                <input type="email" id="upMailInput" value="mahalkosiya@up.edu.ph" required style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                <input type="email" id="upMailInput" placeholder="username@up.edu.ph" required style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
                 <small id="domainError" style="color: #dc3545; font-size: 11px; display: none; margin-top: 4px; font-weight: 500;"></small>
             </div>
 
@@ -97,7 +95,7 @@
         <form id="forgotForm" style="display: none;">
             <div style="margin-bottom: 16px;">
                 <label for="recoveryEmail" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">ENTER YOUR UP MAIL</label>
-                <input type="email" id="recoveryEmail" placeholder="mahalkosiya@up.edu.ph" required style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                <input type="email" id="recoveryEmail" placeholder="username@up.edu.ph" required style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
                 <small id="resetError" style="color: #dc3545; font-size: 11px; display: none; margin-top: 4px; font-weight: 500;"></small>
             </div>
 
@@ -231,7 +229,7 @@
                 syncAccountRoleFromInputs();
             } else {
                 formTitle.textContent = "Welcome to CS-Sync";
-                formSubtitle.textContent = "Set up your university account profile.";
+                formSubtitle.textContent = "Sign in with your university account.";
                 submitBtn.textContent = "Continue";
                 nameFieldContainer.style.display = 'none';
                 signupSecurityFields.style.display = 'none';
@@ -310,6 +308,7 @@
 
                     localStorage.setItem('cs_sync_user', fullName);
                     localStorage.setItem('cs_sync_email', emailValue);
+                    localStorage.setItem('cs_sync_registered_email', emailValue);
                     localStorage.setItem('cs_sync_role', selectedRole);
                     localStorage.setItem('cs_sync_program', AUTOMATIC_PROGRAM);
                     localStorage.setItem('cs_sync_batch', batchValue);
@@ -347,6 +346,7 @@
 
                     localStorage.setItem('cs_sync_user', displayName);
                     localStorage.setItem('cs_sync_email', emailValue);
+                    localStorage.setItem('cs_sync_registered_email', emailValue);
                     localStorage.setItem('cs_sync_role', resolvedRole);
                     localStorage.setItem('cs_sync_program', resolvedProgram);
                     localStorage.setItem('cs_sync_batch', resolvedBatch);

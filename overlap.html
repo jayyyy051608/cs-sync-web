@@ -20,7 +20,10 @@
     <!-- Top Navigation Bar matching Dashboard design -->
     <header style="background: white; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
         <div style="display: flex; align-items: center; gap: 32px;">
-            <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
+            <a href="dashboard.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 30px; height: 30px; object-fit: cover; border-radius: 6px;">
+                <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
+            </a>
             <nav style="display: flex; gap: 24px;">
                 <a href="dashboard.html" style="color: var(--text-muted, #6c757d); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="overlap.html" style="color: var(--up-maroon); font-weight: 600; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
@@ -52,17 +55,20 @@
             <!-- Profile Avatar & Dropdown Trigger -->
             <div style="position: relative;">
                 <div id="profileTrigger" style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 8px; border-radius: 20px; transition: background 0.2s;">
-                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px;">MS</div>
-                    <span id="userNameDisplay" style="font-size: 13px; font-weight: 600; color: #333;">Maria Santos</span>
+                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; overflow: hidden;">
+                        <span id="userAvatarInitials">--</span>
+                        <img id="userAvatarImg" src="" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    </div>
+                    <span id="userNameDisplay" style="font-size: 13px; font-weight: 600; color: #333;">Loading...</span>
                     <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: var(--text-muted);"></i>
                 </div>
 
                 <!-- Profile Settings Drawer Menu -->
                 <div id="profileDropdown" style="display: none; position: absolute; right: 0; top: 46px; width: 240px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; overflow: hidden;">
                     <div style="padding: 16px; border-bottom: 1px solid var(--border-color); background: #fdfdfd;">
-                        <p id="profileDropdownName" style="margin: 0; font-weight: bold; font-size: 13px; color: #333;">Maria Santos</p>
-                        <p id="profileDropdownEmail" style="margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted);">mahalkosiya@up.edu.ph</p>
-                        <span id="roleBadge" style="display: inline-block; margin-top: 6px; background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #495057;">Student • BSCS</span>
+                        <p id="profileDropdownName" style="margin: 0; font-weight: bold; font-size: 13px; color: #333;">Loading...</p>
+                        <p id="profileDropdownEmail" style="margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted);"></p>
+                        <span id="roleBadge" style="display: inline-block; margin-top: 6px; background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #495057;"></span>
                     </div>
                     <div style="padding: 6px 0;">
                         <a href="profile.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-user" style="width: 16px;"></i> My Profile</a>
@@ -97,7 +103,7 @@
             <!-- Active Group Selector Box -->
             <div>
                 <h3 style="font-size: 15px; margin-bottom: 6px;">Select Active Group</h3>
-                <input type="text" id="groupNameInput" value="Final Project CMSC 3" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; font-weight: 600; box-sizing: border-box; background: white;">
+                <input type="text" id="groupNameInput" placeholder="Enter group name..." style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; font-weight: 600; box-sizing: border-box; background: white;">
             </div>
 
             <!-- My Groups Quick-Switch List -->
@@ -200,7 +206,7 @@
 
             <div style="margin-bottom: 12px;">
                 <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">OR TYPE TEAMMATE FULL NAME</label>
-                <input type="text" id="teammateNameInput" placeholder="e.g. pgceriaca or Jay Ceriaca" style="width: 100%; padding: 9px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; box-sizing: border-box;">
+                <input type="text" id="teammateNameInput" placeholder="Enter teammate full name" style="width: 100%; padding: 9px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; box-sizing: border-box;">
             </div>
 
             <div style="margin-bottom: 14px;">
@@ -210,11 +216,11 @@
             <div id="newStudentPanel" style="display: none; background: #f8f9fa; border: 1px solid var(--border-color); border-radius: 6px; padding: 12px; margin-bottom: 16px;">
                 <div style="font-size: 12px; font-weight: 700; color: #333; margin-bottom: 8px;">New Student Account Details</div>
                 <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px;">
-                    <input type="text" id="newStudentFullName" placeholder="Full Name (e.g. Jay Ceriaca)" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: white; box-sizing: border-box;">
-                    <input type="email" id="newStudentEmail" placeholder="UP Email (e.g. pgceriaca@up.edu.ph)" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: white; box-sizing: border-box;">
+                    <input type="text" id="newStudentFullName" placeholder="Full Name (e.g. Juan Dela Cruz)" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: white; box-sizing: border-box;">
+                    <input type="email" id="newStudentEmail" placeholder="UP Email (e.g. username@up.edu.ph)" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: white; box-sizing: border-box;">
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                         <input type="text" id="newStudentProgram" value="BSCS" placeholder="Program" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: white; box-sizing: border-box;">
-                        <input type="text" id="newStudentBatch" placeholder="Batch / Year (e.g. 2026)" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: white; box-sizing: border-box;">
+                        <input type="text" id="newStudentBatch" placeholder="Batch / Year" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: white; box-sizing: border-box;">
                     </div>
                     <button type="button" id="registerStudentBtn" style="padding: 8px 12px; background: #198754; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;">Register Student & Add to Group</button>
                 </div>
@@ -236,7 +242,7 @@
                 <h3 style="margin: 0; font-size: 16px;">Confirm Group Meeting</h3>
                 <span class="close-modal" id="closeModal" style="font-size: 24px; cursor: pointer; color: var(--text-muted);">&times;</span>
             </div>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">Creating a mutual meeting invite for <span id="confirmGroupNameDisplay" style="font-weight: bold; color: var(--up-maroon);">Final Project CMSC 3</span>.</p>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">Creating a mutual meeting invite for <span id="confirmGroupNameDisplay" style="font-weight: bold; color: var(--up-maroon);">Active Group</span>.</p>
 
             <!-- Choose Day & Time Slot -->
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
@@ -297,8 +303,22 @@
 
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
         import { getFirestore, collection, query, where, getDocs, doc, getDoc, updateDoc, arrayUnion, arrayRemove, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA2v0d2x50ze6we6hiDG999ecj1ZV3o9AI",
+            authDomain: "cs-sync-8a6a0.firebaseapp.com",
+            projectId: "cs-sync-8a6a0",
+            storageBucket: "cs-sync-8a6a0.appspot.com",
+            messagingSenderId: "340561797624",
+            appId: "1:34056179764:web:f417af5001d576882d360d",
+            measurementId: "G-F663CN4012"
+        };
+
+        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
 
         function detectUserRole(name = '', email = '') {
             const cleanName = String(name).trim().toLowerCase();
@@ -311,26 +331,6 @@
             }
             return 'student';
         }
-
-        const storedUser = localStorage.getItem('cs_sync_user') || 'Maria Santos';
-        const storedEmail = localStorage.getItem('cs_sync_email') || 'mahalkosiya@up.edu.ph';
-        const storedRole = (localStorage.getItem('cs_sync_role') || detectUserRole(storedUser, storedEmail)).toLowerCase();
-        localStorage.setItem('cs_sync_role', storedRole);
-        const isFaculty = storedRole === 'faculty' || storedRole === 'professor';
-
-        document.getElementById('userNameDisplay').textContent = storedUser;
-        document.getElementById('profileDropdownName').textContent = storedUser;
-        document.getElementById('profileDropdownEmail').textContent = storedEmail;
-        document.getElementById('userAvatar').textContent = storedUser.split(' ').filter(Boolean).map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'MS';
-        const roleBadge = document.getElementById('roleBadge');
-        if (roleBadge) roleBadge.textContent = isFaculty ? 'Faculty • CS' : 'Student • BSCS';
-
-        const notifBtn = document.getElementById('notifBtn');
-        const notifDropdown = document.getElementById('notifDropdown');
-        const notifBadge = document.getElementById('notifBadge');
-        const notifListBody = document.getElementById('notifListBody');
-        const profileTrigger = document.getElementById('profileTrigger');
-        const profileDropdown = document.getElementById('profileDropdown');
 
         function escapeHtml(value = '') {
             return String(value)
@@ -349,6 +349,87 @@
                 .replace(/^_|_$/g, '');
         }
 
+        function getInitials(label = '') {
+            return String(label)
+                .trim()
+                .split(/\s+/)
+                .filter(Boolean)
+                .map(n => n[0])
+                .join('')
+                .substring(0, 2)
+                .toUpperCase() || '--';
+        }
+
+        let storedUser = '';
+        let storedEmail = '';
+        let storedRole = '';
+        let isFaculty = false;
+        let initializedSessionKey = '';
+
+        function resolveSessionFromAuth(fbUser = auth.currentUser) {
+            const authEmail = (fbUser?.email || '').trim().toLowerCase();
+            const localEmail = (
+                localStorage.getItem('cs_sync_email') ||
+                localStorage.getItem('cs_sync_registered_email') ||
+                ''
+            ).trim().toLowerCase();
+            storedEmail = authEmail || localEmail;
+
+            const authName = (fbUser?.displayName || '').trim();
+            const localName = (localStorage.getItem('cs_sync_user') || '').trim();
+            storedUser = authName || localName || (storedEmail ? storedEmail.split('@')[0] : '');
+
+            const rawRole = (localStorage.getItem('cs_sync_role') || '').trim().toLowerCase();
+            storedRole = rawRole || (storedEmail || storedUser ? detectUserRole(storedUser, storedEmail) : '');
+            isFaculty = storedRole === 'faculty' || storedRole === 'professor';
+
+            if (storedEmail) {
+                localStorage.setItem('cs_sync_email', storedEmail);
+                localStorage.setItem('cs_sync_registered_email', storedEmail);
+            }
+            if (storedUser) {
+                localStorage.setItem('cs_sync_user', storedUser);
+            }
+            if (storedRole) {
+                localStorage.setItem('cs_sync_role', storedRole);
+            }
+
+            const program = (localStorage.getItem('cs_sync_program') || '').trim();
+            const avatar = localStorage.getItem('cs_sync_avatar') || fbUser?.photoURL || '';
+            const displayName = storedUser || 'Account';
+
+            document.getElementById('userNameDisplay').textContent = displayName;
+            document.getElementById('profileDropdownName').textContent = displayName;
+            document.getElementById('profileDropdownEmail').textContent = storedEmail;
+
+            const initialsEl = document.getElementById('userAvatarInitials');
+            const imgEl = document.getElementById('userAvatarImg');
+            if (initialsEl) initialsEl.textContent = getInitials(storedUser || storedEmail);
+            if (imgEl) {
+                if (avatar) {
+                    imgEl.src = avatar;
+                    imgEl.style.display = 'block';
+                    if (initialsEl) initialsEl.style.display = 'none';
+                } else {
+                    imgEl.style.display = 'none';
+                    if (initialsEl) initialsEl.style.display = 'block';
+                }
+            }
+
+            const roleBadge = document.getElementById('roleBadge');
+            if (roleBadge) {
+                const roleLabel = isFaculty ? 'Faculty' : (storedRole ? 'Student' : '');
+                roleBadge.textContent = roleLabel && program ? `${roleLabel} • ${program}` : (roleLabel || program);
+            }
+        }
+
+        const notifBtn = document.getElementById('notifBtn');
+        const notifDropdown = document.getElementById('notifDropdown');
+        const notifBadge = document.getElementById('notifBadge');
+        const notifListBody = document.getElementById('notifListBody');
+        const profileTrigger = document.getElementById('profileTrigger');
+        const profileDropdown = document.getElementById('profileDropdown');
+
         function showPageStatus(message, isError = false) {
             const el = document.getElementById('overlapStatusBanner');
             if (!el) return;
@@ -358,20 +439,6 @@
             el.style.border = `1px solid ${isError ? '#f5c2c7' : '#c8e6c9'}`;
             el.textContent = message;
         }
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyA2v0d2x50ze6we6hiDG999ecj1ZV3o9AI",
-            authDomain: "cs-sync-8a6a0.firebaseapp.com",
-            projectId: "cs-sync-8a6a0",
-            storageBucket: "cs-sync-8a6a0.appspot.com",
-            messagingSenderId: "340561797624",
-            appId: "1:34056179764:web:f417af5001d576882d360d",
-            measurementId: "G-F663CN4012"
-        };
-
-        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
 
         let notifications = [];
         let hasInitializedCloudNotifs = false;
@@ -418,12 +485,12 @@
                 ...getCandidateUserDocIds(storedEmail),
                 ...getCandidateUserDocIds(storedUser)
             ]);
-            if (combined.size === 0) combined.add('current_student');
+            if (auth.currentUser?.uid) combined.add(auth.currentUser.uid);
             return Array.from(combined);
         }
 
         function getPrimaryCurrentUserDocId() {
-            return toDocSlug(storedEmail || storedUser) || 'current_student';
+            return toDocSlug(storedEmail || auth.currentUser?.uid || storedUser);
         }
 
         async function sendNotificationToRecipient(recipientNameOrEmail, notifPayload) {
@@ -592,6 +659,8 @@
             notifUnsubscribers = [];
 
             const docIds = getCurrentUserDocIds();
+            if (docIds.length === 0) return;
+
             const perDocNotifs = new Map();
 
             const mergeAndRender = () => {
@@ -633,9 +702,6 @@
             });
         }
 
-        renderNotifications();
-        startNotificationsRealtimeListener();
-
         notifBtn.addEventListener('click', function(e) {
             e.stopPropagation();
             notifDropdown.style.display = notifDropdown.style.display === 'block' ? 'none' : 'block';
@@ -659,13 +725,16 @@
             } catch (err) {
                 console.warn("Sign out error:", err);
             }
-            localStorage.removeItem('cs_sync_user');
-            localStorage.removeItem('cs_sync_email');
-            localStorage.removeItem('cs_sync_role');
-            localStorage.removeItem('cs_sync_program');
-            localStorage.removeItem('cs_sync_batch');
-            localStorage.removeItem('cs_sync_dept');
-            localStorage.removeItem('cs_sync_avatar');
+            [
+                'cs_sync_user',
+                'cs_sync_email',
+                'cs_sync_registered_email',
+                'cs_sync_role',
+                'cs_sync_program',
+                'cs_sync_batch',
+                'cs_sync_dept',
+                'cs_sync_avatar'
+            ].forEach((key) => localStorage.removeItem(key));
             window.location.replace('index.html');
         });
 
@@ -680,21 +749,49 @@
             return blocked;
         }
 
-        window.addEventListener('cssync:auth-ready', applyRoleGate);
+        async function startOverlapWorkspace() {
+            const sessionKey = `${storedEmail}|${storedUser}|${storedRole}`;
+            if (!storedEmail && !storedUser) return;
+            if (sessionKey === initializedSessionKey) return;
+            initializedSessionKey = sessionKey;
 
-        if (applyRoleGate()) {
-            // Non-student view active
-        } else {
-            const DEFAULT_GROUPS = ["Final Project CMSC 3", "CS 198 Thesis Group", "Discrete Structures Study Group"];
+            const primaryDocId = getPrimaryCurrentUserDocId();
+            if (primaryDocId) {
+                try {
+                    const snap = await getDoc(doc(db, "users", primaryDocId));
+                    if (snap.exists()) {
+                        const data = snap.data() || {};
+                        const cloudName = String(data.name || data.fullName || data.displayName || '').trim();
+                        const cloudProgram = String(data.program || '').trim();
+                        const cloudRole = String(data.role || '').trim().toLowerCase();
+                        const cloudAvatar = typeof data.avatar === 'string' && data.avatar ? data.avatar : '';
+                        if (cloudName) localStorage.setItem('cs_sync_user', cloudName);
+                        if (cloudProgram) localStorage.setItem('cs_sync_program', cloudProgram);
+                        if (cloudRole) localStorage.setItem('cs_sync_role', cloudRole);
+                        if (cloudAvatar) localStorage.setItem('cs_sync_avatar', cloudAvatar);
+                        resolveSessionFromAuth(auth.currentUser);
+                    }
+                } catch (err) {
+                    console.warn("User profile lookup notice:", err);
+                }
+            }
+
+            if (applyRoleGate()) {
+                return;
+            }
+
+            renderNotifications();
+            startNotificationsRealtimeListener();
+
             const SAVED_GROUPS_KEY = `cs_sync_groups_${toDocSlug(storedEmail || storedUser)}`;
 
             function readPersistedGroups() {
                 try {
                     const raw = localStorage.getItem(SAVED_GROUPS_KEY);
                     const parsed = raw ? JSON.parse(raw) : [];
-                    return Array.from(new Set([...DEFAULT_GROUPS, ...(Array.isArray(parsed) ? parsed : [])]));
+                    return Array.from(new Set(Array.isArray(parsed) ? parsed.filter(Boolean) : []));
                 } catch (_) {
-                    return [...DEFAULT_GROUPS];
+                    return [];
                 }
             }
 
@@ -705,13 +802,13 @@
             }
 
             let myGroups = readPersistedGroups();
-            let currentGroupName = localStorage.getItem('cs_sync_active_group') || myGroups[0];
-            if (!myGroups.includes(currentGroupName)) {
+            let currentGroupName = localStorage.getItem('cs_sync_active_group') || myGroups[0] || '';
+            if (currentGroupName && !myGroups.includes(currentGroupName)) {
                 myGroups.push(currentGroupName);
                 writePersistedGroups(myGroups);
             }
 
-            let activeTeammates = [storedUser];
+            let activeTeammates = storedUser ? [storedUser] : [];
             let acceptedConsultations = [];
             let unsubscribeGroupListener = null;
 
@@ -725,15 +822,17 @@
             const SLOT_DURATION_MINUTES = 60;
 
             function setActiveGroup(name) {
-                const clean = String(name || '').trim() || 'Final Project CMSC 3';
+                const clean = String(name || '').trim();
                 currentGroupName = clean;
-                localStorage.setItem('cs_sync_active_group', clean);
-                if (!myGroups.includes(clean)) {
-                    myGroups.push(clean);
-                    writePersistedGroups(myGroups);
+                if (clean) {
+                    localStorage.setItem('cs_sync_active_group', clean);
+                    if (!myGroups.includes(clean)) {
+                        myGroups.push(clean);
+                        writePersistedGroups(myGroups);
+                    }
                 }
                 document.getElementById('groupNameInput').value = clean;
-                document.getElementById('confirmGroupNameDisplay').textContent = clean;
+                document.getElementById('confirmGroupNameDisplay').textContent = clean || 'Active Group';
             }
 
             function getPrimaryLocalScheduleKey() {
@@ -764,6 +863,7 @@
             async function syncCurrentUserScheduleToCloud() {
                 const localSchedule = getCurrentLocalSchedule();
                 const docId = getPrimaryCurrentUserDocId();
+                if (!docId) return;
                 const userRef = doc(db, "users", docId);
 
                 try {
@@ -794,7 +894,7 @@
             }
 
             function getGroupDocId(name) {
-                return toDocSlug(name || currentGroupName) || 'final_project_cmsc_3';
+                return toDocSlug(name || currentGroupName);
             }
 
             window.__joinGroupFromInvite = async function(groupTitle) {
@@ -809,6 +909,7 @@
             window.__addAcceptedMeetingToSelf = async function(meetingBlock) {
                 if (!meetingBlock) return;
                 const docId = getPrimaryCurrentUserDocId();
+                if (!docId) return;
                 try {
                     await setDoc(doc(db, "users", docId), {
                         fullName: storedUser,
@@ -1119,7 +1220,7 @@
                 const localList = getLocalStudentCache();
                 const mapByName = new Map();
 
-                [storedUser, 'Leo Vandyck Seanderz S. Estana', 'Jay Ceriaca', 'pgceriaca', ...localList.map(s => s.fullName)].forEach(name => {
+                [storedUser, ...localList.map(s => s.fullName)].forEach(name => {
                     if (name) {
                         const match = localList.find(s => s.fullName === name);
                         mapByName.set(name, {
@@ -1191,7 +1292,9 @@
                     snap.forEach((docSnap) => {
                         const data = docSnap.data() || {};
                         const mates = Array.isArray(data.teammates) ? data.teammates.map(m => String(m).trim().toLowerCase()) : [];
-                        if (data.groupName && (mates.includes(userLower) || mates.includes(emailLower))) {
+                        const members = Array.isArray(data.members) ? data.members.map(m => String(m).trim().toLowerCase()) : [];
+                        const combined = [...mates, ...members];
+                        if (data.groupName && ((userLower && combined.includes(userLower)) || (emailLower && combined.includes(emailLower)))) {
                             if (!myGroups.includes(data.groupName)) {
                                 myGroups.push(data.groupName);
                                 changed = true;
@@ -1201,6 +1304,10 @@
 
                     if (changed) {
                         writePersistedGroups(myGroups);
+                        if (!currentGroupName && myGroups.length > 0) {
+                            setActiveGroup(myGroups[0]);
+                            subscribeToGroupRealtime();
+                        }
                         renderGroupsList();
                     }
                 });
@@ -1244,6 +1351,11 @@
             function renderGroupsList() {
                 const listContainer = document.getElementById('myGroupsList');
                 listContainer.innerHTML = '';
+
+                if (myGroups.length === 0) {
+                    listContainer.innerHTML = '<p style="font-size: 12px; color: var(--text-muted); margin: 4px 0;">No project groups yet. Click "+ New Group" to create one.</p>';
+                    return;
+                }
 
                 myGroups.forEach(group => {
                     const isActive = group === currentGroupName;
@@ -1292,14 +1404,16 @@
             });
 
             groupNameInput.addEventListener('input', function(e) {
-                const val = e.target.value.trim() || 'Untitled Group';
+                const val = e.target.value.trim();
                 currentGroupName = val;
-                localStorage.setItem('cs_sync_active_group', val);
-                document.getElementById('confirmGroupNameDisplay').textContent = val;
-                if (!myGroups.includes(val)) {
-                    myGroups.push(val);
-                    writePersistedGroups(myGroups);
+                if (val) {
+                    localStorage.setItem('cs_sync_active_group', val);
+                    if (!myGroups.includes(val)) {
+                        myGroups.push(val);
+                        writePersistedGroups(myGroups);
+                    }
                 }
+                document.getElementById('confirmGroupNameDisplay').textContent = val || 'Active Group';
                 renderGroupsList();
                 subscribeToGroupRealtime();
             });
@@ -1307,7 +1421,7 @@
             function renderTeammatesUI(teammatesList) {
                 activeTeammates = Array.isArray(teammatesList) && teammatesList.length > 0
                     ? teammatesList
-                    : [storedUser];
+                    : (storedUser ? [storedUser] : []);
                 const container = document.getElementById('teammateChipsContainer');
                 const countDisplay = document.getElementById('teammateCount');
 
@@ -1338,16 +1452,17 @@
                     unsubscribeGroupListener = null;
                 }
 
-                renderTeammatesUI([storedUser]);
+                renderTeammatesUI(storedUser ? [storedUser] : []);
                 const groupId = getGroupDocId(currentGroupName);
+                if (!groupId || !currentGroupName) return;
                 const groupRef = doc(db, "groups", groupId);
 
                 unsubscribeGroupListener = onSnapshot(
                     groupRef,
                     async (groupSnap) => {
                         if (groupSnap.exists()) {
-                            renderTeammatesUI(groupSnap.data().teammates || [storedUser]);
-                        } else {
+                            renderTeammatesUI(groupSnap.data().teammates || (storedUser ? [storedUser] : []));
+                        } else if (storedUser) {
                             try {
                                 await setDoc(groupRef, { groupName: currentGroupName, teammates: [storedUser] }, { merge: true });
                             } catch (err) {
@@ -1358,17 +1473,18 @@
                     },
                     (err) => {
                         console.warn("Realtime group listener error:", err);
-                        renderTeammatesUI([storedUser]);
+                        renderTeammatesUI(storedUser ? [storedUser] : []);
                     }
                 );
             }
 
             async function removeTeammateFromCloud(name) {
                 const groupId = getGroupDocId(currentGroupName);
+                if (!groupId) return;
                 const groupRef = doc(db, "groups", groupId);
                 try {
                     const next = activeTeammates.filter(m => m !== name);
-                    renderTeammatesUI(next.length > 0 ? next : [storedUser]);
+                    renderTeammatesUI(next.length > 0 ? next : (storedUser ? [storedUser] : []));
                     await updateDoc(groupRef, { teammates: arrayRemove(name) });
                 } catch (err) {
                     console.error("Error removing teammate:", err);
@@ -1379,18 +1495,23 @@
             async function addTeammateNameToGroup(memberName, notifyTeammate = true) {
                 const cleanName = (memberName || '').trim();
                 if (!cleanName) return;
-                const groupId = getGroupDocId(currentGroupName);
+                const effectiveGroupName = currentGroupName || 'Project Group';
+                if (!currentGroupName) {
+                    setActiveGroup(effectiveGroupName);
+                    renderGroupsList();
+                }
+                const groupId = getGroupDocId(effectiveGroupName);
                 const groupRef = doc(db, "groups", groupId);
                 await setDoc(groupRef, {
-                    groupName: currentGroupName,
+                    groupName: effectiveGroupName,
                     teammates: arrayUnion(cleanName)
                 }, { merge: true });
 
                 if (notifyTeammate && cleanName.toLowerCase() !== String(storedUser || '').trim().toLowerCase()) {
                     await sendNotificationToRecipient(cleanName, {
                         title: 'Group Overlap Invite',
-                        message: `${storedUser} added you to "${currentGroupName}". Accept or decline to join.`,
-                        groupName: currentGroupName,
+                        message: `${storedUser} added you to "${effectiveGroupName}". Accept or decline to join.`,
+                        groupName: effectiveGroupName,
                         hasActions: true
                     });
                 }
@@ -1434,7 +1555,7 @@
                 const fullName = document.getElementById('newStudentFullName').value.trim();
                 const email = document.getElementById('newStudentEmail').value.trim();
                 const program = document.getElementById('newStudentProgram').value.trim() || 'BSCS';
-                const batch = document.getElementById('newStudentBatch').value.trim() || '2026';
+                const batch = document.getElementById('newStudentBatch').value.trim();
 
                 if (!fullName) {
                     showTeammateError('Please enter the new student\'s full name.');
@@ -1626,6 +1747,7 @@
             if (confirmInviteBtn) {
                 confirmInviteBtn.onclick = async () => {
                     meetingModalFeedback.style.display = 'none';
+                    const effectiveGroupName = currentGroupName || 'Project Group';
                     const selectedDay = meetingDaySelect?.value || getBestFreeSlot().day;
                     const selectedTime = meetingTimeSelect?.value || getBestFreeSlot().time;
                     const endTime = formatEndHour(selectedTime);
@@ -1636,28 +1758,28 @@
 
                     const meetingBlock = {
                         id: `mtg_${Date.now()}`,
-                        title: `${currentGroupName} Sync`,
+                        title: `${effectiveGroupName} Sync`,
                         day: fullDay,
                         time: formattedTime,
                         location,
                         notes,
                         type: 'group_meeting',
-                        groupId: getGroupDocId(currentGroupName),
-                        groupName: currentGroupName,
+                        groupId: getGroupDocId(effectiveGroupName),
+                        groupName: effectiveGroupName,
                         teammates: [...activeTeammates],
                         createdBy: storedEmail || storedUser,
                         createdAt: new Date().toISOString()
                     };
 
-                    const groupId = getGroupDocId(currentGroupName);
+                    const groupId = getGroupDocId(effectiveGroupName);
                     const userDocId = getPrimaryCurrentUserDocId();
 
                     try {
-                        localStorage.setItem('cs_sync_active_group', currentGroupName);
+                        localStorage.setItem('cs_sync_active_group', effectiveGroupName);
 
                         await setDoc(doc(db, "groups", groupId), {
                             groupId,
-                            groupName: currentGroupName,
+                            groupName: effectiveGroupName,
                             teammates: activeTeammates.length > 0 ? activeTeammates : [storedUser],
                             nextMeeting: meetingBlock,
                             meetings: arrayUnion(meetingBlock),
@@ -1677,9 +1799,9 @@
                         );
                         for (const mate of otherTeammates) {
                             await sendNotificationToRecipient(mate, {
-                                title: `Meeting Invite: ${currentGroupName}`,
+                                title: `Meeting Invite: ${effectiveGroupName}`,
                                 message: `${storedUser} invited you to "${meetingBlock.title}" on ${fullDay}, ${formattedTime} (${location}).`,
-                                groupName: currentGroupName,
+                                groupName: effectiveGroupName,
                                 meetingBlock,
                                 hasActions: true
                             });
@@ -1708,6 +1830,19 @@
                 if (e.target === meetingModal) meetingModal.style.display = 'none';
             });
         }
+
+        function bootOverlap(fbUser = auth.currentUser) {
+            resolveSessionFromAuth(fbUser);
+            if (!applyRoleGate()) {
+                startOverlapWorkspace();
+            }
+        }
+
+        onAuthStateChanged(auth, (fbUser) => {
+            bootOverlap(fbUser);
+        });
+        bootOverlap(auth.currentUser);
+        window.addEventListener('cssync:auth-ready', () => bootOverlap(auth.currentUser));
     </script>
 </body>
 </html>

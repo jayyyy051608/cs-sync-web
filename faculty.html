@@ -17,7 +17,10 @@
     <!-- Top Navigation Bar matching Dashboard design -->
     <header style="background: white; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
         <div style="display: flex; align-items: center; gap: 32px;">
-            <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
+            <a href="dashboard.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 30px; height: 30px; object-fit: cover; border-radius: 6px;">
+                <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
+            </a>
             <nav style="display: flex; gap: 24px;">
                 <a href="dashboard.html" style="color: var(--text-muted, #6c757d); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="overlap.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
@@ -51,17 +54,20 @@
             <!-- Profile Avatar & Dropdown Trigger -->
             <div style="position: relative;">
                 <div id="profileTrigger" style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 8px; border-radius: 20px; transition: background 0.2s;">
-                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px;">MS</div>
-                    <span id="userNameDisplay" style="font-size: 13px; font-weight: 600; color: #333;">Maria Santos</span>
+                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; overflow: hidden;">
+                        <span id="userAvatarInitials">--</span>
+                        <img id="userAvatarImg" src="" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; display: none;">
+                    </div>
+                    <span id="userNameDisplay" style="font-size: 13px; font-weight: 600; color: #333;">Loading...</span>
                     <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: var(--text-muted);"></i>
                 </div>
 
                 <!-- Profile Settings Drawer Menu -->
                 <div id="profileDropdown" style="display: none; position: absolute; right: 0; top: 46px; width: 240px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; overflow: hidden;">
                     <div style="padding: 16px; border-bottom: 1px solid var(--border-color); background: #fdfdfd;">
-                        <p id="profileDropdownName" style="margin: 0; font-weight: bold; font-size: 13px; color: #333;">Maria Santos</p>
-                        <p id="profileDropdownEmail" style="margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted);">mahalkosiya@up.edu.ph</p>
-                        <span id="roleBadge" style="display: inline-block; margin-top: 6px; background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #495057;">Student • BSCS</span>
+                        <p id="profileDropdownName" style="margin: 0; font-weight: bold; font-size: 13px; color: #333;">Loading...</p>
+                        <p id="profileDropdownEmail" style="margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted);"></p>
+                        <span id="roleBadge" style="display: inline-block; margin-top: 6px; background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #495057;"></span>
                     </div>
                     <div style="padding: 6px 0;">
                         <a href="profile.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-user" style="width: 16px;"></i> My Profile</a>
@@ -83,7 +89,7 @@
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
                 <div>
                     <h2 style="margin: 0; font-size: 20px; color: var(--up-maroon);">Consultation Requests & Schedule Queue</h2>
-                    <p style="margin: 4px 0 0 0; font-size: 13px; color: var(--text-muted);">Review incoming student consultation bookings in real time.</p>
+                    <p style="margin: 4px 0 0 0; font-size: 13px; color: var(--text-muted);">Review incoming student consultation bookings in real time. Manage your consultation slots in <a href="calendar.html" style="color: var(--up-maroon); font-weight: 600;">Calendar</a>.</p>
                 </div>
                 <span id="facultyQueueCountBadge" style="background: #f8f9fa; border: 1px solid var(--border-color); padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; color: #333;">Loading...</span>
             </div>
@@ -104,6 +110,7 @@
                 <input id="facultySearchInput" type="text" placeholder="Search by name or specialty..." class="search-input" style="flex: 1; min-width: 220px; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; background: white;">
                 <select id="facultyDeptFilter" class="filter-select" style="padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; background: white;">
                     <option value="all">All departments</option>
+                    <option value="Department of Computer Science">Department of Computer Science</option>
                     <option value="Computer Science">Computer Science</option>
                     <option value="Algorithms & Theory">Algorithms & Theory</option>
                     <option value="Artificial Intelligence">Artificial Intelligence</option>
@@ -138,8 +145,8 @@
     </div>
 
     <!-- Dynamic Faculty Consultation Hour Slot View (Hidden by default) -->
-    <div id="slotView" class="slot-container" style="display: none; max-width: 900px; margin: 32px auto; background: white; padding: 24px; border-radius: 8px; border: 1px solid var(--border-color);">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+    <div id="slotView" class="slot-container" style="display: none; max-width: 960px; margin: 32px auto; background: white; padding: 24px; border-radius: 8px; border: 1px solid var(--border-color);">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
             <div style="display: flex; align-items: center; gap: 12px;">
                 <div id="slotViewAvatar" style="width: 44px; height: 44px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">FC</div>
                 <div>
@@ -150,30 +157,13 @@
             <button id="backToDirectory" type="button" style="background: none; border: 1px solid var(--border-color); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px;">← Back to Directory</button>
         </div>
 
-        <p style="font-size: 12px; color: #856404; background: #fff3cd; padding: 8px; border-radius: 4px; margin-bottom: 20px;">Slots in Amber are exclusive consultation blocks.</p>
+        <p style="font-size: 12px; color: #856404; background: #fff3cd; padding: 8px 12px; border-radius: 4px; margin-bottom: 20px;">Slots marked Available can be selected to request a consultation.</p>
 
-        <div style="display: grid; grid-template-columns: 100px 1fr 1fr; gap: 12px; font-weight: bold; font-size: 13px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; text-align: center;">
-            <span>Time</span>
-            <span>Tuesday</span>
-            <span>Thursday</span>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 100px 1fr 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f1f1; align-items: center; font-size: 12px; text-align: center;">
-            <span style="font-weight: 600; color: var(--text-muted); text-align: left;">09:00 AM</span>
-            <span style="background: #e9ecef; padding: 6px; border-radius: 4px;">CS Major Class</span>
-            <span style="background: #e9ecef; padding: 6px; border-radius: 4px;">Admin</span>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 100px 1fr 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f1f1; align-items: center; font-size: 12px; text-align: center;">
-            <span style="font-weight: 600; color: var(--text-muted); text-align: left;">10:00 AM</span>
-            <button id="tue10SlotBtn" type="button" class="openBookingFromSlot" data-time="Tue 10:00 AM" style="background: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 6px; border-radius: 4px; font-weight: bold; cursor: pointer;">Book Slot (Exclusive)</button>
-            <span style="background: #e9ecef; padding: 6px; border-radius: 4px;">CS Major Class</span>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 100px 1fr 1fr; gap: 12px; padding: 10px 0; align-items: center; font-size: 12px; text-align: center;">
-            <span style="font-weight: 600; color: var(--text-muted); text-align: left;">11:00 AM</span>
-            <span style="background: #e9ecef; padding: 6px; border-radius: 4px;">CS Major Class</span>
-            <span style="background: #e9ecef; padding: 6px; border-radius: 4px;">Admin</span>
+        <!-- Dynamic Timetable Container Populated from Firestore users/{docId}.schedule -->
+        <div id="slotGridBody" style="overflow-x: auto;">
+            <div style="padding: 24px; border: 1px dashed var(--border-color); border-radius: 6px; text-align: center; color: var(--text-muted); font-size: 12px;">
+                Loading schedule...
+            </div>
         </div>
     </div>
 
@@ -191,7 +181,7 @@
                     <p id="modalProfTitle" style="font-size: 12px; color: var(--text-muted); margin: 2px 0 0 0;">Faculty • Computer Science</p>
                 </div>
             </div>
-            <p class="amber-notice" style="font-size: 12px; color: #856404; background-color: #fff3cd; padding: 8px; border-radius: 4px; margin-bottom: 16px;">Slots in Amber are exclusive consultation blocks.</p>
+            <p class="amber-notice" style="font-size: 12px; color: #856404; background-color: #fff3cd; padding: 8px; border-radius: 4px; margin-bottom: 16px;">Select a course and reason below to request this available slot.</p>
 
             <form class="booking-form">
                 <div class="form-group" style="margin-bottom: 14px;">
@@ -209,7 +199,7 @@
 
                 <div class="selected-slot-info" style="display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; padding: 10px; border-radius: 6px; font-size: 12px; margin: 16px 0; border: 1px solid var(--border-color);">
                     <span>📅 <span id="modalSelectedProfName">Faculty Member</span> • <strong id="modalSelectedSlotTime">Tue 10:00 AM</strong></span>
-                    <span class="exclusive-pill" style="background: #ffecb5; color: #664d03; padding: 2px 8px; border-radius: 4px; font-weight: 600;">Exclusive slot</span>
+                    <span class="exclusive-pill" style="background: #d1e7dd; color: #0f5132; padding: 2px 8px; border-radius: 4px; font-weight: 600;">Available</span>
                 </div>
 
                 <div class="modal-actions" style="display: flex; justify-content: flex-end; gap: 12px;">
@@ -223,7 +213,7 @@
     <!-- Scripts for Dynamic Firestore Faculty Directory & Live Consultation Booking -->
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import {
             getFirestore,
             collection,
@@ -240,17 +230,21 @@
             serverTimestamp
         } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        const storedUser = localStorage.getItem('cs_sync_user') || 'Maria Santos';
-        const storedEmail = localStorage.getItem('cs_sync_email') || 'mahalkosiya@up.edu.ph';
-        const storedRole = (localStorage.getItem('cs_sync_role') || 'student').toLowerCase();
-        const isFaculty = storedRole === 'faculty' || storedRole === 'professor';
+        const firebaseConfig = {
+            apiKey: "AIzaSyA2v0d2x50ze6we6hiDG999ecj1ZV3o9AI",
+            authDomain: "cs-sync-8a6a0.firebaseapp.com",
+            projectId: "cs-sync-8a6a0",
+            storageBucket: "cs-sync-8a6a0.firebasestorage.app",
+            messagingSenderId: "34056179764",
+            appId: "1:34056179764:web:f417af5001d576882d360d",
+            measurementId: "G-F663CN4012"
+        };
 
-        document.getElementById('userNameDisplay').textContent = storedUser;
-        document.getElementById('profileDropdownName').textContent = storedUser;
-        document.getElementById('profileDropdownEmail').textContent = storedEmail;
-        document.getElementById('userAvatar').textContent = storedUser.split(' ').filter(Boolean).map(n => n[0]).join('').substring(0, 2).toUpperCase();
-        const roleBadge = document.getElementById('roleBadge');
-        if (roleBadge) roleBadge.textContent = isFaculty ? 'Faculty • CS' : 'Student • BSCS';
+        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const consultationsRef = collection(db, "consultations");
+        const usersRef = collection(db, "users");
 
         function escapeHtml(value = '') {
             return String(value)
@@ -277,7 +271,114 @@
                 .map(part => part[0])
                 .join('')
                 .substring(0, 2)
-                .toUpperCase() || 'FC';
+                .toUpperCase() || '--';
+        }
+
+        function normalizeDayShort(dayStr = '') {
+            const d = String(dayStr || '').trim().toLowerCase();
+            if (d.startsWith('mon') || d === 'm') return 'Mon';
+            if (d.startsWith('tue') || d === 't') return 'Tue';
+            if (d.startsWith('wed') || d === 'w') return 'Wed';
+            if (d.startsWith('thu') || d === 'th') return 'Thu';
+            if (d.startsWith('fri') || d === 'f') return 'Fri';
+            if (d.startsWith('sat') || d === 's') return 'Sat';
+            if (d.startsWith('sun')) return 'Sun';
+            return 'Mon';
+        }
+
+        function parseClockMinutes(timeStr = '') {
+            const firstToken = String(timeStr || '').split(/\s*(?:-|–|—|to)\s*/i)[0] || '';
+            const match = firstToken.trim().match(/\b(\d{1,2})(?:[:.](\d{2}))?\s*(AM|PM)?\b/i);
+            if (!match) return 9999;
+            let h = parseInt(match[1], 10);
+            const m = match[2] ? parseInt(match[2], 10) : 0;
+            const period = (match[3] || '').toUpperCase();
+            if (period === 'PM' && h < 12) h += 12;
+            if (period === 'AM' && h === 12) h = 0;
+            return h * 60 + m;
+        }
+
+        function detectUserRole(name = '', email = '') {
+            const cleanName = String(name).trim().toLowerCase();
+            const cleanEmail = String(email).trim().toLowerCase();
+            const localPart = cleanEmail.split('@')[0] || '';
+            const facultyTitleRegex = /\b(prof\.?|professor|dr\.?|assoc\.?\s*prof\.?|asst\.?\s*prof\.?|instructor|lecturer|engr\.?|sir|ma'?am)\b/i;
+            const facultyHandleKeywords = ['prof', 'faculty', 'chair', 'dean', 'instructor', 'lecturer'];
+            if (facultyTitleRegex.test(cleanName) || facultyHandleKeywords.some(k => localPart.includes(k))) {
+                return 'faculty';
+            }
+            return 'student';
+        }
+
+        function getSessionIdentity(fbUser = auth.currentUser) {
+            const authEmail = (fbUser?.email || '').trim().toLowerCase();
+            const localEmail = (
+                localStorage.getItem('cs_sync_email') ||
+                localStorage.getItem('cs_sync_registered_email') ||
+                ''
+            ).trim().toLowerCase();
+            const email = authEmail || localEmail;
+
+            const authName = (fbUser?.displayName || '').trim();
+            const localName = (localStorage.getItem('cs_sync_user') || '').trim();
+            const name = authName || localName;
+
+            const program = (localStorage.getItem('cs_sync_program') || '').trim();
+            const avatar = localStorage.getItem('cs_sync_avatar') || fbUser?.photoURL || '';
+            const rawRole = (localStorage.getItem('cs_sync_role') || '').trim().toLowerCase();
+            const role = rawRole || (email || name ? detectUserRole(name, email) : '');
+
+            if (email) {
+                localStorage.setItem('cs_sync_email', email);
+                localStorage.setItem('cs_sync_registered_email', email);
+            }
+            if (name) {
+                localStorage.setItem('cs_sync_user', name);
+            }
+            if (role) {
+                localStorage.setItem('cs_sync_role', role);
+            }
+
+            const isFaculty = role === 'faculty' || role === 'professor';
+            return {
+                name,
+                email,
+                role,
+                isFaculty,
+                program,
+                avatar,
+                uid: fbUser?.uid || ''
+            };
+        }
+
+        function syncHeaderIdentity(fbUser = auth.currentUser) {
+            const session = getSessionIdentity(fbUser);
+            const displayName = session.name || 'Account';
+            document.getElementById('userNameDisplay').textContent = displayName;
+            document.getElementById('profileDropdownName').textContent = displayName;
+            document.getElementById('profileDropdownEmail').textContent = session.email;
+
+            const initialsEl = document.getElementById('userAvatarInitials');
+            const imgEl = document.getElementById('userAvatarImg');
+            if (initialsEl) initialsEl.textContent = getInitials(session.name);
+            if (imgEl) {
+                if (session.avatar) {
+                    imgEl.src = session.avatar;
+                    imgEl.style.display = 'block';
+                    if (initialsEl) initialsEl.style.display = 'none';
+                } else {
+                    imgEl.style.display = 'none';
+                    if (initialsEl) initialsEl.style.display = 'block';
+                }
+            }
+
+            const roleBadge = document.getElementById('roleBadge');
+            if (roleBadge) {
+                const roleLabel = session.isFaculty ? 'Faculty' : (session.role ? 'Student' : '');
+                roleBadge.textContent = roleLabel && session.program
+                    ? `${roleLabel} • ${session.program}`
+                    : (roleLabel || session.program);
+            }
         }
 
         function showToast(message, type = 'info') {
@@ -306,22 +407,6 @@
             }, 3600);
         }
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyA2v0d2x50ze6we6hiDG999ecj1ZV3o9AI",
-            authDomain: "cs-sync-8a6a0.firebaseapp.com",
-            projectId: "cs-sync-8a6a0",
-            storageBucket: "cs-sync-8a6a0.firebasestorage.app",
-            messagingSenderId: "34056179764",
-            appId: "1:34056179764:web:f417af5001d576882d360d",
-            measurementId: "G-F663CN4012"
-        };
-
-        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-        const consultationsRef = collection(db, "consultations");
-        const usersRef = collection(db, "users");
-
         const notifBtn = document.getElementById('notifBtn');
         const notifDropdown = document.getElementById('notifDropdown');
         const notifBadge = document.getElementById('notifBadge');
@@ -333,6 +418,8 @@
         let latestConsultations = [];
         let consultationsLoaded = false;
         let facultyLoaded = false;
+        let activeSessionKey = '';
+        let activeUnsubs = [];
         const cancellingBookingIds = new Set();
 
         function getStatusColors(status = '') {
@@ -345,6 +432,7 @@
         }
 
         async function notifyFacultyOfCancellation(booking) {
+            const session = getSessionIdentity();
             const targets = new Set();
             [booking.facultyUid, booking.facultyEmail, booking.facultyName].forEach((val) => {
                 const raw = String(val || '').trim().toLowerCase();
@@ -357,7 +445,7 @@
                 }
             });
 
-            const studentLabel = storedUser || storedEmail || 'A student';
+            const studentLabel = session.name || session.email || 'A student';
             const slotLabel = booking.slot || booking.time || 'requested slot';
             const courseLabel = booking.course || 'Consultation';
             const notifPayload = {
@@ -386,6 +474,7 @@
             const currentStatus = String(target.status || 'Pending').trim().toLowerCase();
             if (!['pending', 'accepted'].includes(currentStatus)) return;
 
+            const session = getSessionIdentity();
             cancellingBookingIds.add(String(docId));
             renderStudentBookings(latestConsultations);
 
@@ -393,7 +482,7 @@
                 await updateDoc(doc(db, "consultations", String(docId)), {
                     status: 'Cancelled',
                     cancelledAt: new Date().toISOString(),
-                    cancelledBy: storedEmail || storedUser || 'Student',
+                    cancelledBy: session.email || session.name || 'Student',
                     updatedAt: new Date().toISOString()
                 });
                 await notifyFacultyOfCancellation(target);
@@ -419,6 +508,7 @@
 
         function renderNotificationsFromConsultations(items) {
             if (!notifListBody || !notifBadge) return;
+            const session = getSessionIdentity();
             const visibleItems = items.filter(c => !clearedNotificationIds.has(c.id));
 
             notifBadge.textContent = String(visibleItems.length);
@@ -431,7 +521,7 @@
 
             notifListBody.innerHTML = visibleItems.slice(0, 6).map(c => {
                 const badge = getStatusColors(c.status);
-                const summary = isFaculty
+                const summary = session.isFaculty
                     ? `<strong>${escapeHtml(c.studentName || 'Student')}</strong> requested <strong>${escapeHtml(c.slot || '')}</strong> (${escapeHtml(c.course || '')}).`
                     : `<strong>${escapeHtml(c.facultyName || 'Faculty')}</strong> • ${escapeHtml(c.slot || '')} is currently <span style="background:${badge.bg};color:${badge.color};padding:1px 6px;border-radius:4px;font-weight:600;">${escapeHtml(c.status || 'Pending')}</span>.`;
 
@@ -468,13 +558,16 @@
             } catch (err) {
                 console.warn("Sign out error:", err);
             }
-            localStorage.removeItem('cs_sync_user');
-            localStorage.removeItem('cs_sync_email');
-            localStorage.removeItem('cs_sync_role');
-            localStorage.removeItem('cs_sync_program');
-            localStorage.removeItem('cs_sync_batch');
-            localStorage.removeItem('cs_sync_dept');
-            localStorage.removeItem('cs_sync_avatar');
+            [
+                'cs_sync_user',
+                'cs_sync_email',
+                'cs_sync_registered_email',
+                'cs_sync_role',
+                'cs_sync_program',
+                'cs_sync_batch',
+                'cs_sync_dept',
+                'cs_sync_avatar'
+            ].forEach((key) => localStorage.removeItem(key));
             window.location.replace('index.html');
         });
 
@@ -486,11 +579,12 @@
         const searchInput = document.getElementById('facultySearchInput');
         const deptFilter = document.getElementById('facultyDeptFilter');
         const availableBtn = document.getElementById('availableNowBtn');
+        const bookingModal = document.getElementById('bookingModal');
 
         let facultyRecords = [];
         let onlyAvailable = false;
         let currentSelectedProf = null;
-        let currentSelectedSlot = 'Tue 10:00 AM';
+        let currentSelectedSlot = '';
 
         function normalizeFacultyDoc(docSnap) {
             const data = docSnap.data() || {};
@@ -507,6 +601,8 @@
                 ? data.courses.map(c => String(c).trim()).filter(Boolean)
                 : ['CMSC 3 - Web Design & Development', 'CMSC 18 - Computer Programming 3'];
 
+            const schedule = Array.isArray(data.schedule) ? data.schedule : [];
+
             return {
                 id: docSnap.id,
                 name,
@@ -515,8 +611,132 @@
                 title: roleTitle,
                 initials,
                 available,
-                courses
+                courses,
+                schedule
             };
+        }
+
+        function buildDefaultOpenSchedule() {
+            const defaultDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+            const defaultTimes = ['09:00 AM', '10:00 AM', '11:00 AM', '01:00 PM', '02:00 PM'];
+            const slots = [];
+            defaultDays.forEach(day => {
+                defaultTimes.forEach(time => {
+                    slots.push({
+                        title: 'Available',
+                        day,
+                        time,
+                        type: 'consultation'
+                    });
+                });
+            });
+            return slots;
+        }
+
+        function openBookingModalForSlot(slotTime) {
+            if (!currentSelectedProf || !slotTime) return;
+            currentSelectedSlot = slotTime;
+            document.getElementById('modalAvatar').textContent = currentSelectedProf.initials;
+            document.getElementById('modalProfName').textContent = currentSelectedProf.name;
+            document.getElementById('modalProfTitle').textContent = currentSelectedProf.title;
+            document.getElementById('modalSelectedProfName').textContent = currentSelectedProf.name;
+            document.getElementById('modalSelectedSlotTime').textContent = currentSelectedSlot;
+
+            const courseSelect = document.getElementById('modalCourseSelect');
+            courseSelect.innerHTML = currentSelectedProf.courses.map(c => `<option>${escapeHtml(c)}</option>`).join('');
+
+            bookingModal.style.display = 'flex';
+        }
+
+        function renderFacultyScheduleGrid(prof, consultations = latestConsultations) {
+            const gridBody = document.getElementById('slotGridBody');
+            if (!gridBody) return;
+
+            const rawEntries = Array.isArray(prof?.schedule) ? prof.schedule : [];
+            const isDefaultOpen = rawEntries.length === 0;
+            const entries = isDefaultOpen ? buildDefaultOpenSchedule() : rawEntries;
+
+            const dayColumns = [
+                { short: 'Mon', full: 'Monday' },
+                { short: 'Tue', full: 'Tuesday' },
+                { short: 'Wed', full: 'Wednesday' },
+                { short: 'Thu', full: 'Thursday' },
+                { short: 'Fri', full: 'Friday' },
+                { short: 'Sat', full: 'Saturday' }
+            ];
+
+            const activeDays = dayColumns.filter(col =>
+                entries.some(e => normalizeDayShort(e.day) === col.short)
+            );
+            const columnsToRender = activeDays.length > 0 ? activeDays : dayColumns.slice(0, 5);
+
+            const timeRows = Array.from(
+                new Set(entries.map(item => String(item.time || '').trim()).filter(Boolean))
+            ).sort((a, b) => parseClockMinutes(a) - parseClockMinutes(b));
+
+            const gridTemplate = `120px repeat(${columnsToRender.length}, minmax(130px, 1fr))`;
+
+            const openBannerHtml = isDefaultOpen
+                ? `<div style="margin-bottom: 12px; padding: 8px 12px; background: #f8f9fa; border: 1px solid var(--border-color); border-radius: 6px; font-size: 12px; color: #495057;">Showing default consultation hours. Click Available on any open slot to request a consultation.</div>`
+                : '';
+
+            const headerHtml = `
+                <div style="display: grid; grid-template-columns: ${gridTemplate}; gap: 10px; font-weight: bold; font-size: 13px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; text-align: center;">
+                    <span style="text-align: left;">Time</span>
+                    ${columnsToRender.map(col => `<span>${col.full}</span>`).join('')}
+                </div>
+            `;
+
+            const rowsHtml = timeRows.map(timeLabel => {
+                const cellsHtml = columnsToRender.map(col => {
+                    const entry = entries.find(e =>
+                        String(e.time || '').trim() === timeLabel &&
+                        normalizeDayShort(e.day) === col.short
+                    );
+
+                    if (!entry) {
+                        return `<span style="color: var(--text-muted); font-size: 11px;">—</span>`;
+                    }
+
+                    const entryType = String(entry.type || '').trim().toLowerCase();
+                    const titleLower = String(entry.title || '').trim().toLowerCase();
+                    const isConsultationSlot = isDefaultOpen || entryType === 'consultation' || titleLower.includes('consultation') || titleLower === 'available';
+
+                    if (!isConsultationSlot) {
+                        return `<span style="background: #e9ecef; color: #495057; padding: 6px 8px; border-radius: 4px; display: block;">${escapeHtml(entry.title || 'Busy')}</span>`;
+                    }
+
+                    const slotKey = `${col.short} ${timeLabel}`;
+                    const booked = consultations.find(c =>
+                        String(c.facultyName || '').toLowerCase() === String(prof.name || '').toLowerCase() &&
+                        String(c.slot || '').toLowerCase() === slotKey.toLowerCase() &&
+                        ['pending', 'accepted'].includes(String(c.status || 'Pending').toLowerCase())
+                    );
+
+                    if (booked) {
+                        return `<button type="button" disabled style="width: 100%; background: #e9ecef; color: #6c757d; border: 1px solid #dee2e6; padding: 6px 8px; border-radius: 4px; font-weight: bold; cursor: not-allowed;">Slot ${escapeHtml(booked.status || 'Booked')}</button>`;
+                    }
+
+                    return `<button type="button" class="openBookingFromSlot" data-time="${escapeHtml(slotKey)}" style="width: 100%; background: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 6px 8px; border-radius: 4px; font-weight: bold; cursor: pointer;">Available</button>`;
+                }).join('');
+
+                return `
+                    <div style="display: grid; grid-template-columns: ${gridTemplate}; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f1f1f1; align-items: center; font-size: 12px; text-align: center;">
+                        <span style="font-weight: 600; color: var(--text-muted); text-align: left;">${escapeHtml(timeLabel)}</span>
+                        ${cellsHtml}
+                    </div>
+                `;
+            }).join('');
+
+            gridBody.innerHTML = openBannerHtml + headerHtml + rowsHtml;
+
+            gridBody.querySelectorAll('.openBookingFromSlot').forEach(btn => {
+                btn.onclick = () => {
+                    if (btn.disabled) return;
+                    const slotTime = btn.getAttribute('data-time') || '';
+                    openBookingModalForSlot(slotTime);
+                };
+            });
         }
 
         function attachFacultyCardListeners() {
@@ -533,7 +753,7 @@
                     document.getElementById('slotViewName').textContent = chosen.name;
                     document.getElementById('slotViewTitle').textContent = chosen.title;
 
-                    updateSlotButtonAvailability(latestConsultations);
+                    renderFacultyScheduleGrid(chosen, latestConsultations);
                     directoryView.style.display = 'none';
                     slotView.style.display = 'block';
                 };
@@ -567,7 +787,7 @@
 
             const filtered = facultyRecords.filter(fac => {
                 const matchesSearch = !qText || `${fac.name} ${fac.title} ${fac.dept} ${fac.courses.join(' ')}`.toLowerCase().includes(qText);
-                const matchesDept = selectedDept === 'all' || fac.dept.toLowerCase() === selectedDept.toLowerCase();
+                const matchesDept = selectedDept === 'all' || fac.dept.toLowerCase().includes(selectedDept.toLowerCase());
                 const matchesAvail = !onlyAvailable || fac.available;
                 return matchesSearch && matchesDept && matchesAvail;
             });
@@ -648,15 +868,22 @@
                     return r === 'faculty' || r === 'professor';
                 }).map(u => normalizeFacultyDoc({ id: u.id, data: () => u }));
 
-                if (!currentSelectedProf && facultyRecords.length > 0) {
+                if (currentSelectedProf) {
+                    const refreshedSelected = facultyRecords.find(f => f.id === currentSelectedProf.id);
+                    if (refreshedSelected) {
+                        currentSelectedProf = refreshedSelected;
+                        if (slotView && slotView.style.display === 'block') {
+                            renderFacultyScheduleGrid(currentSelectedProf, latestConsultations);
+                        }
+                    }
+                } else if (facultyRecords.length > 0) {
                     currentSelectedProf = facultyRecords[0];
                 }
 
                 renderFacultyCards();
-                updateSlotButtonAvailability(latestConsultations);
             };
 
-            onSnapshot(query(usersRef, where("role", "==", "faculty")), (snap) => {
+            const unsubLower = onSnapshot(query(usersRef, where("role", "==", "faculty")), (snap) => {
                 lowerReady = true;
                 lowerMap.clear();
                 snap.forEach(d => lowerMap.set(d.id, { id: d.id, ...d.data() }));
@@ -667,7 +894,7 @@
                 syncFaculty();
             });
 
-            onSnapshot(query(usersRef, where("role", "==", "Faculty")), (snap) => {
+            const unsubExact = onSnapshot(query(usersRef, where("role", "==", "Faculty")), (snap) => {
                 exactReady = true;
                 exactMap.clear();
                 snap.forEach(d => exactMap.set(d.id, { id: d.id, ...d.data() }));
@@ -677,6 +904,11 @@
                 console.warn("Capitalized Faculty role query notice:", err);
                 syncFaculty();
             });
+
+            return () => {
+                unsubLower();
+                unsubExact();
+            };
         }
 
         async function blockAcceptedConsultationInUserSchedules(record) {
@@ -688,7 +920,7 @@
                 title: `Consultation: ${record.course || 'Advisory'} (${record.studentName || 'Student'})`,
                 day,
                 time,
-                type: 'consultation',
+                type: 'consultation_booked',
                 consultationId: record.id
             };
 
@@ -718,10 +950,11 @@
         }
 
         async function updateConsultationStatus(consultationId, nextStatus, record) {
+            const session = getSessionIdentity();
             try {
                 await updateDoc(doc(db, "consultations", consultationId), {
                     status: nextStatus,
-                    respondedBy: storedUser,
+                    respondedBy: session.name || session.email || 'Faculty',
                     respondedAt: serverTimestamp()
                 });
                 if (nextStatus === 'Accepted' && record) {
@@ -750,8 +983,9 @@
                 return;
             }
 
-            const userLower = String(storedUser || '').trim().toLowerCase();
-            const emailLower = String(storedEmail || '').trim().toLowerCase();
+            const session = getSessionIdentity();
+            const userLower = session.name.trim().toLowerCase();
+            const emailLower = session.email.trim().toLowerCase();
 
             const matching = items.filter(c => {
                 const fName = String(c.facultyName || '').trim().toLowerCase();
@@ -812,34 +1046,6 @@
             });
         }
 
-        function updateSlotButtonAvailability(items) {
-            const slotBtn = document.getElementById('tue10SlotBtn');
-            if (!slotBtn || !currentSelectedProf) return;
-
-            const slotTime = slotBtn.getAttribute('data-time') || 'Tue 10:00 AM';
-            const booked = items.find(c =>
-                String(c.facultyName || '').toLowerCase() === String(currentSelectedProf.name || '').toLowerCase() &&
-                String(c.slot || '').toLowerCase() === slotTime.toLowerCase() &&
-                ['pending', 'accepted'].includes(String(c.status || 'Pending').toLowerCase())
-            );
-
-            if (booked) {
-                slotBtn.disabled = true;
-                slotBtn.style.background = '#e9ecef';
-                slotBtn.style.color = '#6c757d';
-                slotBtn.style.borderColor = '#dee2e6';
-                slotBtn.style.cursor = 'not-allowed';
-                slotBtn.textContent = `Slot ${booked.status || 'Booked'}`;
-            } else {
-                slotBtn.disabled = false;
-                slotBtn.style.background = '#fff3cd';
-                slotBtn.style.color = '#856404';
-                slotBtn.style.borderColor = '#ffeeba';
-                slotBtn.style.cursor = 'pointer';
-                slotBtn.textContent = 'Book Slot (Exclusive)';
-            }
-        }
-
         function renderStudentBookings(items) {
             const listEl = document.getElementById('studentBookingsList');
             const countEl = document.getElementById('studentBookingsCount');
@@ -856,13 +1062,16 @@
                 return;
             }
 
-            const userLower = String(storedUser || '').trim().toLowerCase();
-            const emailLower = String(storedEmail || '').trim().toLowerCase();
+            const session = getSessionIdentity();
+            const userLower = session.name.trim().toLowerCase();
+            const emailLower = session.email.trim().toLowerCase();
 
             const mine = items.filter(c => {
                 const sName = String(c.studentName || '').trim().toLowerCase();
                 const sEmail = String(c.studentEmail || '').trim().toLowerCase();
-                return sName === userLower || (emailLower && sEmail === emailLower);
+                const matchesUser = (userLower && sName === userLower) || (emailLower && sEmail === emailLower);
+                const statusLower = String(c.status || 'Pending').trim().toLowerCase();
+                return matchesUser && ['pending', 'accepted'].includes(statusLower);
             });
 
             countEl.textContent = `${mine.length} ${mine.length === 1 ? 'booking' : 'bookings'}`;
@@ -871,7 +1080,7 @@
                 listEl.innerHTML = `
                     <div style="padding: 20px; border: 1px dashed var(--border-color); border-radius: 6px; text-align: center; color: var(--text-muted); font-size: 12px;">
                         <i class="fa-regular fa-clock" style="font-size: 18px; color: #adb5bd; margin-bottom: 6px; display: block;"></i>
-                        No consultation requests submitted yet. Select a faculty card above to book an available slot.
+                        No active consultation bookings right now. Select a faculty card above to book an available slot.
                     </div>
                 `;
                 return;
@@ -912,135 +1121,180 @@
             });
         }
 
-        onSnapshot(
-            query(consultationsRef, orderBy("createdAt", "desc")),
-            (snap) => {
-                consultationsLoaded = true;
-                latestConsultations = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-                renderNotificationsFromConsultations(latestConsultations);
-                if (isFaculty) {
-                    renderFacultyQueue(latestConsultations);
-                } else {
-                    renderStudentBookings(latestConsultations);
-                    updateSlotButtonAvailability(latestConsultations);
-                }
-            },
-            (err) => {
-                consultationsLoaded = true;
-                console.warn("Consultations onSnapshot error:", err);
-                renderNotificationsFromConsultations([]);
-                if (isFaculty) {
-                    renderFacultyQueue([]);
-                } else {
-                    renderStudentBookings([]);
-                }
-            }
-        );
-
-        const bookingModal = document.getElementById('bookingModal');
-
-        if (isFaculty) {
-            if (directoryView) directoryView.style.display = 'none';
-            if (slotView) slotView.style.display = 'none';
-            if (facultyQueueView) facultyQueueView.style.display = 'block';
-        } else {
-            if (facultyQueueView) facultyQueueView.style.display = 'none';
-            if (directoryView) directoryView.style.display = 'block';
-
-            if (searchInput) searchInput.addEventListener('input', renderFacultyCards);
-            if (deptFilter) deptFilter.addEventListener('change', renderFacultyCards);
-            if (availableBtn) {
-                availableBtn.addEventListener('click', () => {
-                    onlyAvailable = !onlyAvailable;
-                    availableBtn.style.background = onlyAvailable ? '#198754' : 'var(--up-maroon)';
-                    availableBtn.textContent = onlyAvailable ? 'Showing Available' : 'Available now';
-                    renderFacultyCards();
-                });
-            }
-
-            subscribeToFacultyUsers();
-
-            const openBookingBtns = document.querySelectorAll('.openBookingFromSlot');
-            const closeModal = document.getElementById('closeModal');
-            const cancelBtn = document.getElementById('cancelBtn');
-            const bookingForm = document.querySelector('.booking-form');
-            const submitRequestBtn = document.getElementById('submitRequestBtn');
-
-            openBookingBtns.forEach(btn => {
-                btn.onclick = () => {
-                    if (btn.disabled || !currentSelectedProf) return;
-                    currentSelectedSlot = btn.getAttribute('data-time') || 'Tue 10:00 AM';
-                    document.getElementById('modalAvatar').textContent = currentSelectedProf.initials;
-                    document.getElementById('modalProfName').textContent = currentSelectedProf.name;
-                    document.getElementById('modalProfTitle').textContent = currentSelectedProf.title;
-                    document.getElementById('modalSelectedProfName').textContent = currentSelectedProf.name;
-                    document.getElementById('modalSelectedSlotTime').textContent = currentSelectedSlot;
-
-                    const courseSelect = document.getElementById('modalCourseSelect');
-                    courseSelect.innerHTML = currentSelectedProf.courses.map(c => `<option>${escapeHtml(c)}</option>`).join('');
-
-                    bookingModal.style.display = 'flex';
-                };
-            });
-
-            if (closeModal) closeModal.onclick = () => bookingModal.style.display = 'none';
-            if (cancelBtn) cancelBtn.onclick = () => bookingModal.style.display = 'none';
-
-            if (bookingForm) {
-                bookingForm.onsubmit = async (e) => {
-                    e.preventDefault();
-                    if (!currentSelectedProf) return;
-
-                    const course = document.getElementById('modalCourseSelect').value;
-                    const reason = document.getElementById('consultationReasonInput').value.trim();
-
-                    const alreadyActive = latestConsultations.some(c =>
-                        String(c.facultyName || '').toLowerCase() === String(currentSelectedProf.name || '').toLowerCase() &&
-                        String(c.slot || '').toLowerCase() === String(currentSelectedSlot || '').toLowerCase() &&
-                        ['pending', 'accepted'].includes(String(c.status || 'Pending').toLowerCase())
-                    );
-
-                    if (alreadyActive) {
-                        showToast(`This slot (${currentSelectedSlot}) is already booked or pending with ${currentSelectedProf.name}.`, 'info');
-                        return;
-                    }
-
-                    if (submitRequestBtn) {
-                        submitRequestBtn.disabled = true;
-                        submitRequestBtn.textContent = 'Submitting...';
-                    }
-
-                    try {
-                        await addDoc(consultationsRef, {
-                            studentName: storedUser,
-                            studentEmail: storedEmail.toLowerCase(),
-                            studentUid: auth.currentUser?.uid || null,
-                            facultyName: currentSelectedProf.name,
-                            facultyEmail: (currentSelectedProf.email || '').toLowerCase(),
-                            facultyUid: currentSelectedProf.id || null,
-                            course: course,
-                            reason: reason,
-                            slot: currentSelectedSlot,
-                            status: 'Pending',
-                            createdAt: serverTimestamp()
-                        });
-
-                        showToast(`Consultation request submitted to ${currentSelectedProf.name}!`, 'success');
-                        bookingModal.style.display = 'none';
-                        slotView.style.display = 'none';
-                        directoryView.style.display = 'block';
-                    } catch (err) {
-                        console.error("Error submitting consultation:", err);
-                        showToast("Failed to submit consultation request. Please try again.", 'error');
-                    } finally {
-                        if (submitRequestBtn) {
-                            submitRequestBtn.disabled = false;
-                            submitRequestBtn.textContent = 'Submit Request';
-                        }
-                    }
-                };
+        function applyRoleLayout(isFacultyUser) {
+            if (isFacultyUser) {
+                if (directoryView) directoryView.style.display = 'none';
+                if (slotView) slotView.style.display = 'none';
+                if (facultyQueueView) facultyQueueView.style.display = 'block';
+            } else {
+                if (facultyQueueView) facultyQueueView.style.display = 'none';
+                if (directoryView) directoryView.style.display = 'block';
             }
         }
+
+        function initializeFacultyPage(fbUser = auth.currentUser) {
+            const session = getSessionIdentity(fbUser);
+            const nextKey = `${session.email}|${session.uid}|${session.name}|${session.role}`;
+            syncHeaderIdentity(fbUser);
+            applyRoleLayout(session.isFaculty);
+
+            if (!session.email && !session.uid && !session.name) {
+                return;
+            }
+            if (nextKey === activeSessionKey && activeUnsubs.length > 0) {
+                return;
+            }
+            activeSessionKey = nextKey;
+
+            activeUnsubs.forEach(fn => {
+                if (typeof fn === 'function') fn();
+            });
+            activeUnsubs = [];
+
+            const userDocId = toDocSlug(session.email || session.uid || session.name);
+            if (userDocId) {
+                activeUnsubs.push(
+                    onSnapshot(doc(db, "users", userDocId), (snap) => {
+                        if (!snap.exists()) return;
+                        const data = snap.data() || {};
+                        const cloudName = String(data.name || data.fullName || data.displayName || '').trim();
+                        const cloudProgram = String(data.program || '').trim();
+                        const cloudRole = String(data.role || '').trim().toLowerCase();
+                        const cloudAvatar = typeof data.avatar === 'string' && data.avatar ? data.avatar : '';
+                        if (cloudName) localStorage.setItem('cs_sync_user', cloudName);
+                        if (cloudProgram) localStorage.setItem('cs_sync_program', cloudProgram);
+                        if (cloudRole) localStorage.setItem('cs_sync_role', cloudRole);
+                        if (cloudAvatar) localStorage.setItem('cs_sync_avatar', cloudAvatar);
+
+                        const updated = getSessionIdentity(fbUser);
+                        syncHeaderIdentity(fbUser);
+                        applyRoleLayout(updated.isFaculty);
+                    }, (err) => {
+                        console.warn("User profile sync notice:", err);
+                    })
+                );
+            }
+
+            activeUnsubs.push(
+                onSnapshot(
+                    query(consultationsRef, orderBy("createdAt", "desc")),
+                    (snap) => {
+                        const current = getSessionIdentity(fbUser);
+                        consultationsLoaded = true;
+                        latestConsultations = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                        renderNotificationsFromConsultations(latestConsultations);
+                        if (current.isFaculty) {
+                            renderFacultyQueue(latestConsultations);
+                        } else {
+                            renderStudentBookings(latestConsultations);
+                            if (currentSelectedProf && slotView && slotView.style.display === 'block') {
+                                renderFacultyScheduleGrid(currentSelectedProf, latestConsultations);
+                            }
+                        }
+                    },
+                    (err) => {
+                        const current = getSessionIdentity(fbUser);
+                        consultationsLoaded = true;
+                        console.warn("Consultations onSnapshot error:", err);
+                        renderNotificationsFromConsultations([]);
+                        if (current.isFaculty) {
+                            renderFacultyQueue([]);
+                        } else {
+                            renderStudentBookings([]);
+                        }
+                    }
+                )
+            );
+
+            if (!session.isFaculty) {
+                activeUnsubs.push(subscribeToFacultyUsers());
+            }
+        }
+
+        if (searchInput) searchInput.addEventListener('input', renderFacultyCards);
+        if (deptFilter) deptFilter.addEventListener('change', renderFacultyCards);
+        if (availableBtn) {
+            availableBtn.addEventListener('click', () => {
+                onlyAvailable = !onlyAvailable;
+                availableBtn.style.background = onlyAvailable ? '#198754' : 'var(--up-maroon)';
+                availableBtn.textContent = onlyAvailable ? 'Showing Available' : 'Available now';
+                renderFacultyCards();
+            });
+        }
+
+        const closeModal = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const bookingForm = document.querySelector('.booking-form');
+        const submitRequestBtn = document.getElementById('submitRequestBtn');
+
+        if (closeModal) closeModal.onclick = () => bookingModal.style.display = 'none';
+        if (cancelBtn) cancelBtn.onclick = () => bookingModal.style.display = 'none';
+
+        if (bookingForm) {
+            bookingForm.onsubmit = async (e) => {
+                e.preventDefault();
+                if (!currentSelectedProf || !currentSelectedSlot) return;
+
+                const session = getSessionIdentity();
+                const course = document.getElementById('modalCourseSelect').value;
+                const reason = document.getElementById('consultationReasonInput').value.trim();
+
+                const alreadyActive = latestConsultations.some(c =>
+                    String(c.facultyName || '').toLowerCase() === String(currentSelectedProf.name || '').toLowerCase() &&
+                    String(c.slot || '').toLowerCase() === String(currentSelectedSlot || '').toLowerCase() &&
+                    ['pending', 'accepted'].includes(String(c.status || 'Pending').toLowerCase())
+                );
+
+                if (alreadyActive) {
+                    showToast(`This slot (${currentSelectedSlot}) is already booked or pending with ${currentSelectedProf.name}.`, 'info');
+                    return;
+                }
+
+                if (submitRequestBtn) {
+                    submitRequestBtn.disabled = true;
+                    submitRequestBtn.textContent = 'Submitting...';
+                }
+
+                try {
+                    await addDoc(consultationsRef, {
+                        studentName: session.name || session.email || 'Student',
+                        studentEmail: session.email,
+                        studentUid: auth.currentUser?.uid || null,
+                        facultyName: currentSelectedProf.name,
+                        facultyEmail: (currentSelectedProf.email || '').toLowerCase(),
+                        facultyUid: currentSelectedProf.id || null,
+                        course: course,
+                        reason: reason,
+                        slot: currentSelectedSlot,
+                        status: 'Pending',
+                        createdAt: serverTimestamp()
+                    });
+
+                    showToast(`Consultation request submitted to ${currentSelectedProf.name}!`, 'success');
+                    bookingModal.style.display = 'none';
+                    slotView.style.display = 'none';
+                    directoryView.style.display = 'block';
+                } catch (err) {
+                    console.error("Error submitting consultation:", err);
+                    showToast("Failed to submit consultation request. Please try again.", 'error');
+                } finally {
+                    if (submitRequestBtn) {
+                        submitRequestBtn.disabled = false;
+                        submitRequestBtn.textContent = 'Submit Request';
+                    }
+                }
+            };
+        }
+
+        onAuthStateChanged(auth, (fbUser) => {
+            initializeFacultyPage(fbUser);
+        });
+        window.addEventListener('DOMContentLoaded', () => {
+            initializeFacultyPage(auth.currentUser);
+        });
+        window.addEventListener('cssync:auth-ready', () => {
+            initializeFacultyPage(auth.currentUser);
+        });
 
         window.addEventListener('click', (e) => {
             if (notifDropdown && !notifBtn.contains(e.target) && !notifDropdown.contains(e.target)) notifDropdown.style.display = 'none';
