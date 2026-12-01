@@ -30,6 +30,9 @@
             color: var(--up-maroon, #7b1113);
         }
         @media (max-width: 768px) {
+            body.dashboard-body {
+                padding-bottom: 84px;
+            }
             .help-main {
                 margin: 12px auto 0 auto !important;
                 padding: 0 16px !important;
@@ -55,7 +58,7 @@
             <h1 class="mobile-page-title">Help</h1>
         </div>
         <div class="mobile-header-right">
-            <a href="profile.html" class="mobile-icon-btn" aria-label="My Profile" style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #111111; font-size: 14px;">
+            <a href="profile.html" class="mobile-icon-btn" aria-label="My Profile" style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor; font-size: 14px;">
                 <i class="fa-regular fa-user"></i>
             </a>
         </div>
@@ -70,7 +73,7 @@
                         <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
                         <strong style="color: var(--up-maroon, #7b1113); font-size: 16px;">CS-Sync</strong>
                     </div>
-                    <button type="button" id="closeMobileDrawerBtn" style="background: none; border: none; font-size: 20px; color: #495057; cursor: pointer;">&times;</button>
+                    <button type="button" id="closeMobileDrawerBtn" aria-label="Close menu" style="background: none; border: none; font-size: 20px; color: inherit; cursor: pointer;">&times;</button>
                 </div>
                 <div class="mobile-drawer-links">
                     <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
@@ -80,7 +83,7 @@
                     <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 6px 0;">
                     <a href="profile.html"><i class="fa-regular fa-user"></i> My Profile</a>
                     <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
-                    <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help & Support</a>
+                    <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
                 </div>
             </div>
             <button type="button" id="mobileDrawerLogoutBtn" style="width: 100%; padding: 10px; background: #fff5f5; color: #dc3545; border: 1px solid #f1aeb5; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
@@ -127,7 +130,7 @@
     <!-- Main Help Content -->
     <main class="help-main" style="max-width: 800px; margin: 32px auto; padding: 0 20px;">
         <div class="help-page-header" style="margin-bottom: 24px;">
-            <h1 style="margin: 0; font-size: 24px; color: #212529;">Help & Support</h1>
+            <h1 style="margin: 0; font-size: 24px; color: #212529;">Help &amp; Support</h1>
             <p style="margin: 4px 0 0 0; font-size: 13px; color: var(--text-muted);">Find answers to common questions or reach out to the development team.</p>
         </div>
 
@@ -156,7 +159,7 @@
             <!-- Contact Support Section -->
             <div class="help-card" style="background: white; padding: 32px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
                 <h3 style="margin: 0 0 12px 0; font-size: 16px; color: var(--up-maroon); border-bottom: 1px solid var(--border-color); padding-bottom: 8px;"><i class="fa-solid fa-envelope" style="margin-right: 6px;"></i> Need Further Assistance?</h3>
-                <p style="font-size: 13px; color: #333; margin: 0 0 16px 0;">If you encounter bugs, feature bugs, or login issues with CS-Sync UP Mindanao, send a report to our support desk.</p>
+                <p style="font-size: 13px; color: #333; margin: 0 0 16px 0;">If you encounter bugs, feature requests, or login issues with CS-Sync UP Mindanao, send a report to our support desk.</p>
                 <a href="mailto:support@up.edu.ph" style="display: inline-block; padding: 10px 18px; background: var(--up-maroon); color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px;">Contact Support Team</a>
             </div>
 

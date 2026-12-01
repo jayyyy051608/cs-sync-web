@@ -125,25 +125,168 @@
         .cal-mobile-preview {
             display: none;
         }
+
+        /* Mobile Professor Wireframe Styles (<= 768px) */
+        .prof-mobile-load-card {
+            background: #fff8f8;
+            border: 1px solid #f2c6c7;
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+        .prof-mobile-load-title {
+            margin: 0 0 3px 0;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1f2937;
+        }
+        .prof-mobile-load-sub {
+            margin: 0;
+            font-size: 11.5px;
+            color: #4b5563;
+            line-height: 1.35;
+        }
+        .prof-matrix-wrap {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .prof-matrix-row {
+            display: grid;
+            grid-template-columns: 58px repeat(5, 1fr);
+            border-bottom: 1px solid #f1f3f5;
+            align-items: center;
+        }
+        .prof-matrix-row:last-child {
+            border-bottom: none;
+        }
+        .prof-matrix-header {
+            background: #f8f9fa;
+            font-size: 11px;
+            font-weight: 700;
+            color: #6b7280;
+            padding: 8px 4px;
+            text-align: center;
+        }
+        .prof-matrix-time {
+            font-size: 10px;
+            font-weight: 600;
+            color: #6b7280;
+            padding: 8px 4px 8px 8px;
+            white-space: nowrap;
+        }
+        .prof-matrix-cell {
+            padding: 5px 3px;
+            text-align: center;
+        }
+        .prof-slot-chip {
+            width: 100%;
+            border: 1px solid transparent;
+            border-radius: 5px;
+            padding: 5px 2px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            line-height: 1.1;
+            transition: transform 0.1s ease, filter 0.1s ease;
+        }
+        .prof-slot-chip:hover {
+            filter: brightness(0.97);
+            transform: scale(0.98);
+        }
+        .prof-slot-class {
+            background: #fde8e8;
+            color: #8b1e24;
+            border-color: #f8b4b4;
+        }
+        .prof-slot-consult {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #86efac;
+        }
+        .prof-slot-admin {
+            background: #e2e8f0;
+            color: #334155;
+            border-color: #cbd5e1;
+        }
+        .prof-slot-lunch {
+            background: #fef3c7;
+            color: #92400e;
+            border-color: #fcd34d;
+        }
+        .prof-slot-empty {
+            background: #f9fafb;
+            color: #9ca3af;
+            border-color: #e5e7eb;
+            font-weight: 600;
+        }
+        .prof-legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 10px;
+            font-size: 10.5px;
+            color: #4b5563;
+        }
+        .prof-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .prof-legend-swatch {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            border: 1px solid transparent;
+        }
+        .prof-cta-primary {
+            width: 100%;
+            padding: 11px 14px;
+            background: #ffffff;
+            color: var(--up-maroon, #7b1113);
+            border: 1.5px solid var(--up-maroon, #7b1113);
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .prof-cta-secondary {
+            width: 100%;
+            padding: 11px 14px;
+            background: #ffffff;
+            color: #374151;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
         @media (max-width: 768px) {
             .cal-fab {
-                right: 18px;
-                bottom: 84px;
-                width: 48px;
-                height: 48px;
-                border-radius: 14px;
+                display: none;
             }
             .cal-mobile-preview {
                 display: flex;
                 flex-direction: column;
-                gap: 18px;
-                margin-top: 18px;
+                gap: 14px;
+                margin-top: 14px;
             }
             .cal-mobile-card-shell {
                 background: #ffffff;
                 border: 1px solid #e5e7eb;
                 border-radius: 16px;
-                padding: 16px;
+                padding: 14px;
             }
         }
     </style>
@@ -156,7 +299,7 @@
             <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
-            <h1 class="mobile-page-title">Calendar</h1>
+            <h1 id="mobileHeaderTitle" class="mobile-page-title">Calendar</h1>
         </div>
         <div class="mobile-header-right">
             <button type="button" id="mobileNotifBtn" class="mobile-icon-btn" aria-label="Notifications">
@@ -334,30 +477,70 @@
             </div>
         </div>
 
-        <!-- Mobile Wireframe Schedule & Upcoming Consultations Cards (<= 768px) -->
+        <!-- Mobile Wireframe Cards (<= 768px) -->
         <div id="mobileCalendarCards" class="cal-mobile-preview">
-            <div>
-                <div class="mobile-section-header">
-                    <h2>Your Schedule</h2>
-                    <button type="button" id="mobileOpenDayBtn" class="mobile-section-link" style="background: none; border: none; cursor: pointer; padding: 0;">
-                        Open Calendar <i class="fa-solid fa-arrow-right"></i>
-                    </button>
+            <!-- Professor / Faculty Mobile Wireframe Layout -->
+            <div id="mobileProfessorScheduleSection" style="display: none; flex-direction: column; gap: 12px;">
+                <div class="prof-mobile-load-card">
+                    <h2 class="prof-mobile-load-title">Weekly Load Overview</h2>
+                    <p id="profWeeklyLoadSummary" class="prof-mobile-load-sub">0 consultation hours active this week, 0 pending requests.</p>
                 </div>
-                <div class="cal-mobile-card-shell">
-                    <div class="mobile-date-badge">
-                        <span id="mobileDateDay" class="day-num">21</span>
-                        <span id="mobileDateMonth" class="month-lbl">OCT</span>
+
+                <div class="cal-mobile-card-shell" style="padding: 10px;">
+                    <div id="profMobileMatrix" class="prof-matrix-wrap"></div>
+                    <div class="prof-legend-row" aria-label="Schedule block legend">
+                        <span class="prof-legend-item">
+                            <span class="prof-legend-swatch" style="background: #fde8e8; border-color: #f8b4b4;"></span>
+                            Class
+                        </span>
+                        <span class="prof-legend-item">
+                            <span class="prof-legend-swatch" style="background: #dcfce7; border-color: #86efac;"></span>
+                            Consultation
+                        </span>
+                        <span class="prof-legend-item">
+                            <span class="prof-legend-swatch" style="background: #fef3c7; border-color: #fcd34d;"></span>
+                            Break
+                        </span>
+                        <span class="prof-legend-item">
+                            <span class="prof-legend-swatch" style="background: #e2e8f0; border-color: #cbd5e1;"></span>
+                            Admin
+                        </span>
                     </div>
-                    <div id="mobileTimelineList" class="mobile-timeline-track"></div>
                 </div>
+
+                <button type="button" id="profAddConsultationBtn" class="prof-cta-primary">
+                    + Add Consultation Hours
+                </button>
+                <button type="button" id="profBlockTimeBtn" class="prof-cta-secondary">
+                    + Block Time
+                </button>
             </div>
 
-            <div>
-                <div class="mobile-section-header">
-                    <h2>Upcoming Consultations</h2>
-                    <a href="faculty.html" class="mobile-section-link">See all <i class="fa-solid fa-arrow-right"></i></a>
+            <!-- Student Mobile Wireframe Layout -->
+            <div id="mobileStudentScheduleSection" style="display: flex; flex-direction: column; gap: 18px;">
+                <div>
+                    <div class="mobile-section-header">
+                        <h2>Your Schedule</h2>
+                        <button type="button" id="mobileOpenDayBtn" class="mobile-section-link" style="background: none; border: none; cursor: pointer; padding: 0;">
+                            Open Calendar <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="cal-mobile-card-shell">
+                        <div class="mobile-date-badge">
+                            <span id="mobileDateDay" class="day-num">21</span>
+                            <span id="mobileDateMonth" class="month-lbl">OCT</span>
+                        </div>
+                        <div id="mobileTimelineList" class="mobile-timeline-track"></div>
+                    </div>
                 </div>
-                <div id="mobileConsultList" style="display: flex; flex-direction: column; gap: 12px;"></div>
+
+                <div>
+                    <div class="mobile-section-header">
+                        <h2>Upcoming Consultations</h2>
+                        <a href="faculty.html" class="mobile-section-link">See all <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div id="mobileConsultList" style="display: flex; flex-direction: column; gap: 12px;"></div>
+                </div>
             </div>
         </div>
     </main>
@@ -474,6 +657,8 @@
                     <select id="inputBlockType" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box; background: white;">
                         <option value="class" selected>Class / Busy Block (Unclickable in Directory)</option>
                         <option value="consultation">Consultation Slot (Bookable by Students)</option>
+                        <option value="admin">Admin / Office Block</option>
+                        <option value="lunch">Break / Lunch Block</option>
                     </select>
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
@@ -554,6 +739,7 @@
         let acceptedConsultations = [];
         let studentAcceptedConsultations = [];
         let facultyAcceptedConsultations = [];
+        let pendingConsultationsCount = 0;
         let cloudNotifications = [];
         let seenCalNotifIds = new Set();
         let hasInitialCalNotifSnap = false;
@@ -634,7 +820,138 @@
             applyQuoteText(getNextHeaderQuote());
         });
 
+        function classifyProfessorSlot(item) {
+            const rawType = String(item?.type || '').toLowerCase();
+            const text = `${item?.title || ''} ${item?.notes || ''} ${item?.location || ''}`.toLowerCase();
+
+            if (rawType === 'consultation' || item?.isConsultation || /\b(consult|consultation|advising|office hours)\b/.test(text)) {
+                return { code: 'CONSULT', label: 'Consultation', cssClass: 'prof-slot-consult', blockType: 'consultation' };
+            }
+            if (rawType === 'lunch' || /\b(lunch|break|meal|snack)\b/.test(text)) {
+                return { code: 'LUNCH', label: 'Break', cssClass: 'prof-slot-lunch', blockType: 'lunch' };
+            }
+            if (rawType === 'admin' || /\b(admin|administrative|meeting|faculty meeting|committee|dept)\b/.test(text)) {
+                return { code: 'ADMIN', label: 'Admin', cssClass: 'prof-slot-admin', blockType: 'admin' };
+            }
+            return { code: 'CLASS', label: 'Class', cssClass: 'prof-slot-class', blockType: 'class' };
+        }
+
+        function formatHourSlotLabel(hour24) {
+            const period = hour24 >= 12 ? 'PM' : 'AM';
+            const h12 = hour24 % 12 === 0 ? 12 : hour24 % 12;
+            return `${String(h12).padStart(2, '0')}:00 ${period}`;
+        }
+
+        function renderProfessorMobileView(customItems) {
+            const summaryEl = document.getElementById('profWeeklyLoadSummary');
+            const matrixEl = document.getElementById('profMobileMatrix');
+            if (!summaryEl || !matrixEl) return;
+
+            const mfDays = [
+                { short: 'Mon', label: 'M', full: 'Monday' },
+                { short: 'Tue', label: 'T', full: 'Tuesday' },
+                { short: 'Wed', label: 'W', full: 'Wednesday' },
+                { short: 'Thu', label: 'Th', full: 'Thursday' },
+                { short: 'Fri', label: 'F', full: 'Friday' }
+            ];
+            const hoursToShow = [9, 10, 11, 12, 13, 14]; // 09:00 AM to 02:00 PM
+
+            let consultMinutes = 0;
+            customItems.forEach((item) => {
+                const slotInfo = classifyProfessorSlot(item);
+                if (slotInfo.code === 'CONSULT') {
+                    const r = parseScheduleItemRange(item);
+                    consultMinutes += r ? Math.max(60, r.end - r.start) : DEFAULT_BLOCK_MINUTES;
+                }
+            });
+            const consultHours = Math.round((consultMinutes / 60) * 10) / 10;
+            const pendingNotifCount = cloudNotifications.filter(n => n?.hasActions || String(n?.status || '').toLowerCase() === 'pending').length;
+            const totalPending = Math.max(pendingConsultationsCount, pendingNotifCount);
+
+            summaryEl.textContent = `${consultHours} consultation hours active this week, ${totalPending} pending requests.`;
+
+            const headerRow = `
+                <div class="prof-matrix-row">
+                    <div class="prof-matrix-header" style="text-align: left; padding-left: 8px;">Time</div>
+                    ${mfDays.map(d => `<div class="prof-matrix-header">${d.label}</div>`).join('')}
+                </div>
+            `;
+
+            const bodyRows = hoursToShow.map((hour24) => {
+                const slotStartMins = hour24 * 60;
+                const slotEndMins = slotStartMins + 60;
+                const timeText = formatHourSlotLabel(hour24);
+
+                const cellsHtml = mfDays.map((dayObj) => {
+                    const matchedItem = customItems.find((item) => {
+                        if (normalizeDayShort(item.day) !== dayObj.short) return false;
+                        const r = parseScheduleItemRange(item);
+                        if (!r) return false;
+                        return r.start < slotEndMins && r.end > slotStartMins;
+                    });
+
+                    if (matchedItem) {
+                        const info = classifyProfessorSlot(matchedItem);
+                        const canEdit = typeof matchedItem.customIndex === 'number' && matchedItem.customIndex >= 0;
+                        const clickAttr = canEdit
+                            ? `onclick="window.openEditScheduleItem(${matchedItem.customIndex})"`
+                            : `onclick="window.openCreateModalWithPreset({ blockType: '${info.blockType}', day: '${dayObj.full}', time: '${timeText}' })"`;
+
+                        return `
+                            <div class="prof-matrix-cell">
+                                <button type="button" class="prof-slot-chip ${info.cssClass}" title="${escapeHtml(`${matchedItem.title} (${timeText})`)}" ${clickAttr}>
+                                    ${info.code}
+                                </button>
+                            </div>
+                        `;
+                    }
+
+                    if (hour24 === 12) {
+                        return `
+                            <div class="prof-matrix-cell">
+                                <button type="button" class="prof-slot-chip prof-slot-lunch" title="Lunch / Break (${timeText})" onclick="window.openCreateModalWithPreset({ blockType: 'lunch', day: '${dayObj.full}', time: '${timeText}', defaultTitle: 'Lunch Break' })">
+                                    LUNCH
+                                </button>
+                            </div>
+                        `;
+                    }
+
+                    return `
+                        <div class="prof-matrix-cell">
+                            <button type="button" class="prof-slot-chip prof-slot-empty" title="Add block at ${timeText} on ${dayObj.full}" onclick="window.openCreateModalWithPreset({ blockType: 'class', day: '${dayObj.full}', time: '${timeText}' })">
+                                +
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="prof-matrix-row">
+                        <div class="prof-matrix-time">${timeText}</div>
+                        ${cellsHtml}
+                    </div>
+                `;
+            }).join('');
+
+            matrixEl.innerHTML = headerRow + bodyRows;
+        }
+
         function renderMobileWireframeCards(customItems) {
+            const session = getSessionIdentity();
+            const isProfMobile = Boolean(session.isFaculty);
+            const profSection = document.getElementById('mobileProfessorScheduleSection');
+            const studentSection = document.getElementById('mobileStudentScheduleSection');
+            const mobileTitleEl = document.getElementById('mobileHeaderTitle');
+
+            if (profSection) profSection.style.display = isProfMobile ? 'flex' : 'none';
+            if (studentSection) studentSection.style.display = isProfMobile ? 'none' : 'flex';
+            if (mobileTitleEl) mobileTitleEl.textContent = isProfMobile ? 'My Schedule' : 'Calendar';
+
+            if (isProfMobile) {
+                renderProfessorMobileView(customItems);
+                return;
+            }
+
             const dayNumEl = document.getElementById('mobileDateDay');
             const monthLblEl = document.getElementById('mobileDateMonth');
             const timelineEl = document.getElementById('mobileTimelineList');
@@ -1063,6 +1380,7 @@
             const result = [];
             for (const raw of (Array.isArray(items) ? items : [])) {
                 if (!raw || !String(raw.title || '').trim()) continue;
+                const inferredType = raw.type || (String(raw.title || '').toLowerCase().includes('consultation') ? 'consultation' : 'class');
                 const normalizedItem = {
                     ...raw,
                     title: String(raw.title).trim(),
@@ -1070,7 +1388,7 @@
                     time: formatNormalizedTime(raw.time || '09:00 AM'),
                     location: String(raw.location || '').trim(),
                     notes: String(raw.notes || '').trim(),
-                    type: raw.type || (String(raw.title || '').toLowerCase().includes('consultation') ? 'consultation' : 'class'),
+                    type: inferredType,
                     subjectTag: raw.subjectTag || inferSubjectTag(raw.title, raw.notes, raw.location)
                 };
                 const key = buildScheduleDedupeKey(normalizedItem);
@@ -1144,7 +1462,8 @@
 
             const blockTypeSelect = document.getElementById('inputBlockType');
             if (blockTypeSelect) {
-                blockTypeSelect.value = String(item.type || '').toLowerCase() === 'consultation' ? 'consultation' : 'class';
+                const normalizedType = String(item.type || '').toLowerCase();
+                blockTypeSelect.value = ['consultation', 'admin', 'lunch'].includes(normalizedType) ? normalizedType : 'class';
             }
 
             const timeSelect = document.getElementById('inputTime');
@@ -1159,12 +1478,41 @@
             document.getElementById('eventModal').style.display = 'flex';
         }
 
+        function openCreateModalWithPreset({ blockType = 'class', day = null, time = null, defaultTitle = '' } = {}) {
+            editingScheduleIndex = null;
+            document.getElementById('eventModalTitle').textContent = blockType === 'consultation'
+                ? 'Add Consultation Hours'
+                : 'Create Schedule Block';
+            document.getElementById('saveEventBtn').textContent = 'Save Event';
+            document.getElementById('inputName').value = defaultTitle;
+
+            const blockTypeSelect = document.getElementById('inputBlockType');
+            if (blockTypeSelect) {
+                blockTypeSelect.value = ['consultation', 'admin', 'lunch'].includes(blockType) ? blockType : 'class';
+            }
+
+            const timeSelect = document.getElementById('inputTime');
+            const targetTime = time ? formatNormalizedTime(time).split(' - ')[0] : '09:00 AM';
+            const matchTimeOpt = Array.from(timeSelect.options).find(opt => opt.value === targetTime);
+            timeSelect.value = matchTimeOpt ? matchTimeOpt.value : '09:00 AM';
+
+            document.getElementById('inputWhen').value = day
+                ? normalizeDayFull(day)
+                : focusedDate.toLocaleDateString('en-US', { weekday: 'long' });
+            document.getElementById('inputWhere').value = '';
+            document.getElementById('inputNotes').value = '';
+            document.getElementById('eventModal').style.display = 'flex';
+        }
+
+        window.openCreateModalWithPreset = openCreateModalWithPreset;
+
         function upsertScheduleItemFromModal({ name, time, day, location, notes, blockType }) {
             const existing = readCustomSchedule();
             const subjectTag = inferSubjectTag(name, notes, location);
-            const resolvedType = blockType === 'consultation' || name.toLowerCase().includes('consultation')
+            const cleanType = ['consultation', 'admin', 'lunch'].includes(blockType) ? blockType : 'class';
+            const resolvedType = cleanType === 'consultation' || name.toLowerCase().includes('consultation')
                 ? 'consultation'
-                : 'class';
+                : cleanType;
 
             if (typeof editingScheduleIndex === 'number' && editingScheduleIndex >= 0 && editingScheduleIndex < existing.length) {
                 const prev = existing[editingScheduleIndex] || {};
@@ -1400,9 +1748,11 @@
                     }
                     cloudNotifications = data.notifications;
                     renderCalendarNotifications();
+                    renderCalendarView(currentView);
                 } else {
                     cloudNotifications = [];
                     renderCalendarNotifications();
+                    renderCalendarView(currentView);
                 }
             }, (err) => {
                 console.warn("Calendar notifications listener error:", err);
@@ -1474,6 +1824,7 @@
                 time: data.time ? formatNormalizedTime(data.time) : parsed.time,
                 location: data.location || counterpart,
                 notes: data.reason || 'Accepted consultation',
+                type: 'consultation',
                 isConsultation: true
             };
         }
@@ -1515,6 +1866,16 @@
                         refreshAcceptedConsultations();
                     },
                     (err) => console.warn("Faculty consultation listener notice:", err)
+                ));
+
+                const qFacultyPending = query(colRef, where("facultyName", "==", userName), where("status", "==", "Pending"));
+                unsubs.push(onSnapshot(
+                    qFacultyPending,
+                    (snap) => {
+                        pendingConsultationsCount = snap.size;
+                        renderCalendarView(currentView);
+                    },
+                    (err) => console.warn("Pending consultation listener notice:", err)
                 ));
             }
 
@@ -1616,7 +1977,13 @@
                 return { bg: '#d1e7dd', text: '#0f5132', border: '#a3cfbb' };
             }
             if (item.isConsultation || item.type === 'consultation') {
-                return { bg: '#fff3cd', text: '#664d03', border: '#ffecb5' };
+                return { bg: '#dcfce7', text: '#166534', border: '#86efac' };
+            }
+            if (item.type === 'lunch') {
+                return { bg: '#fef3c7', text: '#92400e', border: '#fcd34d' };
+            }
+            if (item.type === 'admin') {
+                return { bg: '#e2e8f0', text: '#334155', border: '#cbd5e1' };
             }
             return { bg: '#f8d7da', text: '#7b1113', border: '#f1aeb5' };
         }
@@ -1759,6 +2126,7 @@
             acceptedConsultations = [];
             studentAcceptedConsultations = [];
             facultyAcceptedConsultations = [];
+            pendingConsultationsCount = 0;
             cloudNotifications = [];
 
             await syncScheduleFromCloud();
@@ -2136,6 +2504,14 @@
             currentView = 'day';
             updateViewButtonsUI('day');
             renderCalendarView('day');
+        });
+
+        document.getElementById('profAddConsultationBtn')?.addEventListener('click', () => {
+            openCreateModalWithPreset({ blockType: 'consultation', defaultTitle: 'Consultation Hours' });
+        });
+
+        document.getElementById('profBlockTimeBtn')?.addEventListener('click', () => {
+            openCreateModalWithPreset({ blockType: 'class' });
         });
 
         document.getElementById('todayJumpBtn')?.addEventListener('click', () => {
@@ -2520,17 +2896,7 @@
 
         const modal = document.getElementById('eventModal');
         document.getElementById('addEventBtn').onclick = () => {
-            editingScheduleIndex = null;
-            document.getElementById('eventModalTitle').textContent = 'Create Schedule Block';
-            document.getElementById('saveEventBtn').textContent = 'Save Event';
-            document.getElementById('inputName').value = '';
-            const blockTypeSelect = document.getElementById('inputBlockType');
-            if (blockTypeSelect) blockTypeSelect.value = 'class';
-            document.getElementById('inputTime').value = '09:00 AM';
-            document.getElementById('inputWhen').value = focusedDate.toLocaleDateString('en-US', { weekday: 'long' });
-            document.getElementById('inputWhere').value = '';
-            document.getElementById('inputNotes').value = '';
-            modal.style.display = 'flex';
+            openCreateModalWithPreset({ blockType: 'class' });
         };
         document.getElementById('closeModal').onclick = () => {
             editingScheduleIndex = null;

@@ -30,8 +30,11 @@
             color: var(--up-maroon, #7b1113);
         }
         @media (max-width: 768px) {
+            body.dashboard-body {
+                padding-bottom: 84px;
+            }
             .notifications-container {
-                margin: 12px auto 0 auto !important;
+                margin: 12px 14px 0 14px !important;
                 padding: 16px !important;
                 border-radius: 16px !important;
             }
@@ -55,7 +58,7 @@
             <h1 class="mobile-page-title">Notifications</h1>
         </div>
         <div class="mobile-header-right">
-            <a href="profile.html" class="mobile-icon-btn" aria-label="My Profile" style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #111111; font-size: 14px;">
+            <a href="profile.html" class="mobile-icon-btn" aria-label="My Profile" style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor; font-size: 14px;">
                 <i class="fa-regular fa-user"></i>
             </a>
         </div>
@@ -70,7 +73,7 @@
                         <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
                         <strong style="color: var(--up-maroon, #7b1113); font-size: 16px;">CS-Sync</strong>
                     </div>
-                    <button type="button" id="closeMobileDrawerBtn" style="background: none; border: none; font-size: 20px; color: #495057; cursor: pointer;">&times;</button>
+                    <button type="button" id="closeMobileDrawerBtn" aria-label="Close menu" style="background: none; border: none; font-size: 20px; color: inherit; cursor: pointer;">&times;</button>
                 </div>
                 <div class="mobile-drawer-links">
                     <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
@@ -80,7 +83,7 @@
                     <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 6px 0;">
                     <a href="profile.html"><i class="fa-regular fa-user"></i> My Profile</a>
                     <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
-                    <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help & Support</a>
+                    <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
                 </div>
             </div>
             <button type="button" id="mobileDrawerLogoutBtn" style="width: 100%; padding: 10px; background: #fff5f5; color: #dc3545; border: 1px solid #f1aeb5; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
@@ -111,7 +114,7 @@
                 <span style="color: var(--up-maroon, #7b1113); font-weight: 700; font-size: 16px;">CS-Sync</span>
             </a>
             <span style="color: var(--border-color, #dee2e6);">|</span>
-            <span class="brand-title">Notifications & Updates</span>
+            <span class="brand-title">Notifications &amp; Updates</span>
         </div>
         <nav class="nav-center">
             <a href="dashboard.html" class="nav-item">
@@ -796,6 +799,37 @@
         });
         startNotificationsListener(auth.currentUser);
         window.addEventListener('cssync:auth-ready', () => startNotificationsListener(auth.currentUser));
+    </script>
+
+    <!-- Global Theme Script -->
+    <script>
+        function applyNotificationsTheme() {
+            const currentTheme = localStorage.getItem('cs_sync_theme') || 'device';
+            const isDark = currentTheme === 'dark' || (currentTheme === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+            document.querySelectorAll('.mobile-only-header, .mobile-bottom-nav, .mobile-drawer-panel').forEach(el => {
+                el.style.background = isDark ? '#1e1e1e' : '#ffffff';
+                el.style.color = isDark ? '#f1f3f5' : '#111111';
+                el.style.borderColor = isDark ? '#333' : '#e5e7eb';
+            });
+
+            document.querySelectorAll('.mobile-quote-banner').forEach(banner => {
+                banner.style.background = isDark ? '#2a1618' : '#f7dddd';
+                banner.style.borderColor = isDark ? '#4a2428' : '#ecc6c6';
+            });
+
+            document.querySelectorAll('.mobile-quote-title').forEach(title => {
+                title.style.color = isDark ? '#f1f3f5' : '#1f2328';
+            });
+
+            document.querySelectorAll('.mobile-quote-subtext').forEach(sub => {
+                sub.style.color = isDark ? '#d1d5db' : '#4b5563';
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', applyNotificationsTheme);
+        window.addEventListener('cssync:auth-ready', applyNotificationsTheme);
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyNotificationsTheme);
     </script>
 </body>
 </html>
