@@ -320,6 +320,15 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
+        function formatFirestoreError(err, fallback = 'Error updating cloud group.') {
+            const code = String(err?.code || '').trim();
+            const message = String(err?.message || '').trim();
+            if (code || message) {
+                return `${code ? `[${code}] ` : ''}${message || fallback}`;
+            }
+            return fallback;
+        }
+
         function detectUserRole(name = '', email = '') {
             const cleanName = String(name).trim().toLowerCase();
             const cleanEmail = String(email).trim().toLowerCase();
@@ -490,7 +499,7 @@
         }
 
         function getPrimaryCurrentUserDocId() {
-            return toDocSlug(storedEmail || auth.currentUser?.uid || storedUser);
+            return toDocSlug(storedEmail || auth.currentUser?.uid || storedUser) || 'student_user';
         }
 
         async function sendNotificationToRecipient(recipientNameOrEmail, notifPayload) {
@@ -894,7 +903,7 @@
             }
 
             function getGroupDocId(name) {
-                return toDocSlug(name || currentGroupName);
+                return toDocSlug(name || currentGroupName) || 'project_group';
             }
 
             window.__joinGroupFromInvite = async function(groupTitle) {
@@ -1488,32 +1497,49 @@
                     await updateDoc(groupRef, { teammates: arrayRemove(name) });
                 } catch (err) {
                     console.error("Error removing teammate:", err);
-                    showPageStatus("Could not update cloud group.", true);
+                    showPageStatus(formatFirestoreError(err, "Could not update cloud group."), true);
                 }
             }
 
             async function addTeammateNameToGroup(memberName, notifyTeammate = true) {
-                const cleanName = (memberName || '').trim();
+                const cleanName = String(memberName || '').trim();
                 if (!cleanName) return;
                 const effectiveGroupName = currentGroupName || 'Project Group';
                 if (!currentGroupName) {
                     setActiveGroup(effectiveGroupName);
                     renderGroupsList();
                 }
+
+                const existingList = activeTeammates.length > 0
+                    ? activeTeammates
+                    : (storedUser ? [storedUser] : []);
+                const alreadyInGroup = existingList.some(
+                    m => String(m || '').trim().toLowerCase() === cleanName.toLowerCase()
+                );
+                const mergedTeammates = alreadyInGroup ? existingList : [...existingList, cleanName];
+
                 const groupId = getGroupDocId(effectiveGroupName);
                 const groupRef = doc(db, "groups", groupId);
                 await setDoc(groupRef, {
+                    groupId,
                     groupName: effectiveGroupName,
-                    teammates: arrayUnion(cleanName)
+                    teammates: mergedTeammates,
+                    updatedAt: new Date().toISOString()
                 }, { merge: true });
 
+                renderTeammatesUI(mergedTeammates);
+
                 if (notifyTeammate && cleanName.toLowerCase() !== String(storedUser || '').trim().toLowerCase()) {
-                    await sendNotificationToRecipient(cleanName, {
-                        title: 'Group Overlap Invite',
-                        message: `${storedUser} added you to "${effectiveGroupName}". Accept or decline to join.`,
-                        groupName: effectiveGroupName,
-                        hasActions: true
-                    });
+                    try {
+                        await sendNotificationToRecipient(cleanName, {
+                            title: 'Group Overlap Invite',
+                            message: `${storedUser || 'A student'} added you to "${effectiveGroupName}". Accept or decline to join.`,
+                            groupName: effectiveGroupName,
+                            hasActions: true
+                        });
+                    } catch (notifErr) {
+                        console.warn("Could not send invite notification:", notifErr);
+                    }
                 }
             }
 
@@ -1582,46 +1608,69 @@
                 const filtered = cached.filter(s => s.fullName.toLowerCase() !== fullName.toLowerCase());
                 saveLocalStudentCache([...filtered, studentPayload]);
 
-                await addTeammateNameToGroup(fullName, true);
-                showPageStatus(`Registered & added ${fullName} to "${currentGroupName}".`, false);
-                document.getElementById('newStudentFullName').value = '';
-                document.getElementById('newStudentEmail').value = '';
-                document.getElementById('newStudentBatch').value = '';
-                newStudentPanel.style.display = 'none';
-                addTeammateModal.style.display = 'none';
+                try {
+                    await addTeammateNameToGroup(fullName, true);
+                    showPageStatus(`Registered & added ${fullName} to "${currentGroupName || 'Project Group'}".`, false);
+                    document.getElementById('newStudentFullName').value = '';
+                    document.getElementById('newStudentEmail').value = '';
+                    document.getElementById('newStudentBatch').value = '';
+                    newStudentPanel.style.display = 'none';
+                    addTeammateModal.style.display = 'none';
+                } catch (err) {
+                    console.error("Failed registering/adding student to group:", err);
+                    showTeammateError(formatFirestoreError(err, "Error updating cloud group."));
+                }
             });
 
             document.getElementById('closeAddModal').onclick = () => addTeammateModal.style.display = 'none';
             document.getElementById('cancelAddModalBtn').onclick = () => addTeammateModal.style.display = 'none';
 
             document.getElementById('saveTeammateBtn').onclick = async function() {
-                const searchName = teammateNameInput.value.trim() || directoryStudentSelect.value.trim();
+                const searchName = (teammateNameInput.value || directoryStudentSelect.value || '').trim();
                 if (!searchName) {
                     showTeammateError('Please select or enter a teammate name.');
                     return;
                 }
 
                 showTeammateError('');
-                try {
-                    const userQuery = query(collection(db, "users"), where("fullName", "==", searchName));
-                    const userSnap = await getDocs(userQuery);
-                    const inLocalCache = getLocalStudentCache().some(s => s.fullName.toLowerCase() === searchName.toLowerCase());
+                const saveBtn = this;
+                saveBtn.disabled = true;
+                saveBtn.textContent = 'Syncing...';
 
-                    if (userSnap.empty && !inLocalCache) {
-                        const docId = toDocSlug(searchName) || `student_${Date.now()}`;
-                        await setDoc(doc(db, "users", docId), {
-                            fullName: searchName,
-                            role: 'student',
-                            program: 'BSCS'
-                        }, { merge: true });
+                try {
+                    const inLocalCache = getLocalStudentCache().some(
+                        s => String(s.fullName || '').toLowerCase() === searchName.toLowerCase()
+                    );
+                    const inDirectory = registeredStudents.some(
+                        s => String(s.fullName || '').toLowerCase() === searchName.toLowerCase()
+                    );
+
+                    if (!inDirectory && !inLocalCache) {
+                        try {
+                            const userQuery = query(collection(db, "users"), where("fullName", "==", searchName));
+                            const userSnap = await getDocs(userQuery);
+                            if (userSnap.empty) {
+                                const docId = toDocSlug(searchName) || `student_${Date.now()}`;
+                                await setDoc(doc(db, "users", docId), {
+                                    fullName: searchName,
+                                    role: 'student',
+                                    program: 'BSCS'
+                                }, { merge: true });
+                            }
+                        } catch (userErr) {
+                            console.warn("User directory lookup/create warning:", userErr);
+                        }
                     }
 
                     await addTeammateNameToGroup(searchName, true);
-                    showPageStatus(`Added ${searchName} to "${currentGroupName}".`, false);
+                    showPageStatus(`Added ${searchName} to "${currentGroupName || 'Project Group'}".`, false);
                     addTeammateModal.style.display = 'none';
                 } catch (error) {
                     console.error("Cloud sync error:", error);
-                    showTeammateError("Error updating cloud group. Please check your connection.");
+                    showTeammateError(formatFirestoreError(error, "Error updating cloud group."));
+                } finally {
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = 'Sync to Group';
                 }
             };
 
@@ -1816,7 +1865,7 @@
                         window.location.href = 'calendar.html';
                     } catch (err) {
                         console.error("Failed to save group meeting to Firestore:", err);
-                        meetingModalFeedback.textContent = "Could not sync meeting to Firestore. Please try again.";
+                        meetingModalFeedback.textContent = formatFirestoreError(err, "Could not sync meeting to Firestore. Please try again.");
                         meetingModalFeedback.style.display = 'block';
                     }
                 };
