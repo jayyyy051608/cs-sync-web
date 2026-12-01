@@ -218,7 +218,6 @@
             getFirestore,
             collection,
             doc,
-            getDoc,
             setDoc,
             updateDoc,
             addDoc,
@@ -652,8 +651,15 @@
             const gridBody = document.getElementById('slotGridBody');
             if (!gridBody) return;
 
-            const rawEntries = Array.isArray(prof?.schedule) ? prof.schedule : [];
-            const isDefaultOpen = rawEntries.length === 0;
+            const rawEntries = (Array.isArray(prof?.schedule) ? prof.schedule : []).filter(
+                item => String(item?.type || '').trim().toLowerCase() !== 'consultation_booked'
+            );
+            const hasConsultationBlock = rawEntries.some(item => {
+                const t = String(item?.type || '').trim().toLowerCase();
+                const titleLower = String(item?.title || '').trim().toLowerCase();
+                return t === 'consultation' || titleLower.includes('consultation') || titleLower === 'available';
+            });
+            const isDefaultOpen = !hasConsultationBlock;
             const entries = isDefaultOpen ? buildDefaultOpenSchedule() : rawEntries;
 
             const dayColumns = [
@@ -911,42 +917,9 @@
             };
         }
 
-        async function blockAcceptedConsultationInUserSchedules(record) {
-            const parts = String(record.slot || '').trim().split(/\s+/);
-            const day = parts[0] || 'Tue';
-            const time = parts.slice(1).join(' ') || '10:00 AM';
-
-            const scheduleEntry = {
-                title: `Consultation: ${record.course || 'Advisory'} (${record.studentName || 'Student'})`,
-                day,
-                time,
-                type: 'consultation_booked',
-                consultationId: record.id
-            };
-
-            const candidateIds = [
-                record.studentUid,
-                record.facultyUid,
-                toDocSlug(record.studentEmail || record.studentName),
-                toDocSlug(record.facultyEmail || record.facultyName)
-            ].filter(Boolean);
-
-            for (const userDocId of candidateIds) {
-                try {
-                    const userRef = doc(db, "users", userDocId);
-                    const snap = await getDoc(userRef);
-                    const existingSchedule = snap.exists() && Array.isArray(snap.data()?.schedule)
-                        ? snap.data().schedule
-                        : [];
-                    if (!existingSchedule.some(item => item.consultationId === record.id)) {
-                        await setDoc(userRef, {
-                            schedule: [...existingSchedule, scheduleEntry]
-                        }, { merge: true });
-                    }
-                } catch (err) {
-                    console.warn(`Could not block consultation on schedule ${userDocId}:`, err);
-                }
-            }
+        async function blockAcceptedConsultationInUserSchedules(_record) {
+            // Active consultation documents in Firestore handle slot locking directly
+            // without mutating faculty schedule arrays into a single-slot view.
         }
 
         async function updateConsultationStatus(consultationId, nextStatus, record) {
