@@ -93,7 +93,17 @@
                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
             }
             #myGroupsList {
-                max-height: 110px !important;
+                display: flex !important;
+                flex-direction: column !important;
+                flex-wrap: nowrap !important;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+                max-height: 150px !important;
+            }
+            #myGroupsList .group-item {
+                width: 100% !important;
+                flex: 0 0 auto !important;
+                box-sizing: border-box;
             }
             .matrix-grid-box {
                 overflow-x: auto !important;
