@@ -532,21 +532,30 @@
             <div id="calendarGridContainer" style="max-height: 620px; overflow-y: auto;">
                 <div class="calendar-loading" role="status" aria-live="polite">
                     <div class="sync-loading-art" aria-hidden="true">
+                        <svg class="sync-loading-orbit" viewBox="0 0 190 130">
+                            <ellipse class="sync-loading-orbit-track" cx="95" cy="65" rx="85" ry="38"></ellipse>
+                            <ellipse class="sync-loading-orbit-glow" cx="95" cy="65" rx="85" ry="38"></ellipse>
+                        </svg>
                         <div class="sync-loading-calendar">
                             <div class="sync-loading-rings"><i></i><i></i></div>
                             <div class="sync-loading-calendar-head"></div>
                             <div class="sync-loading-events"><span class="sync-loading-event"></span><span class="sync-loading-event"></span><span class="sync-loading-event"></span></div>
                         </div>
-                        <div class="sync-loading-buddy">
-                            <span class="sync-loading-buddy-wave"></span>
-                            <span class="sync-loading-buddy-eyes"><i></i><i></i></span>
-                            <span class="sync-loading-buddy-smile"></span>
-                            <span class="sync-loading-buddy-feet"><i></i><i></i></span>
+                        <div class="sync-loading-people">
+                            <svg viewBox="0 0 72 56" focusable="false">
+                                <g fill="none" stroke="#ff244d" stroke-width="2.2" stroke-linejoin="round">
+                                    <circle cx="16" cy="21" r="7"></circle>
+                                    <path d="M3 49c.6-9 5-14 13-14 4 0 7 1.5 10 4.5-2.4 3.5-3.8 7.8-4 12.5H3z"></path>
+                                    <circle cx="56" cy="21" r="7"></circle>
+                                    <path d="M46 39.5c3-3 6-4.5 10-4.5 8 0 12.4 5 13 14v3H50c-.2-4.7-1.6-9-4-12.5z"></path>
+                                    <circle cx="36" cy="13" r="9"></circle>
+                                    <path d="M16 53c0-12 8.3-21 20-21s20 9 20 21v1H16z"></path>
+                                </g>
+                            </svg>
                         </div>
-                        <span class="sync-loading-sparkle"></span>
                     </div>
-                    <strong class="page-loading-brand">Gathering your schedule</strong>
-                    <p style="margin: 0; font-size: 13px;">Finding your classes and meetings...</p>
+                    <strong class="page-loading-brand">Bringing your schedule together</strong>
+                    <p style="margin: 0; font-size: 13px;">Finding the perfect time to sync...</p>
                 </div>
             </div>
         </div>
@@ -2351,21 +2360,30 @@
                 container.innerHTML = `
                     <div class="calendar-loading" role="status" aria-live="polite" style="background: ${surfaceBg}; color: ${mutedText};">
                         <div class="sync-loading-art" aria-hidden="true">
+                            <svg class="sync-loading-orbit" viewBox="0 0 190 130">
+                                <ellipse class="sync-loading-orbit-track" cx="95" cy="65" rx="85" ry="38"></ellipse>
+                                <ellipse class="sync-loading-orbit-glow" cx="95" cy="65" rx="85" ry="38"></ellipse>
+                            </svg>
                             <div class="sync-loading-calendar">
                                 <div class="sync-loading-rings"><i></i><i></i></div>
                                 <div class="sync-loading-calendar-head"></div>
                                 <div class="sync-loading-events"><span class="sync-loading-event"></span><span class="sync-loading-event"></span><span class="sync-loading-event"></span></div>
                             </div>
-                            <div class="sync-loading-buddy">
-                                <span class="sync-loading-buddy-wave"></span>
-                                <span class="sync-loading-buddy-eyes"><i></i><i></i></span>
-                                <span class="sync-loading-buddy-smile"></span>
-                                <span class="sync-loading-buddy-feet"><i></i><i></i></span>
+                            <div class="sync-loading-people">
+                                <svg viewBox="0 0 72 56" focusable="false">
+                                    <g fill="none" stroke="#ff244d" stroke-width="2.2" stroke-linejoin="round">
+                                        <circle cx="16" cy="21" r="7"></circle>
+                                        <path d="M3 49c.6-9 5-14 13-14 4 0 7 1.5 10 4.5-2.4 3.5-3.8 7.8-4 12.5H3z"></path>
+                                        <circle cx="56" cy="21" r="7"></circle>
+                                        <path d="M46 39.5c3-3 6-4.5 10-4.5 8 0 12.4 5 13 14v3H50c-.2-4.7-1.6-9-4-12.5z"></path>
+                                        <circle cx="36" cy="13" r="9"></circle>
+                                        <path d="M16 53c0-12 8.3-21 20-21s20 9 20 21v1H16z"></path>
+                                    </g>
+                                </svg>
                             </div>
-                            <span class="sync-loading-sparkle"></span>
                         </div>
-                        <strong class="page-loading-brand">Gathering your schedule</strong>
-                        <p style="margin: 0; font-size: 13px;">Finding your classes and meetings...</p>
+                        <strong class="page-loading-brand">Bringing your schedule together</strong>
+                        <p style="margin: 0; font-size: 13px;">Finding the perfect time to sync...</p>
                     </div>
                 `;
                 return;
