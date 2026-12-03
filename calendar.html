@@ -10,6 +10,29 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
     <style>
+        .header-dynamic-slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            min-height: 32px;
+        }
+        .header-quote-text {
+            font-size: 12px;
+            font-style: italic;
+            color: #6e1920;
+            max-width: 340px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            user-select: none;
+        }
+        .header-quote-text:hover {
+            color: var(--up-maroon, #7b1113);
+        }
+        .cal-nav-link {
+            background: transparent !important;
+        }
         .cal-pill-group {
             display: inline-flex;
             align-items: center;
@@ -273,6 +296,9 @@
         }
 
         @media (max-width: 768px) {
+            body.dashboard-body {
+                padding-bottom: 84px;
+            }
             .cal-fab {
                 display: none;
             }
@@ -291,7 +317,7 @@
         }
     </style>
 </head>
-<body class="dashboard-body" style="background: var(--bg-color, #f4f6f8); margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+<body class="dashboard-body" style="background: linear-gradient(rgba(252, 232, 234, 0.72), rgba(244, 246, 248, 0.80)), url('images/upmindanao.jpg') center / cover fixed; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
     <!-- Mobile Sticky Top Bar (<= 768px) -->
     <div class="mobile-only-header">
@@ -306,7 +332,7 @@
                 <i class="fa-regular fa-bell"></i>
                 <span id="mobileNotifDot" class="mobile-notif-dot" style="display: none;"></span>
             </button>
-            <a href="profile.html" class="mobile-icon-btn" aria-label="My Profile" style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid #111111; font-size: 14px;">
+            <a href="profile.html" class="mobile-icon-btn" aria-label="My Profile" style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor; font-size: 14px;">
                 <i class="fa-regular fa-user"></i>
             </a>
         </div>
@@ -316,22 +342,22 @@
     <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop">
         <div class="mobile-drawer-panel" onclick="event.stopPropagation()">
             <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e7b4ba;">
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
                         <strong style="color: var(--up-maroon, #7b1113); font-size: 16px;">CS-Sync</strong>
                     </div>
-                    <button type="button" id="closeMobileDrawerBtn" style="background: none; border: none; font-size: 20px; color: #495057; cursor: pointer;">&times;</button>
+                    <button type="button" id="closeMobileDrawerBtn" style="background: none; border: none; font-size: 20px; color: inherit; cursor: pointer;">&times;</button>
                 </div>
                 <div class="mobile-drawer-links">
                     <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
                     <a href="overlap.html"><i class="fa-solid fa-users"></i> Overlap</a>
                     <a href="faculty.html"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
-                    <a href="calendar.html"><i class="fa-regular fa-calendar"></i> Calendar</a>
-                    <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 6px 0;">
+                    <a href="calendar.html" class="active"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                    <hr style="border: none; border-top: 1px solid #e7b4ba; margin: 6px 0;">
                     <a href="profile.html"><i class="fa-regular fa-user"></i> My Profile</a>
                     <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
-                    <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help & Support</a>
+                    <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
                 </div>
             </div>
             <button type="button" id="mobileDrawerLogoutBtn" style="width: 100%; padding: 10px; background: #fff5f5; color: #dc3545; border: 1px solid #f1aeb5; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
@@ -354,17 +380,17 @@
     <div id="toastContainer" style="position: fixed; top: 76px; right: 24px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; max-width: 360px; pointer-events: none;"></div>
 
     <!-- Top Navigation Bar -->
-    <header style="background: white; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
+    <header class="top-cal-header" style="background: #fce8ea; border-bottom: 1px solid #e7b4ba; display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
         <div style="display: flex; align-items: center; gap: 32px;">
             <a href="dashboard.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
                 <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 30px; height: 30px; object-fit: cover; border-radius: 6px;">
                 <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
             </a>
             <nav style="display: flex; gap: 24px;">
-                <a href="dashboard.html" style="color: var(--text-muted, #6c757d); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
-                <a href="overlap.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
-                <a href="faculty.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
-                <a href="calendar.html" style="color: var(--up-maroon); font-weight: 600; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                <a href="dashboard.html" class="cal-nav-link" style="color: #5c1b20; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="overlap.html" class="cal-nav-link" style="color: #5c1b20; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
+                <a href="faculty.html" class="cal-nav-link" style="color: #5c1b20; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
+                <a href="calendar.html" class="cal-nav-link active" style="color: var(--up-maroon, #7b1113); font-weight: 700; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-regular fa-calendar"></i> Calendar</a>
             </nav>
         </div>
 
@@ -376,22 +402,22 @@
                 <span id="headerQuoteText" class="header-quote-text" title="Click for another quote"></span>
 
                 <div style="position: relative;">
-                    <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; position: relative;">
+                    <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: #5c1b20; cursor: pointer; position: relative; display: none; align-items: center; justify-content: center;">
                         <i class="fa-regular fa-bell"></i>
                         <span id="notifBadge" style="position: absolute; top: -4px; right: -4px; background: #dc3545; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
                     </button>
 
                     <!-- Notifications Dropdown Center -->
-                    <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 340px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 16px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; gap: 8px;">
-                            <h4 style="margin: 0; font-size: 14px; color: var(--up-maroon);">Notifications & Invites</h4>
+                    <div id="notifDropdown" class="cal-dropdown-panel" style="display: none; position: absolute; right: 0; top: 36px; width: 340px; background: #ffffff; border: 1px solid #e7b4ba; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); z-index: 1100; padding: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #f1d0d4; padding-bottom: 8px; gap: 8px;">
+                            <h4 class="cal-maroon-heading" style="margin: 0; font-size: 14px; color: var(--up-maroon, #7b1113);">Notifications &amp; Invites</h4>
                             <div style="display: flex; align-items: center; gap: 10px;">
                                 <button type="button" id="enablePushCalBtn" style="background: #fff8e7; color: #664d03; border: 1px solid #ffecb5; border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: 600; cursor: pointer;">Enable Push</button>
-                                <span style="font-size: 11px; color: var(--text-muted); cursor: pointer;" id="clearAllNotifs">Clear all</span>
+                                <span class="cal-muted-text" style="font-size: 11px; color: #5c1b20; cursor: pointer;" id="clearAllNotifs">Clear all</span>
                             </div>
                         </div>
                         <div id="notifListBody" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
-                            <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">No new notifications.</p>
+                            <p class="cal-muted-text" style="font-size: 12px; color: #5c1b20; text-align: center; margin: 10px 0;">No new notifications.</p>
                         </div>
                     </div>
                 </div>
@@ -400,28 +426,28 @@
             <!-- Profile Avatar & Dropdown Trigger -->
             <div style="position: relative;">
                 <div id="profileTrigger" style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 8px; border-radius: 20px; transition: background 0.2s;">
-                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; overflow: hidden; position: relative;">
+                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon, #7b1113); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; overflow: hidden; position: relative;">
                         <span id="navAvatarInitials">--</span>
                         <img id="navAvatarImg" src="" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; display: none;">
                     </div>
-                    <span id="userNameDisplay" style="font-size: 13px; font-weight: 600; color: #333;">Loading...</span>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: var(--text-muted);"></i>
+                    <span id="userNameDisplay" class="cal-header-username" style="font-size: 13px; font-weight: 600; color: #1f2937;">Loading...</span>
+                    <i class="fa-solid fa-chevron-down cal-muted-text" style="font-size: 10px; color: #5c1b20;"></i>
                 </div>
 
                 <!-- Profile Settings Drawer Menu -->
-                <div id="profileDropdown" style="display: none; position: absolute; right: 0; top: 46px; width: 240px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; overflow: hidden;">
-                    <div style="padding: 16px; border-bottom: 1px solid var(--border-color); background: #fdfdfd;">
-                        <p id="profileDropdownName" style="margin: 0; font-weight: bold; font-size: 13px; color: #333;">Loading...</p>
-                        <p id="profileDropdownEmail" style="margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted);"></p>
-                        <span id="roleBadge" style="display: inline-block; margin-top: 6px; background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #495057;"></span>
+                <div id="profileDropdown" class="cal-dropdown-panel" style="display: none; position: absolute; right: 0; top: 46px; width: 240px; background: #ffffff; border: 1px solid #e7b4ba; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); z-index: 1100; overflow: hidden;">
+                    <div class="cal-dropdown-header" style="padding: 16px; border-bottom: 1px solid #f1d0d4; background: #fffafa;">
+                        <p id="profileDropdownName" class="cal-primary-text" style="margin: 0; font-weight: bold; font-size: 13px; color: #1f2937;">Loading...</p>
+                        <p id="profileDropdownEmail" class="cal-muted-text" style="margin: 2px 0 0 0; font-size: 11px; color: #5c1b20;"></p>
+                        <span id="roleBadge" class="cal-badge-pill" style="display: inline-block; margin-top: 6px; background: #fce8ea; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #5c1b20;"></span>
                     </div>
                     <div style="padding: 6px 0;">
-                        <a href="profile.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-user" style="width: 16px;"></i> My Profile</a>
-                        <a href="settings.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-gear fa-solid" style="width: 16px;"></i> Settings</a>
-                        <a href="help.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-circle-question" style="width: 16px;"></i> Help & Support</a>
+                        <a href="profile.html" class="cal-dropdown-item" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #1f2937; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-user" style="width: 16px;"></i> My Profile</a>
+                        <a href="settings.html" class="cal-dropdown-item" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #1f2937; text-decoration: none; font-size: 13px;"><i class="fa-solid fa-gear" style="width: 16px;"></i> Settings</a>
+                        <a href="help.html" class="cal-dropdown-item" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #1f2937; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-circle-question" style="width: 16px;"></i> Help &amp; Support</a>
                     </div>
-                    <div style="border-top: 1px solid var(--border-color); padding: 6px 0;">
-                        <a href="#" id="logoutBtn" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #dc3545; text-decoration: none; font-size: 13px;"><i class="fa-solid fa-right-from-bracket" style="width: 16px;"></i> Log Out</a>
+                    <div style="border-top: 1px solid #f1d0d4; padding: 6px 0;">
+                        <a href="#" id="logoutBtn" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #c92a2a; text-decoration: none; font-size: 13px; font-weight: 600;"><i class="fa-solid fa-right-from-bracket" style="width: 16px;"></i> Log Out</a>
                     </div>
                 </div>
             </div>
@@ -432,23 +458,23 @@
     <!-- Main Calendar Workspace -->
     <main style="max-width: 1240px; margin: 20px auto 64px auto; padding: 0 20px;">
 
-        <!-- Clean Inspiration-Style Calendar Control Header -->
+        <!-- Clean Calendar Control Header -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
             <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                <h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #212529;">Calendar</h1>
+                <h1 class="cal-primary-text" style="margin: 0; font-size: 22px; font-weight: 700; color: #1f2937;">Calendar</h1>
                 <div style="display: inline-flex; align-items: center; gap: 6px; margin-left: 4px;">
-                    <button type="button" id="prevRangeBtn" class="cal-nav-arrow" title="Previous"><i class="fa-solid fa-chevron-left"></i></button>
-                    <button type="button" id="nextRangeBtn" class="cal-nav-arrow" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
+                    <button type="button" id="prevRangeBtn" class="cal-nav-arrow cal-secondary-btn" title="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button type="button" id="nextRangeBtn" class="cal-nav-arrow cal-secondary-btn" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
                 </div>
-                <button type="button" id="openDatePickerBtn" style="background: none; border: none; padding: 6px 10px; border-radius: 8px; font-size: 18px; font-weight: 600; color: #212529; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+                <button type="button" id="openDatePickerBtn" class="cal-primary-text" style="background: none; border: none; padding: 6px 10px; border-radius: 8px; font-size: 18px; font-weight: 600; color: #1f2937; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
                     <span id="currentViewLabel">December 2026</span>
-                    <i class="fa-solid fa-caret-down" style="font-size: 12px; color: var(--text-muted);"></i>
+                    <i class="fa-solid fa-caret-down cal-muted-text" style="font-size: 12px; color: #5c1b20;"></i>
                 </button>
             </div>
 
             <!-- Pill View Switcher & Compact Actions -->
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <button type="button" id="todayJumpBtn" style="padding: 7px 14px; background: white; border: 1px solid var(--border-color); border-radius: 999px; font-size: 12px; font-weight: 600; color: #333; cursor: pointer;">Today</button>
+                <button type="button" id="todayJumpBtn" class="cal-secondary-btn" style="padding: 7px 14px; background: #ffffff; border: 1px solid #e7b4ba; border-radius: 999px; font-size: 12px; font-weight: 600; color: #1f2937; cursor: pointer;">Today</button>
 
                 <div class="cal-pill-group" role="tablist" aria-label="Calendar Views">
                     <button type="button" class="cal-pill-btn view-btn" data-view="schedule"><i class="fa-solid fa-bars-staggered"></i> Schedule</button>
@@ -458,20 +484,20 @@
                 </div>
 
                 <input type="file" id="scanImageInput" accept="image/*" style="display: none;">
-                <button id="scanImageBtn" type="button" title="Scan Schedule Image (OCR)" style="padding: 7px 12px; background: white; color: var(--up-maroon); border: 1px solid var(--border-color); border-radius: 999px; font-size: 12px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                <button id="scanImageBtn" type="button" class="cal-secondary-btn cal-maroon-heading" title="Scan Schedule Image (OCR)" style="padding: 7px 12px; background: #ffffff; color: var(--up-maroon, #7b1113); border: 1px solid #e7b4ba; border-radius: 999px; font-size: 12px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
                     <i class="fa-solid fa-camera"></i> Scan Image
                 </button>
-                <button id="exportIcsBtn" type="button" title="Export schedule as .ics file" style="padding: 7px 12px; background: white; color: #333; border: 1px solid var(--border-color); border-radius: 999px; font-size: 12px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                <button id="exportIcsBtn" type="button" class="cal-secondary-btn" title="Export schedule as .ics file" style="padding: 7px 12px; background: #ffffff; color: #1f2937; border: 1px solid #e7b4ba; border-radius: 999px; font-size: 12px; cursor: pointer; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
                     <i class="fa-solid fa-file-export"></i> Export .ics
                 </button>
             </div>
         </div>
 
         <!-- Main Calendar Canvas Card -->
-        <div style="background: white; border-radius: 16px; border: 1px solid var(--border-color); box-shadow: 0 2px 12px rgba(0,0,0,0.03); overflow: hidden;">
+        <div class="cal-surface-card" style="background: rgba(255, 255, 255, 0.95); border-radius: 16px; border: 1px solid #e9b8be; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); overflow: hidden;">
             <div id="calendarGridContainer" style="max-height: 620px; overflow-y: auto;">
-                <div style="padding: 48px; text-align: center; color: var(--text-muted);">
-                    <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 22px; color: var(--up-maroon); margin-bottom: 10px; display: block;"></i>
+                <div class="cal-muted-text" style="padding: 48px; text-align: center; color: #5c1b20;">
+                    <i class="fa-solid fa-circle-notch fa-spin cal-maroon-heading" style="font-size: 22px; color: var(--up-maroon, #7b1113); margin-bottom: 10px; display: block;"></i>
                     <p style="margin: 0; font-size: 13px;">Loading your schedule from Firestore...</p>
                 </div>
             </div>
@@ -481,14 +507,14 @@
         <div id="mobileCalendarCards" class="cal-mobile-preview">
             <!-- Professor / Faculty Mobile Wireframe Layout -->
             <div id="mobileProfessorScheduleSection" style="display: none; flex-direction: column; gap: 12px;">
-                <div class="prof-mobile-load-card">
-                    <h2 class="prof-mobile-load-title">Weekly Load Overview</h2>
-                    <p id="profWeeklyLoadSummary" class="prof-mobile-load-sub">0 consultation hours active this week, 0 pending requests.</p>
+                <div class="prof-mobile-load-card cal-modal-subbox">
+                    <h2 class="prof-mobile-load-title cal-primary-text">Weekly Load Overview</h2>
+                    <p id="profWeeklyLoadSummary" class="prof-mobile-load-sub cal-muted-text">0 consultation hours active this week, 0 pending requests.</p>
                 </div>
 
-                <div class="cal-mobile-card-shell" style="padding: 10px;">
+                <div class="cal-mobile-card-shell cal-surface-card" style="padding: 10px;">
                     <div id="profMobileMatrix" class="prof-matrix-wrap"></div>
-                    <div class="prof-legend-row" aria-label="Schedule block legend">
+                    <div class="prof-legend-row cal-muted-text" aria-label="Schedule block legend">
                         <span class="prof-legend-item">
                             <span class="prof-legend-swatch" style="background: #fde8e8; border-color: #f8b4b4;"></span>
                             Class
@@ -508,10 +534,10 @@
                     </div>
                 </div>
 
-                <button type="button" id="profAddConsultationBtn" class="prof-cta-primary">
+                <button type="button" id="profAddConsultationBtn" class="prof-cta-primary cal-secondary-btn cal-maroon-heading">
                     + Add Consultation Hours
                 </button>
-                <button type="button" id="profBlockTimeBtn" class="prof-cta-secondary">
+                <button type="button" id="profBlockTimeBtn" class="prof-cta-secondary cal-secondary-btn">
                     + Block Time
                 </button>
             </div>
@@ -520,12 +546,12 @@
             <div id="mobileStudentScheduleSection" style="display: flex; flex-direction: column; gap: 18px;">
                 <div>
                     <div class="mobile-section-header">
-                        <h2>Your Schedule</h2>
-                        <button type="button" id="mobileOpenDayBtn" class="mobile-section-link" style="background: none; border: none; cursor: pointer; padding: 0;">
+                        <h2 class="cal-primary-text">Your Schedule</h2>
+                        <button type="button" id="mobileOpenDayBtn" class="mobile-section-link cal-maroon-heading" style="background: none; border: none; cursor: pointer; padding: 0;">
                             Open Calendar <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
-                    <div class="cal-mobile-card-shell">
+                    <div class="cal-mobile-card-shell cal-surface-card">
                         <div class="mobile-date-badge">
                             <span id="mobileDateDay" class="day-num">21</span>
                             <span id="mobileDateMonth" class="month-lbl">OCT</span>
@@ -536,8 +562,8 @@
 
                 <div>
                     <div class="mobile-section-header">
-                        <h2>Upcoming Consultations</h2>
-                        <a href="faculty.html" class="mobile-section-link">See all <i class="fa-solid fa-arrow-right"></i></a>
+                        <h2 class="cal-primary-text">Upcoming Consultations</h2>
+                        <a href="faculty.html" class="mobile-section-link cal-maroon-heading">See all <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div id="mobileConsultList" style="display: flex; flex-direction: column; gap: 12px;"></div>
                 </div>
@@ -571,30 +597,30 @@
     </button>
 
     <!-- Mini Date Picker Modal -->
-    <div id="datePickerModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.35); display: none; align-items: center; justify-content: center; z-index: 1250; padding: 16px;">
-        <div style="background: white; width: 100%; max-width: 470px; border-radius: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.2); overflow: hidden; display: grid; grid-template-columns: 155px 1fr;">
-            <div style="background: #f8f9fa; padding: 20px 16px; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between;">
+    <div id="datePickerModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; z-index: 1250; padding: 16px;">
+        <div class="cal-modal-card" style="background: #fffafa; color: #1f2937; width: 100%; max-width: 470px; border-radius: 20px; border: 1px solid #e7b4ba; box-shadow: 0 12px 32px rgba(0,0,0,0.25); overflow: hidden; display: grid; grid-template-columns: 155px 1fr;">
+            <div class="cal-modal-subbox" style="background: #fce8ea; padding: 20px 16px; border-right: 1px solid #e7b4ba; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
-                    <div style="font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 10px;">Select Date</div>
-                    <div id="pickerBigDateLabel" style="font-size: 24px; font-weight: 700; color: #212529; line-height: 1.2;">Dec 1,<br>2026</div>
+                    <div class="cal-muted-text" style="font-size: 11px; font-weight: 600; color: #5c1b20; margin-bottom: 10px;">Select Date</div>
+                    <div id="pickerBigDateLabel" class="cal-primary-text" style="font-size: 24px; font-weight: 700; color: #1f2937; line-height: 1.2;">Dec 1,<br>2026</div>
                 </div>
-                <div style="font-size: 11px; color: var(--text-muted);">Jump to any date</div>
+                <div class="cal-muted-text" style="font-size: 11px; color: #5c1b20;">Jump to any date</div>
             </div>
             <div style="padding: 16px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <span id="pickerMonthYearLabel" style="font-size: 13px; font-weight: 700; color: #212529;">December 2026</span>
+                    <span id="pickerMonthYearLabel" class="cal-primary-text" style="font-size: 13px; font-weight: 700; color: #1f2937;">December 2026</span>
                     <div style="display: flex; gap: 4px;">
-                        <button type="button" id="pickerPrevMonthBtn" class="cal-nav-arrow" style="width: 26px; height: 26px;"><i class="fa-solid fa-chevron-left" style="font-size: 10px;"></i></button>
-                        <button type="button" id="pickerNextMonthBtn" class="cal-nav-arrow" style="width: 26px; height: 26px;"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i></button>
+                        <button type="button" id="pickerPrevMonthBtn" class="cal-nav-arrow cal-secondary-btn" style="width: 26px; height: 26px;"><i class="fa-solid fa-chevron-left" style="font-size: 10px;"></i></button>
+                        <button type="button" id="pickerNextMonthBtn" class="cal-nav-arrow cal-secondary-btn" style="width: 26px; height: 26px;"><i class="fa-solid fa-chevron-right" style="font-size: 10px;"></i></button>
                     </div>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px;">
+                <div class="cal-muted-text" style="display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 11px; font-weight: 600; color: #5c1b20; margin-bottom: 6px;">
                     <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
                 </div>
                 <div id="pickerDaysGrid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;"></div>
                 <div style="display: flex; justify-content: flex-end; gap: 14px; margin-top: 14px; padding-top: 8px;">
-                    <button type="button" id="cancelDatePickerBtn" style="background: none; border: none; color: var(--up-maroon); font-size: 12px; font-weight: 600; cursor: pointer;">Cancel</button>
-                    <button type="button" id="confirmDatePickerBtn" style="background: none; border: none; color: var(--up-maroon); font-size: 12px; font-weight: 700; cursor: pointer;">OK</button>
+                    <button type="button" id="cancelDatePickerBtn" class="cal-maroon-heading" style="background: none; border: none; color: var(--up-maroon, #7b1113); font-size: 12px; font-weight: 600; cursor: pointer;">Cancel</button>
+                    <button type="button" id="confirmDatePickerBtn" class="cal-maroon-heading" style="background: none; border: none; color: var(--up-maroon, #7b1113); font-size: 12px; font-weight: 700; cursor: pointer;">OK</button>
                 </div>
             </div>
         </div>
@@ -602,59 +628,59 @@
 
     <!-- Tesseract OCR Review & Verification Modal -->
     <div id="ocrReviewModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; z-index: 1200; padding: 16px;">
-        <div style="background: white; width: 100%; max-width: 760px; max-height: 90vh; overflow-y: auto; padding: 24px; border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,0.2);">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+        <div class="cal-modal-card" style="background: #fffafa; color: #1f2937; width: 100%; max-width: 760px; max-height: 90vh; overflow-y: auto; padding: 24px; border-radius: 12px; border: 1px solid #e7b4ba; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid #f1d0d4; padding-bottom: 10px;">
                 <div>
-                    <h3 style="margin: 0; font-size: 17px; color: var(--up-maroon);">Review Scanned Schedule</h3>
-                    <p style="margin: 2px 0 0 0; font-size: 12px; color: var(--text-muted);">Check and edit detected schedule blocks before adding them to your calendar.</p>
+                    <h3 class="cal-maroon-heading" style="margin: 0; font-size: 17px; color: var(--up-maroon, #7b1113);">Review Scanned Schedule</h3>
+                    <p class="cal-muted-text" style="margin: 2px 0 0 0; font-size: 12px; color: #5c1b20;">Check and edit detected schedule blocks before adding them to your calendar.</p>
                 </div>
-                <span id="closeOcrModal" style="font-size: 24px; cursor: pointer; color: var(--text-muted);">&times;</span>
+                <span id="closeOcrModal" class="cal-muted-text" style="font-size: 24px; cursor: pointer; color: #5c1b20;">&times;</span>
             </div>
 
-            <div style="display: grid; grid-template-columns: 180px 1fr; gap: 16px; margin-bottom: 18px; background: #f8f9fa; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color);">
-                <img id="ocrImagePreview" src="" alt="Uploaded schedule preview" style="width: 100%; height: 120px; object-fit: contain; background: white; border-radius: 6px; border: 1px solid var(--border-color);">
+            <div class="cal-modal-subbox" style="display: grid; grid-template-columns: 180px 1fr; gap: 16px; margin-bottom: 18px; background: #fce8ea; padding: 12px; border-radius: 8px; border: 1px solid #e7b4ba;">
+                <img id="ocrImagePreview" src="" alt="Uploaded schedule preview" style="width: 100%; height: 120px; object-fit: contain; background: #ffffff; border-radius: 6px; border: 1px solid #e7b4ba;">
                 <div style="display: flex; flex-direction: column; justify-content: center; gap: 8px;">
-                    <div id="ocrStatusText" style="font-size: 13px; font-weight: 600; color: #333;">Preparing OCR scanner...</div>
-                    <div style="width: 100%; height: 8px; background: #e9ecef; border-radius: 999px; overflow: hidden;">
-                        <div id="ocrProgressBar" style="width: 0%; height: 100%; background: var(--up-maroon); transition: width 0.2s ease;"></div>
+                    <div id="ocrStatusText" class="cal-primary-text" style="font-size: 13px; font-weight: 600; color: #1f2937;">Preparing OCR scanner...</div>
+                    <div style="width: 100%; height: 8px; background: rgba(0,0,0,0.1); border-radius: 999px; overflow: hidden;">
+                        <div id="ocrProgressBar" style="width: 0%; height: 100%; background: var(--up-maroon, #7b1113); transition: width 0.2s ease;"></div>
                     </div>
-                    <details style="font-size: 11px; color: var(--text-muted);">
+                    <details class="cal-muted-text" style="font-size: 11px; color: #5c1b20;">
                         <summary style="cursor: pointer; font-weight: 600;">View raw extracted OCR text</summary>
-                        <pre id="ocrRawTextOutput" style="white-space: pre-wrap; max-height: 110px; overflow-y: auto; background: white; padding: 8px; border-radius: 6px; border: 1px solid var(--border-color); margin-top: 6px; color: #212529;"></pre>
+                        <pre id="ocrRawTextOutput" class="cal-input-control" style="white-space: pre-wrap; max-height: 110px; overflow-y: auto; background: #ffffff; padding: 8px; border-radius: 6px; border: 1px solid #e7b4ba; margin-top: 6px; color: #1f2937;"></pre>
                     </details>
                 </div>
             </div>
 
             <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-size: 12px; font-weight: bold; color: var(--text-muted);">DETECTED SCHEDULE ITEMS</span>
-                <button type="button" id="addOcrRowBtn" style="padding: 5px 10px; background: #f8f9fa; border: 1px solid var(--border-color); border-radius: 5px; font-size: 12px; cursor: pointer; font-weight: 600;">+ Add Row</button>
+                <span class="cal-label" style="font-size: 12px; font-weight: bold; color: #5c1b20;">DETECTED SCHEDULE ITEMS</span>
+                <button type="button" id="addOcrRowBtn" class="cal-secondary-btn" style="padding: 5px 10px; background: #ffffff; color: #1f2937; border: 1px solid #e7b4ba; border-radius: 5px; font-size: 12px; cursor: pointer; font-weight: 600;">+ Add Row</button>
             </div>
 
             <div id="ocrRowsContainer" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px;"></div>
 
-            <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid var(--border-color); padding-top: 14px;">
-                <button type="button" id="cancelOcrBtn" style="padding: 8px 14px; background: none; border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-size: 13px;">Cancel</button>
-                <button type="button" id="confirmOcrSaveBtn" style="padding: 8px 16px; background: var(--up-maroon); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">Confirm & Add to Schedule</button>
+            <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #f1d0d4; padding-top: 14px;">
+                <button type="button" id="cancelOcrBtn" class="cal-secondary-btn" style="padding: 8px 14px; background: #ffffff; color: #1f2937; border: 1px solid #e7b4ba; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">Cancel</button>
+                <button type="button" id="confirmOcrSaveBtn" style="padding: 8px 16px; background: var(--up-maroon, #7b1113); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">Confirm &amp; Add to Schedule</button>
             </div>
         </div>
     </div>
 
     <!-- Create / Edit Schedule Block Modal -->
-    <div id="eventModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000;">
-        <div style="background: white; width: 450px; max-width: 95%; padding: 24px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+    <div id="eventModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; z-index: 1000;">
+        <div class="cal-modal-card" style="background: #fffafa; color: #1f2937; width: 450px; max-width: 95%; padding: 24px; border-radius: 12px; border: 1px solid #e7b4ba; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <h3 id="eventModalTitle" style="margin: 0; font-size: 16px; color: var(--up-maroon);">Create Schedule Block</h3>
-                <span id="closeModal" style="font-size: 24px; cursor: pointer; color: var(--text-muted);">&times;</span>
+                <h3 id="eventModalTitle" class="cal-maroon-heading" style="margin: 0; font-size: 16px; color: var(--up-maroon, #7b1113);">Create Schedule Block</h3>
+                <span id="closeModal" class="cal-muted-text" style="font-size: 24px; cursor: pointer; color: #5c1b20;">&times;</span>
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px;">
                 <div>
-                    <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 4px;">EVENT NAME</label>
-                    <input type="text" id="inputName" placeholder="e.g. CMSC 123 Lecture or Consultation Hours" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box; background: white;">
+                    <label class="cal-label" style="font-size: 11px; font-weight: bold; color: #5c1b20; display: block; margin-bottom: 4px;">EVENT NAME</label>
+                    <input type="text" id="inputName" class="cal-input-control" placeholder="e.g. CMSC 123 Lecture or Consultation Hours" style="width: 100%; padding: 8px; border: 1px solid #e7b4ba; border-radius: 6px; box-sizing: border-box; background: #ffffff; color: #1f2937;">
                 </div>
                 <div id="blockTypeGroup" style="display: none;">
-                    <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 4px;">BLOCK TYPE (FACULTY DIRECTORY)</label>
-                    <select id="inputBlockType" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box; background: white;">
+                    <label class="cal-label" style="font-size: 11px; font-weight: bold; color: #5c1b20; display: block; margin-bottom: 4px;">BLOCK TYPE (FACULTY DIRECTORY)</label>
+                    <select id="inputBlockType" class="cal-input-control" style="width: 100%; padding: 8px; border: 1px solid #e7b4ba; border-radius: 6px; box-sizing: border-box; background: #ffffff; color: #1f2937;">
                         <option value="class" selected>Class / Busy Block (Unclickable in Directory)</option>
                         <option value="consultation">Consultation Slot (Bookable by Students)</option>
                         <option value="admin">Admin / Office Block</option>
@@ -663,8 +689,8 @@
                 </div>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                     <div>
-                        <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 4px;">TIME</label>
-                        <select id="inputTime" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box; background: white;">
+                        <label class="cal-label" style="font-size: 11px; font-weight: bold; color: #5c1b20; display: block; margin-bottom: 4px;">TIME</label>
+                        <select id="inputTime" class="cal-input-control" style="width: 100%; padding: 8px; border: 1px solid #e7b4ba; border-radius: 6px; box-sizing: border-box; background: #ffffff; color: #1f2937;">
                             <option>07:00 AM</option>
                             <option>08:00 AM</option>
                             <option selected>09:00 AM</option>
@@ -681,8 +707,8 @@
                         </select>
                     </div>
                     <div>
-                        <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 4px;">DATE / DAY</label>
-                        <select id="inputWhen" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box; background: white;">
+                        <label class="cal-label" style="font-size: 11px; font-weight: bold; color: #5c1b20; display: block; margin-bottom: 4px;">DATE / DAY</label>
+                        <select id="inputWhen" class="cal-input-control" style="width: 100%; padding: 8px; border: 1px solid #e7b4ba; border-radius: 6px; box-sizing: border-box; background: #ffffff; color: #1f2937;">
                             <option selected>Monday</option>
                             <option>Tuesday</option>
                             <option>Wednesday</option>
@@ -694,18 +720,18 @@
                     </div>
                 </div>
                 <div>
-                    <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 4px;">LOCATION</label>
-                    <input type="text" id="inputWhere" placeholder="e.g. Vel Amor Hall Lab 2 or Faculty Room" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; box-sizing: border-box; background: white;">
+                    <label class="cal-label" style="font-size: 11px; font-weight: bold; color: #5c1b20; display: block; margin-bottom: 4px;">LOCATION</label>
+                    <input type="text" id="inputWhere" class="cal-input-control" placeholder="e.g. Vel Amor Hall Lab 2 or Faculty Room" style="width: 100%; padding: 8px; border: 1px solid #e7b4ba; border-radius: 6px; box-sizing: border-box; background: #ffffff; color: #1f2937;">
                 </div>
                 <div>
-                    <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 4px;">NOTES</label>
-                    <textarea id="inputNotes" rows="2" placeholder="Additional details or instructions..." style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; resize: none; box-sizing: border-box; background: white;"></textarea>
+                    <label class="cal-label" style="font-size: 11px; font-weight: bold; color: #5c1b20; display: block; margin-bottom: 4px;">NOTES</label>
+                    <textarea id="inputNotes" class="cal-input-control" rows="2" placeholder="Additional details or instructions..." style="width: 100%; padding: 8px; border: 1px solid #e7b4ba; border-radius: 6px; resize: none; box-sizing: border-box; background: #ffffff; color: #1f2937;"></textarea>
                 </div>
             </div>
 
             <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px;">
-                <button type="button" id="cancelModalBtn" style="padding: 8px 14px; background: none; border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-size: 13px;">Cancel</button>
-                <button type="button" id="saveEventBtn" style="padding: 8px 14px; background: var(--up-maroon); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">Save Event</button>
+                <button type="button" id="cancelModalBtn" class="cal-secondary-btn" style="padding: 8px 14px; background: #ffffff; color: #1f2937; border: 1px solid #e7b4ba; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">Cancel</button>
+                <button type="button" id="saveEventBtn" style="padding: 8px 14px; background: var(--up-maroon, #7b1113); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">Save Event</button>
             </div>
         </div>
     </div>
@@ -746,6 +772,7 @@
         let activeCalendarUnsubs = [];
         let calendarInitialized = false;
         let activeSessionKey = '';
+        let sessionInitGeneration = 0;
         const DEFAULT_BLOCK_MINUTES = 60;
 
         // Rotating header & mobile banner quote state
@@ -854,7 +881,7 @@
                 { short: 'Thu', label: 'Th', full: 'Thursday' },
                 { short: 'Fri', label: 'F', full: 'Friday' }
             ];
-            const hoursToShow = [9, 10, 11, 12, 13, 14]; // 09:00 AM to 02:00 PM
+            const hoursToShow = [9, 10, 11, 12, 13, 14];
 
             let consultMinutes = 0;
             customItems.forEach((item) => {
@@ -939,6 +966,7 @@
         function renderMobileWireframeCards(customItems) {
             const session = getSessionIdentity();
             const isProfMobile = Boolean(session.isFaculty);
+            const isDark = document.body.getAttribute('data-theme-dark') === '1';
             const profSection = document.getElementById('mobileProfessorScheduleSection');
             const studentSection = document.getElementById('mobileStudentScheduleSection');
             const mobileTitleEl = document.getElementById('mobileHeaderTitle');
@@ -967,14 +995,19 @@
                 .filter(item => normalizeDayShort(item.day) === dayShort)
                 .sort((a, b) => (parseScheduleItemRange(a)?.start ?? 0) - (parseScheduleItemRange(b)?.start ?? 0));
 
+            const primaryColor = isDark ? '#f8fafc' : '#111111';
+            const mutedColor = isDark ? '#ffd8dc' : '#4b5563';
+            const pillBg = isDark ? '#232834' : '#f8f9fa';
+            const pillBorder = isDark ? 'rgba(255, 154, 164, 0.25)' : '#e5e7eb';
+
             if (dayItems.length === 0) {
                 timelineEl.innerHTML = `
                     <div class="mobile-timeline-row">
                         <span class="mobile-timeline-dot free-dot"></span>
-                        <span class="mobile-timeline-time">All Day</span>
-                        <div class="mobile-timeline-pill open-window">
+                        <span class="mobile-timeline-time" style="color:${mutedColor};">All Day</span>
+                        <div class="mobile-timeline-pill open-window" style="background:${pillBg}; border-color:${pillBorder}; color:${primaryColor};">
                             <strong>Open Window</strong>
-                            <span>Everyone is available</span>
+                            <span style="color:${mutedColor};">Everyone is available</span>
                         </div>
                     </div>
                 `;
@@ -986,10 +1019,10 @@
                     rows.push(`
                         <div class="mobile-timeline-row">
                             <span class="mobile-timeline-dot busy-dot"></span>
-                            <span class="mobile-timeline-time">${escapeHtml(startLabel)}</span>
-                            <div class="mobile-timeline-pill">
+                            <span class="mobile-timeline-time" style="color:${mutedColor};">${escapeHtml(startLabel)}</span>
+                            <div class="mobile-timeline-pill" style="background:${pillBg}; border-color:${pillBorder}; color:${primaryColor};">
                                 <strong>${escapeHtml(item.title)}</strong>
-                                <span>${escapeHtml(item.location || item.notes || 'Scheduled block')}</span>
+                                <span style="color:${mutedColor};">${escapeHtml(item.location || item.notes || 'Scheduled block')}</span>
                             </div>
                         </div>
                     `);
@@ -999,10 +1032,10 @@
                         rows.push(`
                             <div class="mobile-timeline-row">
                                 <span class="mobile-timeline-dot free-dot"></span>
-                                <span class="mobile-timeline-time">${escapeHtml(formatCompactHour(range.end))}</span>
-                                <div class="mobile-timeline-pill open-window">
+                                <span class="mobile-timeline-time" style="color:${mutedColor};">${escapeHtml(formatCompactHour(range.end))}</span>
+                                <div class="mobile-timeline-pill open-window" style="background:${pillBg}; border-color:${pillBorder}; color:${primaryColor};">
                                     <strong>Open Window</strong>
-                                    <span>Everyone is available</span>
+                                    <span style="color:${mutedColor};">Everyone is available</span>
                                 </div>
                             </div>
                         `);
@@ -1022,10 +1055,10 @@
                         <div class="mobile-consult-avatar">
                             <i class="fa-regular fa-user"></i>
                         </div>
-                        <div class="mobile-consult-box">
+                        <div class="mobile-consult-box" style="background:${pillBg}; border-color:${pillBorder};">
                             ${hasData
-                                ? `<strong style="font-size: 12.5px; color: #111111;">${escapeHtml(c.title)}</strong>
-                                   <span style="font-size: 11px; color: #4b5563;">${escapeHtml(c.day || '')} • ${escapeHtml(formatRangeCompact(c))}${c.location ? ` • ${escapeHtml(c.location)}` : ''}</span>`
+                                ? `<strong style="font-size: 12.5px; color: ${primaryColor};">${escapeHtml(c.title)}</strong>
+                                   <span style="font-size: 11px; color: ${mutedColor};">${escapeHtml(c.day || '')} • ${escapeHtml(formatRangeCompact(c))}${c.location ? ` • ${escapeHtml(c.location)}` : ''}</span>`
                                 : ''
                             }
                         </div>
@@ -1121,15 +1154,19 @@
 
         function triggerCalBrowserPush(item = {}) {
             if (!('Notification' in window) || Notification.permission !== 'granted') return;
-            const notif = new Notification(item.title || 'New CS-Sync Request', {
-                body: item.message || 'You have a new invite or consultation request.',
-                tag: String(item.id || `cssync-cal-${Date.now()}`),
-                renotify: true
-            });
-            notif.onclick = () => {
-                window.focus();
-                notif.close();
-            };
+            try {
+                const notif = new Notification(item.title || 'New CS-Sync Request', {
+                    body: item.message || 'You have a new invite or consultation request.',
+                    tag: String(item.id || `cssync-cal-${Date.now()}`),
+                    renotify: true
+                });
+                notif.onclick = () => {
+                    window.focus();
+                    notif.close();
+                };
+            } catch (err) {
+                console.warn('Browser notification error:', err);
+            }
         }
 
         async function sendRequestEmailNotification({ toEmail, toName = '', subject, message, requestType = 'request' }) {
@@ -1442,7 +1479,7 @@
 
         function removeCustomScheduleItem(index) {
             const existing = readCustomSchedule();
-            if (index < 0 || index >= existing.length) return;
+            if (typeof index !== 'number' || index < 0 || index >= existing.length) return;
             const removedTitle = existing[index]?.title || 'Schedule block';
             const updated = existing.filter((_, idx) => idx !== index);
             writeCustomSchedule(updated);
@@ -1452,6 +1489,7 @@
 
         function openEditScheduleItem(index) {
             const existing = readCustomSchedule();
+            if (typeof index !== 'number' || index < 0 || index >= existing.length) return;
             const item = existing[index];
             if (!item) return;
 
@@ -1613,25 +1651,31 @@
             syncHeaderBellAndQuote(cloudNotifications.length);
             if (!listBody || !badge) return;
 
+            const isDark = document.body.getAttribute('data-theme-dark') === '1';
+            const rowBg = isDark ? '#232834' : '#f8f9fa';
+            const primaryColor = isDark ? '#f8fafc' : '#1f2937';
+            const mutedColor = isDark ? '#ffd8dc' : '#5c1b20';
+            const maroonColor = isDark ? '#ffb3ba' : 'var(--up-maroon, #7b1113)';
+
             badge.textContent = String(cloudNotifications.length);
             badge.style.display = cloudNotifications.length > 0 ? 'flex' : 'none';
 
             if (cloudNotifications.length === 0) {
-                listBody.innerHTML = '<p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">No new notifications.</p>';
+                listBody.innerHTML = `<p style="font-size: 12px; color: ${mutedColor}; text-align: center; margin: 10px 0;">No new notifications.</p>`;
                 return;
             }
 
             listBody.innerHTML = cloudNotifications.map(n => `
-                <div style="padding: 8px; background: #f8f9fa; border-radius: 6px; font-size: 12px;">
+                <div style="padding: 8px; background: ${rowBg}; color: ${primaryColor}; border-radius: 6px; font-size: 12px;">
                     <strong>${escapeHtml(n.title || 'Notification')}</strong><br>
                     ${escapeHtml(n.message || '')}
                     ${n.hasActions ? `
                         <div style="margin-top: 6px; display: flex; gap: 8px;">
-                            <button type="button" class="cal-notif-accept" data-id="${escapeHtml(n.id)}" style="padding: 2px 8px; background: var(--up-maroon); color: white; border: none; border-radius: 4px; font-size: 10px; cursor: pointer;">Accept</button>
-                            <button type="button" class="cal-notif-decline" data-id="${escapeHtml(n.id)}" style="padding: 2px 8px; background: #e9ecef; border: none; border-radius: 4px; font-size: 10px; cursor: pointer;">Decline</button>
+                            <button type="button" class="cal-notif-accept" data-id="${escapeHtml(n.id)}" style="padding: 2px 8px; background: ${maroonColor}; color: white; border: none; border-radius: 4px; font-size: 10px; cursor: pointer;">Accept</button>
+                            <button type="button" class="cal-notif-decline" data-id="${escapeHtml(n.id)}" style="padding: 2px 8px; background: ${isDark ? '#2c3240' : '#e9ecef'}; color: ${primaryColor}; border: none; border-radius: 4px; font-size: 10px; cursor: pointer;">Decline</button>
                         </div>
                     ` : ''}
-                    ${n.timeAgo ? `<span style="font-size: 10px; color: var(--text-muted); display: block; margin-top: 4px;">${escapeHtml(n.timeAgo)}</span>` : ''}
+                    ${n.timeAgo ? `<span style="font-size: 10px; color: ${mutedColor}; display: block; margin-top: 4px;">${escapeHtml(n.timeAgo)}</span>` : ''}
                 </div>
             `).join('');
 
@@ -1649,39 +1693,44 @@
                     if (target?.meetingBlock) {
                         userUpdates.schedule = arrayUnion(target.meetingBlock);
                     }
-                    if (docId) {
-                        await setDoc(doc(db, "users", docId), userUpdates, { merge: true });
-                    }
-
-                    if (target?.meetingBlock) {
-                        const updatedLocal = deduplicateScheduleItems([...readCustomSchedule(), target.meetingBlock]);
-                        localStorage.setItem(getActiveScheduleStorageKey(), JSON.stringify(updatedLocal));
-                        renderCalendarView(currentView);
-                    }
-
-                    if (target?.groupName) {
-                        const slug = toDocSlug(target.groupName);
-                        if (slug) {
-                            localStorage.setItem('cs_sync_active_group', target.groupName);
-                            await setDoc(doc(db, "groups", slug), {
-                                groupName: target.groupName,
-                                teammates: arrayUnion(session.name || session.email)
-                            }, { merge: true });
+                    try {
+                        if (docId) {
+                            await setDoc(doc(db, "users", docId), userUpdates, { merge: true });
                         }
-                    }
 
-                    const senderEmail = target?.senderEmail || target?.requesterEmail || '';
-                    if (senderEmail) {
-                        await sendRequestEmailNotification({
-                            toEmail: senderEmail,
-                            toName: target?.senderName || target?.requesterName || '',
-                            subject: `CS-Sync Invite Accepted: ${target?.title || 'Request'}`,
-                            message: `${session.name || session.email} accepted "${target?.title || 'Request'}".`,
-                            requestType: 'invite_accepted'
-                        });
-                    }
+                        if (target?.meetingBlock) {
+                            const updatedLocal = deduplicateScheduleItems([...readCustomSchedule(), target.meetingBlock]);
+                            localStorage.setItem(getActiveScheduleStorageKey(), JSON.stringify(updatedLocal));
+                            renderCalendarView(currentView);
+                        }
 
-                    showToast("Invite accepted and synced to calendar.", 'success');
+                        if (target?.groupName) {
+                            const slug = toDocSlug(target.groupName);
+                            if (slug) {
+                                localStorage.setItem('cs_sync_active_group', target.groupName);
+                                await setDoc(doc(db, "groups", slug), {
+                                    groupName: target.groupName,
+                                    teammates: arrayUnion(session.name || session.email)
+                                }, { merge: true });
+                            }
+                        }
+
+                        const senderEmail = target?.senderEmail || target?.requesterEmail || '';
+                        if (senderEmail) {
+                            await sendRequestEmailNotification({
+                                toEmail: senderEmail,
+                                toName: target?.senderName || target?.requesterName || '',
+                                subject: `CS-Sync Invite Accepted: ${target?.title || 'Request'}`,
+                                message: `${session.name || session.email} accepted "${target?.title || 'Request'}".`,
+                                requestType: 'invite_accepted'
+                            });
+                        }
+
+                        showToast("Invite accepted and synced to calendar.", 'success');
+                    } catch (err) {
+                        console.warn("Error accepting invite:", err);
+                        showToast("Could not complete invite action right now.", 'error');
+                    }
                 });
             });
 
@@ -1693,23 +1742,28 @@
                     cloudNotifications = nextList;
                     renderCalendarNotifications();
                     const docId = getUserDocId();
-                    if (docId) {
-                        await setDoc(doc(db, "users", docId), { notifications: nextList }, { merge: true });
-                    }
+                    try {
+                        if (docId) {
+                            await setDoc(doc(db, "users", docId), { notifications: nextList }, { merge: true });
+                        }
 
-                    const senderEmail = target?.senderEmail || target?.requesterEmail || '';
-                    if (senderEmail) {
-                        const session = getSessionIdentity();
-                        await sendRequestEmailNotification({
-                            toEmail: senderEmail,
-                            toName: target?.senderName || target?.requesterName || '',
-                            subject: `CS-Sync Invite Declined: ${target?.title || 'Request'}`,
-                            message: `${session.name || session.email} declined "${target?.title || 'Request'}".`,
-                            requestType: 'invite_declined'
-                        });
-                    }
+                        const senderEmail = target?.senderEmail || target?.requesterEmail || '';
+                        if (senderEmail) {
+                            const session = getSessionIdentity();
+                            await sendRequestEmailNotification({
+                                toEmail: senderEmail,
+                                toName: target?.senderName || target?.requesterName || '',
+                                subject: `CS-Sync Invite Declined: ${target?.title || 'Request'}`,
+                                message: `${session.name || session.email} declined "${target?.title || 'Request'}".`,
+                                requestType: 'invite_declined'
+                            });
+                        }
 
-                    showToast("Invite declined.", 'info');
+                        showToast("Invite declined.", 'info');
+                    } catch (err) {
+                        console.warn("Error declining invite:", err);
+                        showToast("Could not update invite right now.", 'error');
+                    }
                 });
             });
         }
@@ -2116,6 +2170,8 @@
             if (nextKey === activeSessionKey && activeCalendarUnsubs.length > 0) {
                 return;
             }
+
+            const gen = ++sessionInitGeneration;
             activeSessionKey = nextKey;
 
             activeCalendarUnsubs.forEach(fn => {
@@ -2130,6 +2186,8 @@
             cloudNotifications = [];
 
             await syncScheduleFromCloud();
+            if (gen !== sessionInitGeneration) return;
+
             calendarInitialized = true;
             renderCalendarView(currentView);
 
@@ -2179,10 +2237,22 @@
             const container = document.getElementById('calendarGridContainer');
             if (!container) return;
 
+            const isDark = document.body.getAttribute('data-theme-dark') === '1';
+            const surfaceBg = isDark ? 'rgba(22, 25, 32, 0.94)' : '#ffffff';
+            const stickyHeaderBg = isDark ? '#1c202a' : '#ffffff';
+            const monthHeaderBg = isDark ? '#232834' : '#fcfcfd';
+            const emptyCellBg = isDark ? '#181b22' : '#fafbfc';
+            const gridLineColor = isDark ? 'rgba(255, 154, 164, 0.14)' : '#eceff3';
+            const rowDividerColor = isDark ? 'rgba(255, 154, 164, 0.16)' : '#f1f3f5';
+            const primaryText = isDark ? '#f8fafc' : '#1f2937';
+            const mutedText = isDark ? '#ffd8dc' : '#5c1b20';
+            const maroonColor = isDark ? '#ffb3ba' : 'var(--up-maroon, #7b1113)';
+            const emptyPillBg = isDark ? '#232834' : '#f8f9fa';
+
             if (!calendarInitialized) {
                 container.innerHTML = `
-                    <div style="padding: 48px; text-align: center; color: var(--text-muted);">
-                        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 22px; color: var(--up-maroon); margin-bottom: 10px; display: block;"></i>
+                    <div style="padding: 48px; text-align: center; color: ${mutedText}; background: ${surfaceBg};">
+                        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 22px; color: ${maroonColor}; margin-bottom: 10px; display: block;"></i>
                         <p style="margin: 0; font-size: 13px;">Loading your schedule from Firestore...</p>
                     </div>
                 `;
@@ -2221,8 +2291,8 @@
                         const actionsHtml = canEditDelete
                             ? `
                                 <div style="display: flex; gap: 6px; align-items: center;">
-                                    <button type="button" onclick="window.openEditScheduleItem(${item.customIndex})" title="Edit block" style="background: rgba(255,255,255,0.65); border: none; color: inherit; width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-size: 11px;"><i class="fa-solid fa-pen"></i></button>
-                                    <button type="button" onclick="window.removeCustomScheduleItem(${item.customIndex})" title="Delete block" style="background: rgba(255,255,255,0.65); border: none; color: inherit; width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold;">&times;</button>
+                                    <button type="button" onclick="window.openEditScheduleItem(${item.customIndex})" title="Edit block" style="background: rgba(255,255,255,0.75); border: none; color: #1f2937; width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-size: 11px;"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" onclick="window.removeCustomScheduleItem(${item.customIndex})" title="Delete block" style="background: rgba(255,255,255,0.75); border: none; color: #1f2937; width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold;">&times;</button>
                                 </div>
                             `
                             : '';
@@ -2234,7 +2304,7 @@
                             <div style="background: ${colors.bg}; color: ${colors.text}; border: 1px solid ${colors.border}; border-radius: 12px; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
                                 <div>
                                     <div style="font-size: 13px; font-weight: 700;">${escapeHtml(item.title)}</div>
-                                    <div style="font-size: 12px; opacity: 0.9; margin-top: 2px;">${timeLocLine}</div>
+                                    <div style="font-size: 12px; opacity: 0.92; margin-top: 2px;">${timeLocLine}</div>
                                 </div>
                                 ${actionsHtml}
                             </div>
@@ -2243,17 +2313,17 @@
 
                     const trailingNowBar = (isToday && !insertedNowLine) ? `<div class="cal-now-line"></div>` : '';
                     const badgeStyle = (isFocused || isToday)
-                        ? 'background: var(--up-maroon); color: white;'
-                        : 'background: transparent; color: #212529;';
+                        ? `background: ${isDark ? '#9e1b24' : 'var(--up-maroon, #7b1113)'}; color: white;`
+                        : `background: transparent; color: ${primaryText};`;
 
                     return `
-                        <div style="display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 16px 24px; border-bottom: 1px solid #f1f3f5; align-items: start;">
+                        <div style="display: grid; grid-template-columns: 72px 1fr; gap: 16px; padding: 16px 24px; border-bottom: 1px solid ${rowDividerColor}; background: ${surfaceBg}; align-items: start;">
                             <div style="text-align: center;">
-                                <div style="font-size: 11px; font-weight: 600; color: ${(isFocused || isToday) ? 'var(--up-maroon)' : 'var(--text-muted)'}; margin-bottom: 4px;">${dayShort}</div>
+                                <div style="font-size: 11px; font-weight: 600; color: ${(isFocused || isToday) ? maroonColor : mutedText}; margin-bottom: 4px;">${dayShort}</div>
                                 <div style="width: 38px; height: 38px; border-radius: 50%; ${badgeStyle} display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700;">${dateObj.getDate()}</div>
                             </div>
                             <div style="display: flex; flex-direction: column; gap: 8px;">
-                                ${eventCardsHtml || `<div style="padding: 10px 14px; border-radius: 10px; background: #f8f9fa; color: var(--text-muted); font-size: 12px;">No events scheduled</div>`}
+                                ${eventCardsHtml || `<div style="padding: 10px 14px; border-radius: 10px; background: ${emptyPillBg}; color: ${mutedText}; font-size: 12px;">No events scheduled</div>`}
                                 ${trailingNowBar}
                             </div>
                         </div>
@@ -2275,11 +2345,11 @@
                 const hourLabelsHtml = Array.from({ length: endHour - startHour }, (_, idx) => {
                     const h = startHour + idx;
                     const label = h === 12 ? '12 PM' : (h > 12 ? `${h - 12} PM` : `${h} AM`);
-                    return `<div style="height: ${hourHeight}px; font-size: 11px; color: var(--text-muted); text-align: right; padding-right: 12px; transform: translateY(-7px);">${label}</div>`;
+                    return `<div style="height: ${hourHeight}px; font-size: 11px; color: ${mutedText}; text-align: right; padding-right: 12px; transform: translateY(-7px);">${label}</div>`;
                 }).join('');
 
                 const gridLinesHtml = Array.from({ length: endHour - startHour }, (_, idx) => {
-                    return `<div style="position: absolute; left: 0; right: 0; top: ${idx * hourHeight}px; height: ${hourHeight}px; border-top: 1px solid #eceff3;"></div>`;
+                    return `<div style="position: absolute; left: 0; right: 0; top: ${idx * hourHeight}px; height: ${hourHeight}px; border-top: 1px solid ${gridLineColor};"></div>`;
                 }).join('');
 
                 const eventBlocksHtml = dayItems.map(item => {
@@ -2295,8 +2365,8 @@
                     const actionsHtml = canEditDelete
                         ? `
                             <div style="display: flex; gap: 4px;">
-                                <button type="button" onclick="window.openEditScheduleItem(${item.customIndex})" title="Edit" style="background: rgba(255,255,255,0.7); border: none; color: inherit; width: 22px; height: 22px; border-radius: 5px; cursor: pointer; font-size: 10px;"><i class="fa-solid fa-pen"></i></button>
-                                <button type="button" onclick="window.removeCustomScheduleItem(${item.customIndex})" title="Delete" style="background: rgba(255,255,255,0.7); border: none; color: inherit; width: 22px; height: 22px; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold;">&times;</button>
+                                <button type="button" onclick="window.openEditScheduleItem(${item.customIndex})" title="Edit" style="background: rgba(255,255,255,0.75); border: none; color: #1f2937; width: 22px; height: 22px; border-radius: 5px; cursor: pointer; font-size: 10px;"><i class="fa-solid fa-pen"></i></button>
+                                <button type="button" onclick="window.removeCustomScheduleItem(${item.customIndex})" title="Delete" style="background: rgba(255,255,255,0.75); border: none; color: #1f2937; width: 22px; height: 22px; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: bold;">&times;</button>
                             </div>
                         `
                         : '';
@@ -2305,7 +2375,7 @@
                         <div style="position: absolute; left: 10px; right: 16px; top: ${topPx}px; height: ${heightPx}px; background: ${colors.bg}; color: ${colors.text}; border: 1px solid ${colors.border}; border-radius: 10px; padding: 8px 14px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-start; overflow: hidden;">
                             <div>
                                 <div style="font-size: 13px; font-weight: 700; line-height: 1.2;">${escapeHtml(item.title)}</div>
-                                <div style="font-size: 11px; opacity: 0.9; margin-top: 2px;">${escapeHtml(formatRangeCompact(item))}${item.location ? ` • ${escapeHtml(item.location)}` : ''}</div>
+                                <div style="font-size: 11px; opacity: 0.92; margin-top: 2px;">${escapeHtml(formatRangeCompact(item))}${item.location ? ` • ${escapeHtml(item.location)}` : ''}</div>
                             </div>
                             ${actionsHtml}
                         </div>
@@ -2319,18 +2389,18 @@
                 }
 
                 container.innerHTML = `
-                    <div style="display: grid; grid-template-columns: 84px 1fr; padding: 16px 16px 8px 16px; border-bottom: 1px solid var(--border-color); align-items: center;">
+                    <div style="display: grid; grid-template-columns: 84px 1fr; padding: 16px 16px 8px 16px; border-bottom: 1px solid ${rowDividerColor}; background: ${surfaceBg}; align-items: center;">
                         <div style="text-align: center;">
-                            <div style="font-size: 11px; font-weight: 700; color: var(--up-maroon); margin-bottom: 4px;">${dayShort}</div>
-                            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--up-maroon); color: white; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700;">${focusedDate.getDate()}</div>
+                            <div style="font-size: 11px; font-weight: 700; color: ${maroonColor}; margin-bottom: 4px;">${dayShort}</div>
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: ${isDark ? '#9e1b24' : 'var(--up-maroon, #7b1113)'}; color: white; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 700;">${focusedDate.getDate()}</div>
                         </div>
-                        <div style="font-size: 12px; color: var(--text-muted); padding-left: 10px;">
+                        <div style="font-size: 12px; color: ${mutedText}; padding-left: 10px;">
                             ${focusedDate.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
                         </div>
                     </div>
-                    <div style="display: grid; grid-template-columns: 84px 1fr; padding-top: 14px;">
+                    <div style="display: grid; grid-template-columns: 84px 1fr; padding-top: 14px; background: ${surfaceBg};">
                         <div>${hourLabelsHtml}</div>
-                        <div style="position: relative; height: ${totalHeight}px; border-left: 1px solid #eceff3;">
+                        <div style="position: relative; height: ${totalHeight}px; border-left: 1px solid ${gridLineColor};">
                             ${gridLinesHtml}
                             ${eventBlocksHtml}
                             ${nowIndicatorHtml}
@@ -2350,11 +2420,11 @@
                     const dayShort = weekdaysShort[d.getDay()];
                     const isHighlighted = isSameDay(d, focusedDate) || isSameDay(d, now);
                     const circleStyle = isHighlighted
-                        ? 'background: var(--up-maroon); color: white;'
-                        : 'background: transparent; color: #212529;';
+                        ? `background: ${isDark ? '#9e1b24' : 'var(--up-maroon, #7b1113)'}; color: white;`
+                        : `background: transparent; color: ${primaryText};`;
                     return `
                         <div onclick="window.jumpToCalendarDate(${d.getFullYear()}, ${d.getMonth()}, ${d.getDate()})" style="text-align: center; padding: 10px 4px; cursor: pointer;">
-                            <div style="font-size: 11px; font-weight: 600; color: ${isHighlighted ? 'var(--up-maroon)' : 'var(--text-muted)'}; margin-bottom: 4px;">${dayShort}</div>
+                            <div style="font-size: 11px; font-weight: 600; color: ${isHighlighted ? maroonColor : mutedText}; margin-bottom: 4px;">${dayShort}</div>
                             <div style="width: 34px; height: 34px; border-radius: 50%; ${circleStyle} display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700;">${d.getDate()}</div>
                         </div>
                     `;
@@ -2363,7 +2433,7 @@
                 const hourLabelsHtml = Array.from({ length: endHour - startHour }, (_, idx) => {
                     const h = startHour + idx;
                     const label = h === 12 ? '12 PM' : (h > 12 ? `${h - 12} PM` : `${h} AM`);
-                    return `<div style="height: ${hourHeight}px; font-size: 11px; color: var(--text-muted); text-align: right; padding-right: 10px; transform: translateY(-7px);">${label}</div>`;
+                    return `<div style="height: ${hourHeight}px; font-size: 11px; color: ${mutedText}; text-align: right; padding-right: 10px; transform: translateY(-7px);">${label}</div>`;
                 }).join('');
 
                 const dayColumnsHtml = weekDates.map(d => {
@@ -2372,7 +2442,7 @@
                     const dayItems = customItems.filter(item => normalizeDayShort(item.day) === dayShort);
 
                     const rowCellsHtml = Array.from({ length: endHour - startHour }, (_, idx) => {
-                        return `<div style="position: absolute; left: 0; right: 0; top: ${idx * hourHeight}px; height: ${hourHeight}px; border-top: 1px solid #eceff3;"></div>`;
+                        return `<div style="position: absolute; left: 0; right: 0; top: ${idx * hourHeight}px; height: ${hourHeight}px; border-top: 1px solid ${gridLineColor};"></div>`;
                     }).join('');
 
                     const blocksHtml = dayItems.map(item => {
@@ -2388,8 +2458,8 @@
                         const editControls = canEditDelete
                             ? `
                                 <div style="position: absolute; top: 4px; right: 4px; display: flex; gap: 2px;">
-                                    <button type="button" onclick="window.openEditScheduleItem(${item.customIndex})" title="Edit" style="background: rgba(255,255,255,0.75); border: none; color: inherit; width: 18px; height: 18px; border-radius: 4px; cursor: pointer; font-size: 9px; padding: 0;"><i class="fa-solid fa-pen"></i></button>
-                                    <button type="button" onclick="window.removeCustomScheduleItem(${item.customIndex})" title="Delete" style="background: rgba(255,255,255,0.75); border: none; color: inherit; width: 18px; height: 18px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; padding: 0; line-height: 1;">&times;</button>
+                                    <button type="button" onclick="window.openEditScheduleItem(${item.customIndex})" title="Edit" style="background: rgba(255,255,255,0.8); border: none; color: #1f2937; width: 18px; height: 18px; border-radius: 4px; cursor: pointer; font-size: 9px; padding: 0;"><i class="fa-solid fa-pen"></i></button>
+                                    <button type="button" onclick="window.removeCustomScheduleItem(${item.customIndex})" title="Delete" style="background: rgba(255,255,255,0.8); border: none; color: #1f2937; width: 18px; height: 18px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: bold; padding: 0; line-height: 1;">&times;</button>
                                 </div>
                             `
                             : '';
@@ -2398,7 +2468,7 @@
                             <div title="${escapeHtml(`${item.title} (${formatRangeCompact(item)})${item.location ? ' • ' + item.location : ''}`)}" style="position: absolute; left: 3px; right: 3px; top: ${topPx}px; height: ${heightPx}px; background: ${colors.bg}; color: ${colors.text}; border: 1px solid ${colors.border}; border-radius: 8px; padding: 6px 26px 6px 8px; box-sizing: border-box; overflow: hidden; line-height: 1.25;">
                                 ${editControls}
                                 <div style="font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(item.title)}</div>
-                                ${item.location ? `<div style="font-size: 10px; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(item.location)}</div>` : ''}
+                                ${item.location ? `<div style="font-size: 10px; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(item.location)}</div>` : ''}
                             </div>
                         `;
                     }).join('');
@@ -2410,7 +2480,7 @@
                     }
 
                     return `
-                        <div style="position: relative; height: ${totalHeight}px; border-left: 1px solid #eceff3;">
+                        <div style="position: relative; height: ${totalHeight}px; border-left: 1px solid ${gridLineColor};">
                             ${rowCellsHtml}
                             ${blocksHtml}
                             ${nowLineHtml}
@@ -2419,11 +2489,11 @@
                 }).join('');
 
                 container.innerHTML = `
-                    <div style="display: grid; grid-template-columns: 68px repeat(7, 1fr); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; background: white; z-index: 10;">
+                    <div style="display: grid; grid-template-columns: 68px repeat(7, 1fr); border-bottom: 1px solid ${rowDividerColor}; position: sticky; top: 0; background: ${stickyHeaderBg}; z-index: 10;">
                         <div></div>
                         ${headerColsHtml}
                     </div>
-                    <div style="display: grid; grid-template-columns: 68px repeat(7, 1fr); padding-top: 10px;">
+                    <div style="display: grid; grid-template-columns: 68px repeat(7, 1fr); padding-top: 10px; background: ${surfaceBg};">
                         <div>${hourLabelsHtml}</div>
                         ${dayColumnsHtml}
                     </div>
@@ -2437,14 +2507,14 @@
                 const daysInMonth = new Date(year, month + 1, 0).getDate();
 
                 const headerHtml = `
-                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); font-weight: 700; font-size: 12px; text-align: center; padding: 12px 8px; border-bottom: 1px solid var(--border-color); color: var(--text-muted); background: #fcfcfd;">
+                    <div style="display: grid; grid-template-columns: repeat(7, 1fr); font-weight: 700; font-size: 12px; text-align: center; padding: 12px 8px; border-bottom: 1px solid ${rowDividerColor}; color: ${mutedText}; background: ${monthHeaderBg};">
                         ${weekdaysShort.map(w => `<span>${w}</span>`).join('')}
                     </div>
                 `;
 
                 const cells = [];
                 for (let b = 0; b < firstWeekday; b++) {
-                    cells.push(`<div style="min-height: 104px; background: #fafbfc; border-right: 1px solid #f1f3f5; border-bottom: 1px solid #f1f3f5;"></div>`);
+                    cells.push(`<div style="min-height: 104px; background: ${emptyCellBg}; border-right: 1px solid ${rowDividerColor}; border-bottom: 1px solid ${rowDividerColor};"></div>`);
                 }
 
                 for (let i = 1; i <= daysInMonth; i++) {
@@ -2460,23 +2530,23 @@
                     });
 
                     const dayBadge = isCurrentDay
-                        ? `<span style="width: 24px; height: 24px; border-radius: 50%; background: var(--up-maroon); color: white; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px;">${i}</span>`
-                        : `<span style="font-weight: 700; color: #495057; font-size: 12px;">${i}</span>`;
+                        ? `<span style="width: 24px; height: 24px; border-radius: 50%; background: ${isDark ? '#9e1b24' : 'var(--up-maroon, #7b1113)'}; color: white; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px;">${i}</span>`
+                        : `<span style="font-weight: 700; color: ${primaryText}; font-size: 12px;">${i}</span>`;
 
                     cells.push(`
-                        <div onclick="window.jumpToCalendarDate(${year}, ${month}, ${i})" style="min-height: 104px; background: white; border-right: 1px solid #f1f3f5; border-bottom: 1px solid #f1f3f5; padding: 8px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; overflow: hidden;">
+                        <div onclick="window.jumpToCalendarDate(${year}, ${month}, ${i})" style="min-height: 104px; background: ${surfaceBg}; border-right: 1px solid ${rowDividerColor}; border-bottom: 1px solid ${rowDividerColor}; padding: 8px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; overflow: hidden;">
                             <div style="display: flex; justify-content: space-between; align-items: center;">
                                 ${dayBadge}
                             </div>
                             <div style="display: flex; flex-direction: column; gap: 3px;">
                                 ${pills.slice(0, 3).join('')}
-                                ${pills.length > 3 ? `<span style="font-size: 10px; color: var(--text-muted); font-weight: 600;">+${pills.length - 3} more</span>` : ''}
+                                ${pills.length > 3 ? `<span style="font-size: 10px; color: ${mutedText}; font-weight: 600;">+${pills.length - 3} more</span>` : ''}
                             </div>
                         </div>
                     `);
                 }
 
-                container.innerHTML = `${headerHtml}<div style="display: grid; grid-template-columns: repeat(7, 1fr);">${cells.join('')}</div>`;
+                container.innerHTML = `${headerHtml}<div style="display: grid; grid-template-columns: repeat(7, 1fr); background: ${surfaceBg};">${cells.join('')}</div>`;
             }
 
             renderMobileWireframeCards(customItems);
@@ -2549,6 +2619,7 @@
             const firstWeekday = new Date(year, month, 1).getDay();
             const daysInMonth = new Date(year, month + 1, 0).getDate();
             const today = new Date();
+            const isDark = document.body.getAttribute('data-theme-dark') === '1';
 
             document.getElementById('pickerMonthYearLabel').textContent = pickerMonthDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
             document.getElementById('pickerBigDateLabel').innerHTML = `${pickerTempDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })},<br>${pickerTempDate.getFullYear()}`;
@@ -2562,8 +2633,9 @@
                 const candidate = new Date(year, month, d);
                 const isSel = isSameDay(candidate, pickerTempDate);
                 const isToday = isSameDay(candidate, today);
+                const dayColor = isSel ? '#ffffff' : (isDark ? '#f8fafc' : '#212529');
                 buttons.push(`
-                    <button type="button" class="picker-day-btn ${isSel ? 'selected' : ''} ${isToday ? 'today-ring' : ''}" data-day="${d}">${d}</button>
+                    <button type="button" class="picker-day-btn ${isSel ? 'selected' : ''} ${isToday ? 'today-ring' : ''}" data-day="${d}" style="color: ${dayColor};">${d}</button>
                 `);
             }
             grid.innerHTML = buttons.join('');
@@ -2619,16 +2691,22 @@
         const confirmOcrSaveBtn = document.getElementById('confirmOcrSaveBtn');
 
         function createOcrRowElement(row = { title: '', day: 'Monday', time: '09:00 AM', location: '' }) {
+            const isDark = document.body.getAttribute('data-theme-dark') === '1';
+            const rowBg = isDark ? '#232834' : '#fdfdfd';
+            const rowBorder = isDark ? 'rgba(255, 154, 164, 0.25)' : '#e7b4ba';
+            const inputBg = isDark ? '#1a1e28' : '#ffffff';
+            const inputColor = isDark ? '#f8fafc' : '#1f2937';
+
             const div = document.createElement('div');
             div.className = 'ocr-review-row';
-            div.style.cssText = 'display: grid; grid-template-columns: 2fr 1fr 1.2fr 1.3fr 32px; gap: 8px; align-items: center; background: #fdfdfd; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px;';
+            div.style.cssText = `display: grid; grid-template-columns: 2fr 1fr 1.2fr 1.3fr 32px; gap: 8px; align-items: center; background: ${rowBg}; padding: 8px; border: 1px solid ${rowBorder}; border-radius: 6px;`;
             div.innerHTML = `
-                <input type="text" class="ocr-title" value="${escapeHtml(row.title || '')}" placeholder="Course / Event name" style="padding: 6px 8px; border: 1px solid var(--border-color); border-radius: 5px; font-size: 12px;">
-                <select class="ocr-day" style="padding: 6px; border: 1px solid var(--border-color); border-radius: 5px; font-size: 12px; background: white;">
+                <input type="text" class="ocr-title" value="${escapeHtml(row.title || '')}" placeholder="Course / Event name" style="padding: 6px 8px; border: 1px solid ${rowBorder}; border-radius: 5px; font-size: 12px; background: ${inputBg}; color: ${inputColor};">
+                <select class="ocr-day" style="padding: 6px; border: 1px solid ${rowBorder}; border-radius: 5px; font-size: 12px; background: ${inputBg}; color: ${inputColor};">
                     ${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(d => `<option ${row.day === d ? 'selected' : ''}>${d}</option>`).join('')}
                 </select>
-                <input type="text" class="ocr-time" value="${escapeHtml(row.time || '')}" placeholder="e.g. 11:00 AM - 12:30 PM" style="padding: 6px 8px; border: 1px solid var(--border-color); border-radius: 5px; font-size: 12px;">
-                <input type="text" class="ocr-location" value="${escapeHtml(row.location || '')}" placeholder="Room / Location" style="padding: 6px 8px; border: 1px solid var(--border-color); border-radius: 5px; font-size: 12px;">
+                <input type="text" class="ocr-time" value="${escapeHtml(row.time || '')}" placeholder="e.g. 11:00 AM - 12:30 PM" style="padding: 6px 8px; border: 1px solid ${rowBorder}; border-radius: 5px; font-size: 12px; background: ${inputBg}; color: ${inputColor};">
+                <input type="text" class="ocr-location" value="${escapeHtml(row.location || '')}" placeholder="Room / Location" style="padding: 6px 8px; border: 1px solid ${rowBorder}; border-radius: 5px; font-size: 12px; background: ${inputBg}; color: ${inputColor};">
                 <button type="button" class="remove-ocr-row" title="Remove row" style="background: #f8d7da; color: #842029; border: none; border-radius: 5px; height: 28px; cursor: pointer; font-weight: bold;">&times;</button>
             `;
             div.querySelector('.remove-ocr-row').onclick = () => div.remove();
@@ -2740,6 +2818,9 @@
             ocrReviewModal.style.display = 'flex';
 
             try {
+                if (typeof Tesseract === 'undefined' || !Tesseract.recognize) {
+                    throw new Error('Tesseract library unavailable');
+                }
                 const result = await Tesseract.recognize(file, 'eng', {
                     logger: (m) => {
                         if (m.status === 'recognizing text' && typeof m.progress === 'number') {
@@ -2769,6 +2850,7 @@
             } finally {
                 confirmOcrSaveBtn.disabled = false;
                 scanImageInput.value = '';
+                setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
             }
         });
 
@@ -2781,10 +2863,14 @@
             const verifiedItems = [];
 
             rowEls.forEach(row => {
-                const title = row.querySelector('.ocr-title').value.trim();
-                const day = row.querySelector('.ocr-day').value;
-                const time = formatNormalizedTime(row.querySelector('.ocr-time').value.trim());
-                const location = row.querySelector('.ocr-location').value.trim();
+                const titleInput = row.querySelector('.ocr-title');
+                const daySelect = row.querySelector('.ocr-day');
+                const timeInput = row.querySelector('.ocr-time');
+                const locInput = row.querySelector('.ocr-location');
+                const title = (titleInput?.value || '').trim();
+                const day = daySelect?.value || 'Monday';
+                const time = formatNormalizedTime((timeInput?.value || '').trim());
+                const location = (locInput?.value || '').trim();
                 if (title) {
                     verifiedItems.push({
                         title,
@@ -2854,9 +2940,15 @@
             notifDropdown.style.display = 'none';
         });
 
-        window.addEventListener('click', function() {
-            if (notifDropdown) notifDropdown.style.display = 'none';
-            if (profileDropdown) profileDropdown.style.display = 'none';
+        window.addEventListener('click', function(e) {
+            if (notifDropdown && !notifBtn.contains(e.target) && !notifDropdown.contains(e.target)) notifDropdown.style.display = 'none';
+            if (profileDropdown && !profileTrigger.contains(e.target) && !profileDropdown.contains(e.target)) profileDropdown.style.display = 'none';
+            if (datePickerModal && e.target === datePickerModal) datePickerModal.style.display = 'none';
+            if (ocrReviewModal && e.target === ocrReviewModal) ocrReviewModal.style.display = 'none';
+            if (modal && e.target === modal) {
+                editingScheduleIndex = null;
+                modal.style.display = 'none';
+            }
         });
 
         document.getElementById('clearAllNotifs').addEventListener('click', async function() {
@@ -2926,6 +3018,176 @@
             showToast(wasEditing ? `Event "${name}" updated.` : `Event "${name}" saved to your schedule.`, 'success');
             modal.style.display = 'none';
         };
+    </script>
+
+    <!-- Global Theme Script -->
+    <script>
+        function applyCalendarTheme() {
+            const currentTheme = localStorage.getItem('cs_sync_theme') || 'device';
+            const isDark = currentTheme === 'dark' || (currentTheme === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.body.setAttribute('data-theme-dark', isDark ? '1' : '0');
+
+            const softRedBoxBg = isDark ? '#3a151c' : '#fce8ea';
+            const softRedBoxBorder = isDark ? 'rgba(255, 154, 164, 0.36)' : '#e7b4ba';
+            const sectionHeadingColor = isDark ? '#ff9aa4' : '#7b1113';
+
+            document.body.style.background = isDark
+                ? "linear-gradient(rgba(28, 13, 17, 0.70), rgba(16, 18, 23, 0.80)), url('images/upmindanao.jpg') center / cover fixed"
+                : "linear-gradient(rgba(252, 232, 234, 0.72), rgba(244, 246, 248, 0.80)), url('images/upmindanao.jpg') center / cover fixed";
+            document.body.style.color = isDark ? '#f8fafc' : '#1f2937';
+
+            const topHeader = document.querySelector('header.top-cal-header');
+            if (topHeader) {
+                topHeader.style.background = isDark ? '#331319' : '#fce8ea';
+                topHeader.style.borderBottomColor = softRedBoxBorder;
+                topHeader.querySelectorAll('nav a').forEach(a => {
+                    if (a.classList.contains('active')) {
+                        a.style.color = isDark ? '#ffb3ba' : '#7b1113';
+                    } else {
+                        a.style.color = isDark ? '#ffd8dc' : '#5c1b20';
+                    }
+                });
+            }
+
+            const brandH2 = document.querySelector('header.top-cal-header h2');
+            if (brandH2) brandH2.style.color = isDark ? '#ffb3ba' : '#7b1113';
+
+            document.querySelectorAll('.cal-surface-card').forEach(card => {
+                card.style.background = isDark ? 'rgba(22, 25, 32, 0.94)' : 'rgba(255, 255, 255, 0.95)';
+                card.style.color = isDark ? '#f8fafc' : '#1f2937';
+                card.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.25)' : '#e9b8be';
+                card.style.boxShadow = isDark ? '0 10px 28px rgba(0, 0, 0, 0.45)' : '0 4px 14px rgba(0, 0, 0, 0.06)';
+            });
+
+            document.querySelectorAll('.cal-primary-text, .cal-header-username').forEach(el => {
+                el.style.color = isDark ? '#f8fafc' : '#1f2937';
+            });
+
+            document.querySelectorAll('.cal-muted-text, .cal-label').forEach(el => {
+                el.style.color = isDark ? '#ffd8dc' : '#5c1b20';
+            });
+
+            document.querySelectorAll('.cal-maroon-heading').forEach(el => {
+                el.style.color = isDark ? '#ffb3ba' : '#7b1113';
+            });
+
+            document.querySelectorAll('.cal-secondary-btn').forEach(btn => {
+                btn.style.background = isDark ? '#232834' : '#ffffff';
+                btn.style.color = btn.classList.contains('cal-maroon-heading')
+                    ? (isDark ? '#ffb3ba' : '#7b1113')
+                    : (isDark ? '#f8fafc' : '#1f2937');
+                btn.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.36)' : '#e7b4ba';
+            });
+
+            document.querySelectorAll('.cal-input-control').forEach(inp => {
+                inp.style.background = isDark ? '#232834' : '#ffffff';
+                inp.style.color = isDark ? '#f8fafc' : '#1f2937';
+                inp.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.36)' : '#e7b4ba';
+            });
+
+            document.querySelectorAll('.cal-badge-pill').forEach(pill => {
+                pill.style.background = isDark ? '#3a151c' : '#fce8ea';
+                pill.style.color = isDark ? '#ffd8dc' : '#5c1b20';
+                pill.style.borderColor = softRedBoxBorder;
+            });
+
+            document.querySelectorAll('.cal-dropdown-panel').forEach(panel => {
+                panel.style.background = isDark ? '#1e222d' : '#ffffff';
+                panel.style.color = isDark ? '#f8fafc' : '#1f2937';
+                panel.style.borderColor = softRedBoxBorder;
+            });
+
+            document.querySelectorAll('.cal-dropdown-header').forEach(hdr => {
+                hdr.style.background = isDark ? '#29151a' : '#fffafa';
+                hdr.style.borderBottomColor = isDark ? 'rgba(255, 154, 164, 0.25)' : '#f1d0d4';
+            });
+
+            document.querySelectorAll('.cal-dropdown-item').forEach(item => {
+                item.style.color = isDark ? '#f8fafc' : '#1f2937';
+            });
+
+            document.querySelectorAll('.cal-modal-card').forEach(modalCard => {
+                modalCard.style.background = isDark ? '#1e222d' : '#fffafa';
+                modalCard.style.color = isDark ? '#f8fafc' : '#1f2937';
+                modalCard.style.borderColor = softRedBoxBorder;
+            });
+
+            document.querySelectorAll('.cal-modal-subbox').forEach(subbox => {
+                subbox.style.background = isDark ? '#29151a' : '#fce8ea';
+                subbox.style.color = isDark ? '#f8fafc' : '#1f2937';
+                subbox.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.28)' : '#e7b4ba';
+            });
+
+            const pillGroup = document.querySelector('.cal-pill-group');
+            if (pillGroup) {
+                pillGroup.style.background = isDark ? '#232834' : '#f1f3f5';
+            }
+            document.querySelectorAll('.cal-pill-btn').forEach(btn => {
+                if (btn.classList.contains('active')) {
+                    btn.style.background = isDark ? '#9e1b24' : '#7b1113';
+                    btn.style.color = '#ffffff';
+                } else {
+                    btn.style.background = 'transparent';
+                    btn.style.color = isDark ? '#ffd8dc' : '#495057';
+                }
+            });
+
+            const matrixWrap = document.getElementById('profMobileMatrix');
+            if (matrixWrap) {
+                matrixWrap.style.background = isDark ? '#1e222d' : '#ffffff';
+                matrixWrap.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.25)' : '#e5e7eb';
+                matrixWrap.querySelectorAll('.prof-matrix-header').forEach(h => {
+                    h.style.background = isDark ? '#29151a' : '#f8f9fa';
+                    h.style.color = isDark ? '#ffd8dc' : '#6b7280';
+                });
+                matrixWrap.querySelectorAll('.prof-matrix-time').forEach(t => {
+                    t.style.color = isDark ? '#ffd8dc' : '#6b7280';
+                });
+            }
+
+            document.querySelectorAll('.mobile-only-header, .mobile-bottom-nav, .mobile-drawer-panel').forEach(el => {
+                el.style.background = isDark ? '#2b1318' : '#fce8ea';
+                el.style.color = isDark ? '#f9fafb' : '#111111';
+                el.style.borderColor = softRedBoxBorder;
+            });
+
+            document.querySelectorAll('.mobile-quote-banner').forEach(banner => {
+                banner.style.background = softRedBoxBg;
+                banner.style.borderColor = softRedBoxBorder;
+            });
+
+            document.querySelectorAll('.mobile-quote-highlight').forEach(hi => {
+                hi.style.color = sectionHeadingColor;
+            });
+
+            document.querySelectorAll('.mobile-quote-title').forEach(title => {
+                title.style.color = isDark ? '#f9fafb' : '#1f2328';
+            });
+
+            document.querySelectorAll('.mobile-quote-subtext').forEach(sub => {
+                sub.style.color = isDark ? '#e5e7eb' : '#4b5563';
+            });
+
+            document.querySelectorAll('h1, .mobile-page-title').forEach(h => {
+                h.style.color = isDark ? '#fff1f2' : '#1f2937';
+            });
+
+            const quoteEl = document.getElementById('headerQuoteText');
+            if (quoteEl) {
+                quoteEl.style.color = isDark ? '#f3c6cb' : '#6e1920';
+            }
+
+            if (typeof window.renderCalendarView === 'function') {
+                window.renderCalendarView(currentView);
+            }
+            if (typeof renderCalendarNotifications === 'function') {
+                renderCalendarNotifications();
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', applyCalendarTheme);
+        window.addEventListener('cssync:auth-ready', applyCalendarTheme);
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyCalendarTheme);
     </script>
 </body>
 </html>

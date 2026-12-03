@@ -18,7 +18,7 @@
         .header-quote-text {
             font-size: 12px;
             font-style: italic;
-            color: var(--text-muted, #6c757d);
+            color: #6e1920;
             max-width: 340px;
             white-space: nowrap;
             overflow: hidden;
@@ -28,6 +28,11 @@
         }
         .header-quote-text:hover {
             color: var(--up-maroon, #7b1113);
+        }
+        .dash-surface-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #e9b8be;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
         }
         .dash-desktop-grid {
             display: grid;
@@ -63,8 +68,8 @@
                 margin-bottom: 0 !important;
             }
             .dash-mobile-inner-card {
-                background: #ffffff;
-                border: 1px solid #e5e7eb;
+                background: rgba(255, 255, 255, 0.95);
+                border: 1px solid #e9b8be;
                 border-radius: 16px;
                 padding: 16px;
             }
@@ -78,7 +83,7 @@
         }
     </style>
 </head>
-<body class="dashboard-body" style="background: var(--bg-color, #f4f6f8); margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+<body class="dashboard-body" style="background: linear-gradient(rgba(252, 232, 234, 0.72), rgba(244, 246, 248, 0.80)), url('images/upmindanao.jpg') center / cover fixed; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
     <!-- Mobile Sticky Top Bar (<= 768px) -->
     <div class="mobile-only-header">
@@ -103,7 +108,7 @@
     <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop">
         <div class="mobile-drawer-panel" onclick="event.stopPropagation()">
             <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e7b4ba;">
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
                         <strong style="color: var(--up-maroon, #7b1113); font-size: 16px;">CS-Sync</strong>
@@ -111,11 +116,11 @@
                     <button type="button" id="closeMobileDrawerBtn" aria-label="Close menu" style="background: none; border: none; font-size: 20px; color: inherit; cursor: pointer;">&times;</button>
                 </div>
                 <div class="mobile-drawer-links">
-                    <a href="dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+                    <a href="dashboard.html" class="active"><i class="fa-solid fa-house"></i> Home</a>
                     <a href="overlap.html"><i class="fa-solid fa-users"></i> Overlap</a>
                     <a href="faculty.html"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
                     <a href="calendar.html"><i class="fa-regular fa-calendar"></i> Calendar</a>
-                    <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 6px 0;">
+                    <hr style="border: none; border-top: 1px solid #e7b4ba; margin: 6px 0;">
                     <a href="profile.html"><i class="fa-regular fa-user"></i> My Profile</a>
                     <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
                     <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
@@ -141,17 +146,17 @@
     <div id="toastContainer" style="position: fixed; top: 76px; right: 24px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; max-width: 360px; pointer-events: none;"></div>
 
     <!-- Top Navigation Bar matching wireframes -->
-    <header style="background: white; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
+    <header class="top-dash-header" style="background: #fce8ea; border-bottom: 1px solid #e7b4ba; display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
         <div style="display: flex; align-items: center; gap: 32px;">
             <a href="dashboard.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
                 <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 30px; height: 30px; object-fit: cover; border-radius: 6px;">
                 <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
             </a>
             <nav style="display: flex; gap: 24px;">
-                <a href="dashboard.html" style="color: var(--up-maroon); font-weight: 600; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
-                <a href="overlap.html" style="color: var(--text-muted, #6c757d); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
-                <a href="faculty.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
-                <a href="calendar.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                <a href="dashboard.html" class="dash-nav-link active" style="color: var(--up-maroon, #7b1113); font-weight: 700; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="overlap.html" class="dash-nav-link" style="color: #5c1b20; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
+                <a href="faculty.html" class="dash-nav-link" style="color: #5c1b20; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
+                <a href="calendar.html" class="dash-nav-link" style="color: #5c1b20; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-regular fa-calendar"></i> Calendar</a>
             </nav>
         </div>
 
@@ -163,19 +168,19 @@
                 <span id="headerQuoteText" class="header-quote-text" title="Click for another quote"></span>
 
                 <div style="position: relative;">
-                    <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; position: relative; display: none; align-items: center; justify-content: center;">
+                    <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: #5c1b20; cursor: pointer; position: relative; display: none; align-items: center; justify-content: center;">
                         <i class="fa-regular fa-bell"></i>
                         <span id="notifBadge" style="position: absolute; top: -4px; right: -4px; background: #dc3545; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
                     </button>
 
                     <!-- Notifications Dropdown Center -->
-                    <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 340px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 16px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
-                            <h4 style="margin: 0; font-size: 14px; color: var(--up-maroon);">Notifications &amp; Invites</h4>
-                            <span style="font-size: 11px; color: var(--text-muted); cursor: pointer;" id="clearAllNotifs">Clear all</span>
+                    <div id="notifDropdown" class="dash-dropdown-panel" style="display: none; position: absolute; right: 0; top: 36px; width: 340px; background: #ffffff; border: 1px solid #e7b4ba; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); z-index: 1100; padding: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #f1d0d4; padding-bottom: 8px;">
+                            <h4 class="dash-maroon-heading" style="margin: 0; font-size: 14px; color: var(--up-maroon, #7b1113);">Notifications &amp; Invites</h4>
+                            <span class="dash-muted-text" style="font-size: 11px; color: #5c1b20; cursor: pointer;" id="clearAllNotifs">Clear all</span>
                         </div>
                         <div id="notifList" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
-                            <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">Loading notifications...</p>
+                            <p class="dash-muted-text" style="font-size: 12px; color: #5c1b20; text-align: center; margin: 10px 0;">Loading notifications...</p>
                         </div>
                     </div>
                 </div>
@@ -184,28 +189,28 @@
             <!-- Profile Avatar & Dropdown Trigger -->
             <div style="position: relative;">
                 <div id="profileTrigger" style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 8px; border-radius: 20px; transition: background 0.2s;">
-                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; overflow: hidden;">
+                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon, #7b1113); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; overflow: hidden;">
                         <span id="userAvatarInitials">--</span>
                         <img id="userAvatarImg" src="" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; display: none;">
                     </div>
-                    <span id="userNameDisplay" style="font-size: 13px; font-weight: 600; color: #333;">Loading...</span>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: var(--text-muted);"></i>
+                    <span id="userNameDisplay" class="dash-header-username" style="font-size: 13px; font-weight: 600; color: #1f2937;">Loading...</span>
+                    <i class="fa-solid fa-chevron-down dash-muted-text" style="font-size: 10px; color: #5c1b20;"></i>
                 </div>
 
                 <!-- Profile Settings Drawer Menu -->
-                <div id="profileDropdown" style="display: none; position: absolute; right: 0; top: 46px; width: 240px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; overflow: hidden;">
-                    <div style="padding: 16px; border-bottom: 1px solid var(--border-color); background: #fdfdfd;">
-                        <p id="profileDropdownName" style="margin: 0; font-weight: bold; font-size: 13px; color: #333;">Loading...</p>
-                        <p id="profileDropdownEmail" style="margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted);"></p>
-                        <span id="roleBadge" style="display: inline-block; margin-top: 6px; background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #495057;"></span>
+                <div id="profileDropdown" class="dash-dropdown-panel" style="display: none; position: absolute; right: 0; top: 46px; width: 240px; background: #ffffff; border: 1px solid #e7b4ba; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.14); z-index: 1100; overflow: hidden;">
+                    <div class="dash-dropdown-header" style="padding: 16px; border-bottom: 1px solid #f1d0d4; background: #fffafa;">
+                        <p id="profileDropdownName" class="dash-primary-text" style="margin: 0; font-weight: bold; font-size: 13px; color: #1f2937;">Loading...</p>
+                        <p id="profileDropdownEmail" class="dash-muted-text" style="margin: 2px 0 0 0; font-size: 11px; color: #5c1b20;"></p>
+                        <span id="roleBadge" class="dash-badge-pill" style="display: inline-block; margin-top: 6px; background: #fce8ea; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #5c1b20;"></span>
                     </div>
                     <div style="padding: 6px 0;">
-                        <a href="profile.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-user" style="width: 16px;"></i> My Profile</a>
-                        <a href="settings.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-solid fa-gear" style="width: 16px;"></i> Settings</a>
-                        <a href="help.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-circle-question" style="width: 16px;"></i> Help &amp; Support</a>
+                        <a href="profile.html" class="dash-dropdown-item" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #1f2937; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-user" style="width: 16px;"></i> My Profile</a>
+                        <a href="settings.html" class="dash-dropdown-item" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #1f2937; text-decoration: none; font-size: 13px;"><i class="fa-solid fa-gear" style="width: 16px;"></i> Settings</a>
+                        <a href="help.html" class="dash-dropdown-item" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #1f2937; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-circle-question" style="width: 16px;"></i> Help &amp; Support</a>
                     </div>
-                    <div style="border-top: 1px solid var(--border-color); padding: 6px 0;">
-                        <a href="#" id="logoutBtn" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #dc3545; text-decoration: none; font-size: 13px;"><i class="fa-solid fa-right-from-bracket" style="width: 16px;"></i> Log Out</a>
+                    <div style="border-top: 1px solid #f1d0d4; padding: 6px 0;">
+                        <a href="#" id="logoutBtn" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #c92a2a; text-decoration: none; font-size: 13px; font-weight: 600;"><i class="fa-solid fa-right-from-bracket" style="width: 16px;"></i> Log Out</a>
                     </div>
                 </div>
             </div>
@@ -215,10 +220,10 @@
 
     <!-- Main Dashboard Content -->
     <main class="dash-main" style="max-width: 1200px; margin: 32px auto; padding: 0 20px;">
-        <div class="dash-page-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <div class="dash-page-header dash-surface-card" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; padding: 18px 24px; border-radius: 12px;">
             <div>
-                <h1 style="margin: 0; font-size: 24px; color: #212529;">My Dashboard</h1>
-                <p id="dashboardSubtitle" style="margin: 4px 0 0 0; font-size: 13px; color: var(--text-muted);">Upcoming consultations and daily schedule overview.</p>
+                <h1 class="dash-primary-text" style="margin: 0; font-size: 22px; color: #1f2937;">My Dashboard</h1>
+                <p id="dashboardSubtitle" class="dash-muted-text" style="margin: 4px 0 0 0; font-size: 13px; color: #5c1b20;">Upcoming consultations and daily schedule overview.</p>
             </div>
         </div>
 
@@ -227,70 +232,70 @@
             <!-- Left Column: Schedule & Upcoming Consultations -->
             <div class="dash-left-col">
                 <!-- Your Schedule Card -->
-                <div class="dash-card-shell schedule-section" style="background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 2px 10px rgba(0,0,0,0.02); margin-bottom: 24px;">
+                <div class="dash-card-shell dash-surface-card schedule-section" style="padding: 24px; border-radius: 12px; margin-bottom: 24px;">
                     <div class="mobile-section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
                         <div>
-                            <h3 style="margin: 0; font-size: 16px; color: #333;">Your Schedule</h3>
-                            <span id="todayScheduleLabel" style="font-size: 12px; color: var(--text-muted);">Today's schedule only</span>
+                            <h3 class="dash-primary-text" style="margin: 0; font-size: 16px; color: #1f2937;">Your Schedule</h3>
+                            <span id="todayScheduleLabel" class="dash-muted-text" style="font-size: 12px; color: #5c1b20;">Today's schedule only</span>
                         </div>
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <div id="todayDateBadge" style="background: #f8f9fa; border: 1px solid var(--border-color); padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; text-align: center;">
-                                --<br><span style="font-size: 10px; color: var(--up-maroon);">---</span>
+                            <div id="todayDateBadge" class="dash-date-badge" style="background: #fce8ea; color: #1f2937; border: 1px solid #e7b4ba; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; text-align: center;">
+                                --<br><span style="font-size: 10px; color: var(--up-maroon, #7b1113);">---</span>
                             </div>
-                            <a href="calendar.html" class="mobile-section-link" style="font-size: 12px; color: var(--up-maroon); text-decoration: none; font-weight: 600;">Open Calendar <i class="fa-solid fa-arrow-right"></i></a>
+                            <a href="calendar.html" class="mobile-section-link dash-link-maroon" style="font-size: 12px; color: var(--up-maroon, #7b1113); text-decoration: none; font-weight: 600;">Open Calendar <i class="fa-solid fa-arrow-right"></i></a>
                         </div>
                     </div>
 
                     <div id="scheduleContainer" class="dash-mobile-inner-card">
-                        <div style="padding: 24px; text-align: center; color: var(--text-muted); background: #fdfdfd; border: 1px dashed var(--border-color); border-radius: 6px;">
-                            <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 20px; margin-bottom: 8px; color: var(--up-maroon); display: block;"></i>
+                        <div class="dash-empty-box dash-muted-text" style="padding: 24px; text-align: center; color: #5c1b20; background: #fffafa; border: 1px dashed #e7b4ba; border-radius: 8px;">
+                            <i class="fa-solid fa-circle-notch fa-spin dash-maroon-heading" style="font-size: 20px; margin-bottom: 8px; color: var(--up-maroon, #7b1113); display: block;"></i>
                             <p style="margin: 0; font-size: 13px;">Loading today's schedule...</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Upcoming Consultations Card -->
-                <div class="dash-card-shell consultations-section" style="background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 2px 10px rgba(0,0,0,0.02); margin-bottom: 24px;">
+                <div class="dash-card-shell dash-surface-card consultations-section" style="padding: 24px; border-radius: 12px; margin-bottom: 24px;">
                     <div class="mobile-section-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                        <h3 style="margin: 0; font-size: 16px; color: #212529;">Upcoming Consultations</h3>
-                        <a href="calendar.html" class="mobile-section-link" style="font-size: 12px; color: var(--up-maroon); text-decoration: none; font-weight: 600;">See all <i class="fa-solid fa-arrow-right"></i></a>
+                        <h3 class="dash-primary-text" style="margin: 0; font-size: 16px; color: #1f2937;">Upcoming Consultations</h3>
+                        <a href="calendar.html" class="mobile-section-link dash-link-maroon" style="font-size: 12px; color: var(--up-maroon, #7b1113); text-decoration: none; font-weight: 600;">See all <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
 
                     <div id="consultationsContainer">
-                        <div style="padding: 24px; text-align: center; color: var(--text-muted); background: #fdfdfd; border: 1px dashed var(--border-color); border-radius: 6px;">
-                            <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 20px; margin-bottom: 8px; color: var(--up-maroon); display: block;"></i>
+                        <div class="dash-empty-box dash-muted-text" style="padding: 24px; text-align: center; color: #5c1b20; background: #fffafa; border: 1px dashed #e7b4ba; border-radius: 8px;">
+                            <i class="fa-solid fa-circle-notch fa-spin dash-maroon-heading" style="font-size: 20px; margin-bottom: 8px; color: var(--up-maroon, #7b1113); display: block;"></i>
                             <p id="consultationsEmptyText" style="margin: 0; font-size: 13px;">Loading upcoming consultations...</p>
                         </div>
                     </div>
                 </div>
 
                 <!-- Inspirational Quote Box -->
-                <div class="dash-quote-box" style="padding: 12px; background: #f8f9fa; border-radius: 6px; font-size: 12px; color: var(--text-muted); font-style: italic; text-align: center; border: 1px dashed var(--border-color);">
+                <div class="dash-quote-box dash-muted-text" style="padding: 12px 16px; background: rgba(252, 232, 234, 0.9); border-radius: 10px; font-size: 12px; color: #5c1b20; font-style: italic; text-align: center; border: 1px dashed #e7b4ba;">
                     "Make time for good questions. Your calendar is full, but your best work happens when the right people have a little room."
                 </div>
             </div>
 
             <!-- Right Column: Quick Profile Card -->
-            <div class="dash-profile-sidebar" style="background: white; padding: 24px; border-radius: 12px; border: 1px solid var(--border-color); height: fit-content; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
-                <div style="text-align: center; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 20px;">
-                    <div id="sidebarAvatar" style="width: 64px; height: 64px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 22px; margin: 0 auto 12px auto; overflow: hidden;">
+            <div class="dash-profile-sidebar dash-surface-card" style="padding: 24px; border-radius: 12px; height: fit-content;">
+                <div class="dash-sidebar-header" style="text-align: center; border-bottom: 1px solid #f1d0d4; padding-bottom: 20px; margin-bottom: 20px;">
+                    <div id="sidebarAvatar" style="width: 64px; height: 64px; background: var(--up-maroon, #7b1113); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 22px; margin: 0 auto 12px auto; overflow: hidden;">
                         <span id="sidebarAvatarInitials">--</span>
                         <img id="sidebarAvatarImg" src="" alt="Profile Avatar" style="width: 100%; height: 100%; object-fit: cover; display: none;">
                     </div>
-                    <h3 id="sidebarName" style="margin: 0; font-size: 16px; color: #212529;">Loading...</h3>
-                    <p id="sidebarEmail" style="margin: 4px 0 0 0; font-size: 12px; color: var(--text-muted);"></p>
+                    <h3 id="sidebarName" class="dash-primary-text" style="margin: 0; font-size: 16px; color: #1f2937;">Loading...</h3>
+                    <p id="sidebarEmail" class="dash-muted-text" style="margin: 4px 0 0 0; font-size: 12px; color: #5c1b20;"></p>
                 </div>
-                <div id="sidebarDetails" style="font-size: 13px; display: flex; flex-direction: column; gap: 10px; color: #495057;">
+                <div id="sidebarDetails" class="dash-primary-text" style="font-size: 13px; display: flex; flex-direction: column; gap: 10px; color: #1f2937;">
                     <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--text-muted);">Program:</span>
+                        <span class="dash-muted-text" style="color: #5c1b20;">Program:</span>
                         <strong>Loading...</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--text-muted);">Batch Year:</span>
+                        <span class="dash-muted-text" style="color: #5c1b20;">Batch Year:</span>
                         <strong>Loading...</strong>
                     </div>
                     <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--text-muted);">Department:</span>
+                        <span class="dash-muted-text" style="color: #5c1b20;">Department:</span>
                         <strong>Loading...</strong>
                     </div>
                 </div>
@@ -641,6 +646,10 @@
 
         function syncProfileUI(fbUser = auth.currentUser) {
             const session = getSessionIdentity(fbUser);
+            const isDark = document.body.getAttribute('data-theme-dark') === '1';
+            const mutedColor = isDark ? '#ffd8dc' : '#5c1b20';
+            const strongColor = isDark ? '#f8fafc' : '#1f2937';
+
             const displayName = session.name || 'Account';
             document.getElementById('userNameDisplay').textContent = displayName;
             document.getElementById('profileDropdownName').textContent = displayName;
@@ -694,31 +703,31 @@
             if (sidebarDetails) {
                 if (session.isFaculty) {
                     sidebarDetails.innerHTML = `
-                        <div style="display: flex; justify-content: space-between;">
-                            <span style="color: var(--text-muted);">Role:</span>
+                        <div style="display: flex; justify-content: space-between; color: ${strongColor};">
+                            <span style="color: ${mutedColor};">Role:</span>
                             <strong>Faculty / Professor</strong>
                         </div>
-                        <div style="display: flex; justify-content: space-between;">
-                            <span style="color: var(--text-muted);">Department:</span>
+                        <div style="display: flex; justify-content: space-between; color: ${strongColor};">
+                            <span style="color: ${mutedColor};">Department:</span>
                             <strong>${escapeHtml(session.dept || 'Not set')}</strong>
                         </div>
-                        <div style="display: flex; justify-content: space-between;">
-                            <span style="color: var(--text-muted);">Consultations:</span>
+                        <div style="display: flex; justify-content: space-between; color: ${strongColor};">
+                            <span style="color: ${mutedColor};">Consultations:</span>
                             <strong>Faculty Host</strong>
                         </div>
                     `;
                 } else {
                     sidebarDetails.innerHTML = `
-                        <div style="display: flex; justify-content: space-between;">
-                            <span style="color: var(--text-muted);">Program:</span>
+                        <div style="display: flex; justify-content: space-between; color: ${strongColor};">
+                            <span style="color: ${mutedColor};">Program:</span>
                             <strong>${escapeHtml(session.program || 'Not set')}</strong>
                         </div>
-                        <div style="display: flex; justify-content: space-between;">
-                            <span style="color: var(--text-muted);">Batch Year:</span>
+                        <div style="display: flex; justify-content: space-between; color: ${strongColor};">
+                            <span style="color: ${mutedColor};">Batch Year:</span>
                             <strong>${escapeHtml(session.batch || 'Not set')}</strong>
                         </div>
-                        <div style="display: flex; justify-content: space-between;">
-                            <span style="color: var(--text-muted);">Department:</span>
+                        <div style="display: flex; justify-content: space-between; color: ${strongColor};">
+                            <span style="color: ${mutedColor};">Department:</span>
                             <strong>${escapeHtml(session.dept || 'Not set')}</strong>
                         </div>
                     `;
@@ -736,7 +745,7 @@
         const todayInfo = getTodayInfo();
         const todayDateBadge = document.getElementById('todayDateBadge');
         if (todayDateBadge) {
-            todayDateBadge.innerHTML = `${todayInfo.dayNum}<br><span style="font-size: 10px; color: var(--up-maroon);">${todayInfo.monthShort}</span>`;
+            todayDateBadge.innerHTML = `${todayInfo.dayNum}<br><span style="font-size: 10px; color: var(--up-maroon, #7b1113);">${todayInfo.monthShort}</span>`;
         }
         const todayScheduleLabel = document.getElementById('todayScheduleLabel');
         if (todayScheduleLabel) {
@@ -772,11 +781,18 @@
         function renderTodaySchedule(rawItems = []) {
             if (!scheduleContainer) return;
             const list = Array.isArray(rawItems) ? rawItems : [];
+            const isDark = document.body.getAttribute('data-theme-dark') === '1';
+            const cardBg = isDark ? '#232834' : '#fffafa';
+            const cardBorder = isDark ? 'rgba(255, 154, 164, 0.25)' : '#f1d0d4';
+            const primaryText = isDark ? '#f8fafc' : '#1f2937';
+            const mutedText = isDark ? '#ffd8dc' : '#5c1b20';
+            const maroonText = isDark ? '#ffb3ba' : '#7b1113';
+            const pillBg = isDark ? '#3a151c' : '#fce8ea';
 
             if (!userDocLoaded && list.length === 0) {
                 scheduleContainer.innerHTML = `
-                    <div style="padding: 24px; text-align: center; color: var(--text-muted); background: #fdfdfd; border: 1px dashed var(--border-color); border-radius: 6px;">
-                        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 20px; margin-bottom: 8px; color: var(--up-maroon); display: block;"></i>
+                    <div style="padding: 24px; text-align: center; color: ${mutedText}; background: ${cardBg}; border: 1px dashed ${cardBorder}; border-radius: 8px;">
+                        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 20px; margin-bottom: 8px; color: ${maroonText}; display: block;"></i>
                         <p style="margin: 0; font-size: 13px;">Loading today's schedule...</p>
                     </div>
                 `;
@@ -789,9 +805,9 @@
 
             if (isMobileViewport()) {
                 const datePillHtml = `
-                    <div class="mobile-date-badge">
+                    <div class="mobile-date-badge" style="background: ${pillBg}; color: ${primaryText}; border-color: ${cardBorder};">
                         <span class="day-num">${escapeHtml(todayInfo.dayNum)}</span>
-                        <span class="month-lbl">${escapeHtml(todayInfo.monthShort)}</span>
+                        <span class="month-lbl" style="color: ${maroonText};">${escapeHtml(todayInfo.monthShort)}</span>
                     </div>
                 `;
                 if (todayScheduleItems.length > 0) {
@@ -801,10 +817,10 @@
                         trackRows.push(`
                             <div class="mobile-timeline-row">
                                 <span class="mobile-timeline-dot busy-dot"></span>
-                                <span class="mobile-timeline-time">${escapeHtml(startLabel)}</span>
-                                <div class="mobile-timeline-pill">
+                                <span class="mobile-timeline-time" style="color: ${mutedText};">${escapeHtml(startLabel)}</span>
+                                <div class="mobile-timeline-pill" style="background: ${cardBg}; border-color: ${cardBorder}; color: ${primaryText};">
                                     <strong>${escapeHtml(item.title)}</strong>
-                                    <span>${escapeHtml(item.location || item.subjectTag || 'Scheduled block')}</span>
+                                    <span style="color: ${mutedText};">${escapeHtml(item.location || item.subjectTag || 'Scheduled block')}</span>
                                 </div>
                             </div>
                         `);
@@ -813,10 +829,10 @@
                             trackRows.push(`
                                 <div class="mobile-timeline-row">
                                     <span class="mobile-timeline-dot free-dot"></span>
-                                    <span class="mobile-timeline-time">${escapeHtml(formatMinutesToClock(item.endMinutes || item.startMinutes + 60))}</span>
-                                    <div class="mobile-timeline-pill open-window">
+                                    <span class="mobile-timeline-time" style="color: ${mutedText};">${escapeHtml(formatMinutesToClock(item.endMinutes || item.startMinutes + 60))}</span>
+                                    <div class="mobile-timeline-pill open-window" style="background: ${pillBg}; border-color: ${cardBorder}; color: ${primaryText};">
                                         <strong>Open Window</strong>
-                                        <span>Everyone is available</span>
+                                        <span style="color: ${mutedText};">Everyone is available</span>
                                     </div>
                                 </div>
                             `);
@@ -829,10 +845,10 @@
                         <div class="mobile-timeline-track">
                             <div class="mobile-timeline-row">
                                 <span class="mobile-timeline-dot free-dot"></span>
-                                <span class="mobile-timeline-time">All Day</span>
-                                <div class="mobile-timeline-pill open-window">
+                                <span class="mobile-timeline-time" style="color: ${mutedText};">All Day</span>
+                                <div class="mobile-timeline-pill open-window" style="background: ${pillBg}; border-color: ${cardBorder}; color: ${primaryText};">
                                     <strong>Open Window</strong>
-                                    <span>Everyone is available</span>
+                                    <span style="color: ${mutedText};">Everyone is available</span>
                                 </div>
                             </div>
                         </div>
@@ -843,23 +859,23 @@
 
             if (todayScheduleItems.length > 0) {
                 scheduleContainer.innerHTML = todayScheduleItems.map(item => `
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 10px; background: #fcfcfd; gap: 12px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border: 1px solid ${cardBorder}; border-radius: 8px; margin-bottom: 10px; background: ${cardBg}; gap: 12px;">
                         <div>
                             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                                <strong style="font-size: 13px; color: #212529;">${escapeHtml(item.title)}</strong>
-                                <span style="font-size: 10px; font-weight: 700; color: var(--up-maroon); background: #f8d7da; padding: 2px 7px; border-radius: 999px;">${escapeHtml(item.subjectTag)}</span>
+                                <strong style="font-size: 13px; color: ${primaryText};">${escapeHtml(item.title)}</strong>
+                                <span style="font-size: 10px; font-weight: 700; color: ${maroonText}; background: ${pillBg}; padding: 2px 7px; border-radius: 999px;">${escapeHtml(item.subjectTag)}</span>
                             </div>
-                            <span style="font-size: 12px; color: var(--text-muted); display: block; margin-top: 3px;">${escapeHtml(todayInfo.dayName)}${item.location ? ` • ${escapeHtml(item.location)}` : ''}</span>
+                            <span style="font-size: 12px; color: ${mutedText}; display: block; margin-top: 3px;">${escapeHtml(todayInfo.dayName)}${item.location ? ` • ${escapeHtml(item.location)}` : ''}</span>
                         </div>
-                        <span style="font-size: 12px; font-weight: 600; color: var(--up-maroon); background: #fdf2f2; padding: 4px 10px; border-radius: 6px; white-space: nowrap;">${escapeHtml(item.formattedTime)}</span>
+                        <span style="font-size: 12px; font-weight: 600; color: ${maroonText}; background: ${pillBg}; padding: 4px 10px; border-radius: 6px; white-space: nowrap;">${escapeHtml(item.formattedTime)}</span>
                     </div>
                 `).join('');
             } else {
                 scheduleContainer.innerHTML = `
-                    <div style="padding: 24px; text-align: center; color: var(--text-muted); background: #fdfdfd; border: 1px dashed var(--border-color); border-radius: 6px;">
-                        <i class="fa-regular fa-calendar-days" style="font-size: 24px; margin-bottom: 8px; color: #adb5bd; display: block;"></i>
+                    <div style="padding: 24px; text-align: center; color: ${mutedText}; background: ${cardBg}; border: 1px dashed ${cardBorder}; border-radius: 8px;">
+                        <i class="fa-regular fa-calendar-days" style="font-size: 24px; margin-bottom: 8px; color: ${maroonText}; display: block;"></i>
                         <p style="margin: 0 0 8px 0; font-size: 13px;">No schedule items for <strong>${escapeHtml(todayInfo.dayName)}</strong>.</p>
-                        <a href="calendar.html" style="font-size: 12px; color: var(--up-maroon); font-weight: 600; text-decoration: none;">Manage your schedule in Calendar →</a>
+                        <a href="calendar.html" style="font-size: 12px; color: ${maroonText}; font-weight: 600; text-decoration: none;">Manage your schedule in Calendar →</a>
                     </div>
                 `;
             }
@@ -867,7 +883,7 @@
 
         function getStatusBadgeStyle(status = 'Pending') {
             const normalized = String(status).trim().toLowerCase();
-            if (normalized === 'accepted') return 'background: #d1e7dd; color: #155724;';
+            if (normalized === 'accepted') return 'background: #d1e7dd; color: #0f5132;';
             if (normalized === 'declined' || normalized === 'cancelled' || normalized === 'withdrawn') {
                 return 'background: #f8d7da; color: #842029;';
             }
@@ -941,9 +957,15 @@
 
         function refreshNotificationDropdown() {
             if (!notifList || !notifBadge) return;
+            const isDark = document.body.getAttribute('data-theme-dark') === '1';
+            const mutedText = isDark ? '#ffd8dc' : '#5c1b20';
+            const itemBg = isDark ? '#232834' : '#fffafa';
+            const itemBorder = isDark ? 'rgba(255, 154, 164, 0.25)' : '#f1d0d4';
+            const primaryText = isDark ? '#f8fafc' : '#1f2937';
+
             if (!userDocLoaded && !consultationsLoaded) {
                 syncHeaderBellAndQuote(0);
-                notifList.innerHTML = '<p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">Loading notifications...</p>';
+                notifList.innerHTML = `<p style="font-size: 12px; color: ${mutedText}; text-align: center; margin: 10px 0;">Loading notifications...</p>`;
                 return;
             }
 
@@ -968,26 +990,32 @@
             syncHeaderBellAndQuote(combined.length);
 
             if (combined.length === 0) {
-                notifList.innerHTML = '<p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">No new notifications.</p>';
+                notifList.innerHTML = `<p style="font-size: 12px; color: ${mutedText}; text-align: center; margin: 10px 0;">No new notifications.</p>`;
                 return;
             }
 
             notifList.innerHTML = combined.map(entry => `
-                <div style="padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 12px; background: #fdfdfd;">
+                <div style="padding: 10px; border: 1px solid ${itemBorder}; border-radius: 6px; font-size: 12px; background: ${itemBg}; color: ${primaryText};">
                     <strong>${escapeHtml(entry.title)}</strong><br>
                     ${escapeHtml(entry.message)}
-                    ${entry.timeAgo ? `<span style="font-size: 10px; color: var(--text-muted); display: block; margin-top: 4px;">${escapeHtml(entry.timeAgo)}</span>` : ''}
+                    ${entry.timeAgo ? `<span style="font-size: 10px; color: ${mutedText}; display: block; margin-top: 4px;">${escapeHtml(entry.timeAgo)}</span>` : ''}
                 </div>
             `).join('');
         }
 
         function renderConsultations(items) {
             if (!consultationsContainer) return;
+            const isDark = document.body.getAttribute('data-theme-dark') === '1';
+            const cardBg = isDark ? '#232834' : '#fffafa';
+            const cardBorder = isDark ? 'rgba(255, 154, 164, 0.25)' : '#f1d0d4';
+            const primaryText = isDark ? '#f8fafc' : '#1f2937';
+            const mutedText = isDark ? '#ffd8dc' : '#5c1b20';
+            const maroonText = isDark ? '#ffb3ba' : '#7b1113';
 
             if (!consultationsLoaded) {
                 consultationsContainer.innerHTML = `
-                    <div style="padding: 24px; text-align: center; color: var(--text-muted); background: #fdfdfd; border: 1px dashed var(--border-color); border-radius: 6px;">
-                        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 20px; margin-bottom: 8px; color: var(--up-maroon); display: block;"></i>
+                    <div style="padding: 24px; text-align: center; color: ${mutedText}; background: ${cardBg}; border: 1px dashed ${cardBorder}; border-radius: 8px;">
+                        <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 20px; margin-bottom: 8px; color: ${maroonText}; display: block;"></i>
                         <p id="consultationsEmptyText" style="margin: 0; font-size: 13px;">Loading upcoming consultations...</p>
                     </div>
                 `;
@@ -1002,17 +1030,17 @@
                             <div class="mobile-consult-avatar">
                                 <i class="fa-regular fa-user"></i>
                             </div>
-                            <div class="mobile-consult-box"></div>
+                            <div class="mobile-consult-box" style="background: ${cardBg}; border-color: ${cardBorder};"></div>
                         </div>
                     `).join('');
                     return;
                 }
 
                 consultationsContainer.innerHTML = `
-                    <div style="padding: 24px; text-align: center; color: var(--text-muted); background: #fdfdfd; border: 1px dashed var(--border-color); border-radius: 6px;">
-                        <i class="fa-regular fa-clock" style="font-size: 24px; margin-bottom: 8px; color: #adb5bd; display: block;"></i>
+                    <div style="padding: 24px; text-align: center; color: ${mutedText}; background: ${cardBg}; border: 1px dashed ${cardBorder}; border-radius: 8px;">
+                        <i class="fa-regular fa-clock" style="font-size: 24px; margin-bottom: 8px; color: ${maroonText}; display: block;"></i>
                         <p style="margin: 0 0 8px 0; font-size: 13px;">${session.isFaculty ? 'No student consultations scheduled yet.' : 'No upcoming consultations scheduled.'}</p>
-                        ${!session.isFaculty ? `<a href="faculty.html" style="font-size: 12px; color: var(--up-maroon); font-weight: 600; text-decoration: none;">Browse Faculty Directory &amp; Book a Slot →</a>` : ''}
+                        ${!session.isFaculty ? `<a href="faculty.html" style="font-size: 12px; color: ${maroonText}; font-weight: 600; text-decoration: none;">Browse Faculty Directory &amp; Book a Slot →</a>` : ''}
                     </div>
                 `;
                 return;
@@ -1026,9 +1054,9 @@
                             <div class="mobile-consult-avatar">
                                 <i class="fa-regular fa-user"></i>
                             </div>
-                            <div class="mobile-consult-box">
-                                <strong style="font-size: 12.5px; color: #111111;">${escapeHtml(person)} • ${escapeHtml(item.course || 'Consultation')}</strong>
-                                <span style="font-size: 11px; color: #4b5563;">${escapeHtml(item.slot || item.time || '')} (${escapeHtml(item.status || 'Pending')})</span>
+                            <div class="mobile-consult-box" style="background: ${cardBg}; border-color: ${cardBorder};">
+                                <strong style="font-size: 12.5px; color: ${primaryText};">${escapeHtml(person)} • ${escapeHtml(item.course || 'Consultation')}</strong>
+                                <span style="font-size: 11px; color: ${mutedText};">${escapeHtml(item.slot || item.time || '')} (${escapeHtml(item.status || 'Pending')})</span>
                             </div>
                         </div>
                     `;
@@ -1047,27 +1075,27 @@
                 const facultyButtons = (session.isFaculty && item.id && isPending) ? `
                     <div class="consultation-action-row" style="display: flex; gap: 6px; margin-top: 8px;">
                         <button type="button" class="consultation-status-btn" data-id="${escapeHtml(item.id)}" data-status="Accepted" style="padding: 4px 10px; background: #198754; color: white; border: none; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: pointer;">Accept</button>
-                        <button type="button" class="consultation-status-btn" data-id="${escapeHtml(item.id)}" data-status="Declined" style="padding: 4px 10px; background: #e9ecef; color: #333; border: 1px solid var(--border-color); border-radius: 4px; font-size: 11px; font-weight: 600; cursor: pointer;">Decline</button>
+                        <button type="button" class="consultation-status-btn" data-id="${escapeHtml(item.id)}" data-status="Declined" style="padding: 4px 10px; background: ${isDark ? '#2c3240' : '#fce8ea'}; color: ${primaryText}; border: 1px solid ${cardBorder}; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: pointer;">Decline</button>
                     </div>
                 ` : '';
 
                 const studentCancelButton = canStudentCancel ? `
                     <div class="student-booking-actions" style="display: flex; justify-content: flex-end; margin-top: 10px;">
-                        <button type="button" class="cancel-booking-btn" data-id="${escapeHtml(item.id)}" ${isCancelling ? 'disabled' : ''} style="padding: 5px 10px; background: #fff5f5; color: #842029; border: 1px solid #f5c2c7; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: ${isCancelling ? 'not-allowed' : 'pointer'}; opacity: ${isCancelling ? '0.65' : '1'};">
+                        <button type="button" class="cancel-booking-btn" data-id="${escapeHtml(item.id)}" ${isCancelling ? 'disabled' : ''} style="padding: 5px 10px; background: ${isDark ? '#3a151c' : '#fff5f5'}; color: ${isDark ? '#ffb3ba' : '#842029'}; border: 1px solid ${isDark ? 'rgba(255, 154, 164, 0.36)' : '#f5c2c7'}; border-radius: 4px; font-size: 11px; font-weight: 600; cursor: ${isCancelling ? 'not-allowed' : 'pointer'}; opacity: ${isCancelling ? '0.65' : '1'};">
                             ${isCancelling ? 'Cancelling...' : 'Cancel Booking'}
                         </button>
                     </div>
                 ` : '';
 
                 return `
-                    <div class="consultation-item-card" data-booking-id="${escapeHtml(item.id || '')}" style="padding: 14px; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 10px; background: #fcfcfd;">
+                    <div class="consultation-item-card" data-booking-id="${escapeHtml(item.id || '')}" style="padding: 14px; border: 1px solid ${cardBorder}; border-radius: 8px; margin-bottom: 10px; background: ${cardBg};">
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
                             <div>
-                                <strong style="font-size: 13px; color: #212529; display: block;">${escapeHtml(session.isFaculty ? (item.studentName || 'Student') : (item.facultyName || 'Faculty'))} • ${escapeHtml(item.course || 'Consultation')}</strong>
-                                <span style="font-size: 12px; color: var(--text-muted); display: block; margin-top: 2px;">${escapeHtml(item.reason || '')}</span>
+                                <strong style="font-size: 13px; color: ${primaryText}; display: block;">${escapeHtml(session.isFaculty ? (item.studentName || 'Student') : (item.facultyName || 'Faculty'))} • ${escapeHtml(item.course || 'Consultation')}</strong>
+                                <span style="font-size: 12px; color: ${mutedText}; display: block; margin-top: 2px;">${escapeHtml(item.reason || '')}</span>
                             </div>
                             <div style="text-align: right;">
-                                <span style="font-size: 12px; font-weight: 600; color: var(--up-maroon); display: block;">${escapeHtml(item.slot || item.time || '')}</span>
+                                <span style="font-size: 12px; font-weight: 600; color: ${maroonText}; display: block;">${escapeHtml(item.slot || item.time || '')}</span>
                                 <span style="display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: 600; ${badgeStyle}">${escapeHtml(status)}</span>
                             </div>
                         </div>
@@ -1321,25 +1349,135 @@
         function applyDashboardTheme() {
             const currentTheme = localStorage.getItem('cs_sync_theme') || 'device';
             const isDark = currentTheme === 'dark' || (currentTheme === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.body.setAttribute('data-theme-dark', isDark ? '1' : '0');
 
-            document.body.style.background = isDark ? '#121212' : 'var(--bg-color, #f4f6f8)';
-            document.body.style.color = isDark ? '#e0e0e0' : '#212529';
+            const softRedBoxBg = isDark ? '#3a151c' : '#fce8ea';
+            const softRedBoxBorder = isDark ? 'rgba(255, 154, 164, 0.36)' : '#e7b4ba';
+            const sectionHeadingColor = isDark ? '#ff9aa4' : '#7b1113';
 
-            document.querySelectorAll('header').forEach(el => {
-                el.style.background = isDark ? '#1e1e1e' : 'white';
-                el.style.color = isDark ? '#e0e0e0' : '#212529';
-                el.style.borderColor = isDark ? '#333' : 'var(--border-color)';
+            document.body.style.background = isDark
+                ? "linear-gradient(rgba(28, 13, 17, 0.70), rgba(16, 18, 23, 0.80)), url('images/upmindanao.jpg') center / cover fixed"
+                : "linear-gradient(rgba(252, 232, 234, 0.72), rgba(244, 246, 248, 0.80)), url('images/upmindanao.jpg') center / cover fixed";
+            document.body.style.color = isDark ? '#f8fafc' : '#1f2937';
+
+            const topHeader = document.querySelector('header.top-dash-header');
+            if (topHeader) {
+                topHeader.style.background = isDark ? '#331319' : '#fce8ea';
+                topHeader.style.borderBottomColor = softRedBoxBorder;
+                topHeader.querySelectorAll('nav a').forEach(a => {
+                    if (a.classList.contains('active')) {
+                        a.style.color = isDark ? '#ffb3ba' : '#7b1113';
+                    } else {
+                        a.style.color = isDark ? '#ffd8dc' : '#5c1b20';
+                    }
+                });
+            }
+
+            const brandH2 = document.querySelector('header.top-dash-header h2');
+            if (brandH2) brandH2.style.color = isDark ? '#ffb3ba' : '#7b1113';
+
+            document.querySelectorAll('.dash-surface-card').forEach(card => {
+                card.style.background = isDark ? 'rgba(22, 25, 32, 0.94)' : 'rgba(255, 255, 255, 0.95)';
+                card.style.color = isDark ? '#f8fafc' : '#1f2937';
+                card.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.25)' : '#e9b8be';
+                card.style.boxShadow = isDark ? '0 10px 28px rgba(0, 0, 0, 0.45)' : '0 4px 14px rgba(0, 0, 0, 0.06)';
+            });
+
+            document.querySelectorAll('.dash-primary-text, .dash-header-username').forEach(el => {
+                el.style.color = isDark ? '#f8fafc' : '#1f2937';
+            });
+
+            document.querySelectorAll('.dash-muted-text').forEach(el => {
+                el.style.color = isDark ? '#ffd8dc' : '#5c1b20';
+            });
+
+            document.querySelectorAll('.dash-maroon-heading, .dash-link-maroon').forEach(el => {
+                el.style.color = isDark ? '#ffb3ba' : '#7b1113';
+            });
+
+            const dateBadge = document.getElementById('todayDateBadge');
+            if (dateBadge) {
+                dateBadge.style.background = isDark ? '#3a151c' : '#fce8ea';
+                dateBadge.style.color = isDark ? '#f8fafc' : '#1f2937';
+                dateBadge.style.borderColor = softRedBoxBorder;
+                const monthSpan = dateBadge.querySelector('span');
+                if (monthSpan) monthSpan.style.color = isDark ? '#ffb3ba' : '#7b1113';
+            }
+
+            const quoteBox = document.querySelector('.dash-quote-box');
+            if (quoteBox) {
+                quoteBox.style.background = isDark ? 'rgba(58, 21, 28, 0.9)' : 'rgba(252, 232, 234, 0.9)';
+                quoteBox.style.color = isDark ? '#ffd8dc' : '#5c1b20';
+                quoteBox.style.borderColor = softRedBoxBorder;
+            }
+
+            const sidebarHeader = document.querySelector('.dash-sidebar-header');
+            if (sidebarHeader) {
+                sidebarHeader.style.borderBottomColor = isDark ? 'rgba(255, 154, 164, 0.25)' : '#f1d0d4';
+            }
+
+            document.querySelectorAll('.dash-badge-pill').forEach(pill => {
+                pill.style.background = isDark ? '#3a151c' : '#fce8ea';
+                pill.style.color = isDark ? '#ffd8dc' : '#5c1b20';
+            });
+
+            document.querySelectorAll('.dash-dropdown-panel').forEach(panel => {
+                panel.style.background = isDark ? '#1e222d' : '#ffffff';
+                panel.style.color = isDark ? '#f8fafc' : '#1f2937';
+                panel.style.borderColor = softRedBoxBorder;
+            });
+
+            document.querySelectorAll('.dash-dropdown-header').forEach(hdr => {
+                hdr.style.background = isDark ? '#29151a' : '#fffafa';
+                hdr.style.borderBottomColor = isDark ? 'rgba(255, 154, 164, 0.25)' : '#f1d0d4';
+            });
+
+            document.querySelectorAll('.dash-dropdown-item').forEach(item => {
+                item.style.color = isDark ? '#f8fafc' : '#1f2937';
             });
 
             document.querySelectorAll('.mobile-only-header, .mobile-bottom-nav, .mobile-drawer-panel').forEach(el => {
-                el.style.background = isDark ? '#1e1e1e' : '#ffffff';
-                el.style.color = isDark ? '#f1f3f5' : '#111111';
-                el.style.borderColor = isDark ? '#333' : '#e5e7eb';
+                el.style.background = isDark ? '#2b1318' : '#fce8ea';
+                el.style.color = isDark ? '#f9fafb' : '#111111';
+                el.style.borderColor = softRedBoxBorder;
             });
 
             document.querySelectorAll('.mobile-quote-banner').forEach(banner => {
-                banner.style.background = isDark ? '#2a1618' : '#fceeee';
+                banner.style.background = softRedBoxBg;
+                banner.style.borderColor = softRedBoxBorder;
             });
+
+            document.querySelectorAll('.mobile-quote-highlight').forEach(hi => {
+                hi.style.color = sectionHeadingColor;
+            });
+
+            document.querySelectorAll('.mobile-quote-title').forEach(title => {
+                title.style.color = isDark ? '#f9fafb' : '#1f2328';
+            });
+
+            document.querySelectorAll('.mobile-quote-subtext').forEach(sub => {
+                sub.style.color = isDark ? '#e5e7eb' : '#4b5563';
+            });
+
+            document.querySelectorAll('h1, .mobile-page-title').forEach(h => {
+                h.style.color = isDark ? '#fff1f2' : '#1f2937';
+            });
+
+            const quoteEl = document.getElementById('headerQuoteText');
+            if (quoteEl) {
+                quoteEl.style.color = isDark ? '#f3c6cb' : '#6e1920';
+            }
+
+            if (typeof syncProfileUI === 'function') syncProfileUI();
+            if (typeof renderTodaySchedule === 'function') {
+                renderTodaySchedule(typeof getScopedLocalSchedule === 'function' ? getScopedLocalSchedule() : []);
+            }
+            if (typeof renderConsultations === 'function' && typeof latestConsultationItems !== 'undefined') {
+                renderConsultations(latestConsultationItems);
+            }
+            if (typeof refreshNotificationDropdown === 'function') {
+                refreshNotificationDropdown();
+            }
         }
 
         window.addEventListener('DOMContentLoaded', applyDashboardTheme);

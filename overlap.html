@@ -18,7 +18,7 @@
         .header-quote-text {
             font-size: 12px;
             font-style: italic;
-            color: var(--text-muted, #6c757d);
+            color: #6e1920;
             max-width: 340px;
             white-space: nowrap;
             overflow: hidden;
@@ -29,14 +29,19 @@
         .header-quote-text:hover {
             color: var(--up-maroon, #7b1113);
         }
+        .overlap-card-surface {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #e9b8be;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
         .matrix-slot { cursor: pointer; transition: transform 0.1s, filter 0.1s; }
         .matrix-slot:hover { transform: scale(1.02); filter: brightness(0.95); }
         .group-item { cursor: pointer; transition: background 0.2s; }
-        .group-item:hover { background: #f8f9fa !important; }
+        .group-item:hover { background: #fce8ea !important; }
         .delete-group-btn {
             background: none;
             border: none;
-            color: #6c757d;
+            color: #5c1b20;
             cursor: pointer;
             padding: 3px 6px;
             border-radius: 4px;
@@ -71,9 +76,9 @@
             /* Card 1 (top): group picker */
             .group-select-box,
             .teammates-box {
-                background: #fff !important;
-                border: 1px solid var(--border-color, #e5e7eb) !important;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+                background: rgba(255, 255, 255, 0.96) !important;
+                border: 1px solid #e7b4ba !important;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
             }
             .group-select-box {
                 order: 1;
@@ -94,16 +99,16 @@
                 border-radius: 8px;
                 font-size: 14px;
                 font-weight: 600;
-                background: #fff;
+                background: #fffafa;
                 color: #1f2328;
             }
             #mobileDeleteGroupBtn {
                 flex: 0 0 auto;
                 width: 38px; height: 38px;
-                border: 1px solid var(--border-color, #dee2e6);
-                background: #fff;
+                border: 1px solid #e7b4ba;
+                background: #fce8ea;
                 border-radius: 8px;
-                color: #6c757d;
+                color: #5c1b20;
                 cursor: pointer;
             }
             #mobileDeleteGroupBtn:hover { color: #dc3545; background: #ffe5e8; }
@@ -128,12 +133,12 @@
                 text-transform: uppercase;
             }
             #teammateChipsContainer { display: contents !important; }
-            .teammates-box .chip { background: #fff !important; padding: 4px 10px 4px 5px !important; }
+            .teammates-box .chip { background: #fffafa !important; padding: 4px 10px 4px 5px !important; }
             .chip-avatar {
                 display: inline-flex;
                 width: 20px; height: 20px;
                 border-radius: 50%;
-                background: #94a3b8;
+                background: var(--up-maroon, #7b1113);
                 color: #fff;
                 font-size: 9px;
                 font-weight: 700;
@@ -142,8 +147,9 @@
             }
             .add-member-btn {
                 margin: 0 !important;
-                border: 1px solid var(--border-color, #dee2e6) !important;
-                color: #1f2328 !important;
+                border: 1px solid #e7b4ba !important;
+                background: #fce8ea !important;
+                color: #5c1b20 !important;
                 padding: 4px 12px !important;
             }
             .add-btn-extra { display: none; }
@@ -166,7 +172,7 @@
                 order: 5;
                 padding: 10px !important;
                 border-radius: 12px !important;
-                box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
             }
             .matrix-title, #liveSyncStatusLabel { display: none !important; }
             .matrix-title-row { margin-bottom: 8px !important; }
@@ -179,7 +185,7 @@
                 font-size: 11px !important;
             }
             .matrix-row.header-row { padding-bottom: 6px !important; font-size: 11px !important; }
-            .matrix-row.header-row span:first-child { color: #9ca3af; font-weight: 500; }
+            .matrix-row.header-row span:first-child { color: #6e1920; font-weight: 600; }
             .matrix-row > span:first-child { font-size: 10px !important; white-space: nowrap; }
             .matrix-slot {
                 padding: 9px 2px !important;
@@ -199,7 +205,7 @@
         }
     </style>
 </head>
-<body class="dashboard-body" style="background: var(--bg-color, #f4f6f8); margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+<body class="dashboard-body" style="background: linear-gradient(rgba(252, 232, 234, 0.72), rgba(244, 246, 248, 0.80)), url('images/upmindanao.jpg') center / cover fixed; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
     <!-- Mobile Sticky Top Bar (<= 768px) -->
     <div class="mobile-only-header">
@@ -224,7 +230,7 @@
     <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop">
         <div class="mobile-drawer-panel" onclick="event.stopPropagation()">
             <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e7b4ba;">
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
                         <strong style="color: var(--up-maroon, #7b1113); font-size: 16px;">CS-Sync</strong>
@@ -236,7 +242,7 @@
                     <a href="overlap.html" class="active"><i class="fa-solid fa-users"></i> Overlap</a>
                     <a href="faculty.html"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
                     <a href="calendar.html"><i class="fa-regular fa-calendar"></i> Calendar</a>
-                    <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 6px 0;">
+                    <hr style="border: none; border-top: 1px solid #e7b4ba; margin: 6px 0;">
                     <a href="profile.html"><i class="fa-regular fa-user"></i> My Profile</a>
                     <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
                     <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
@@ -248,7 +254,7 @@
         </div>
     </div>
 
-    <!-- Mobile Soft Coral/Blush Quote Banner (hidden on the new mobile design, kept so quote JS stays safe) -->
+    <!-- Mobile Soft Coral/Blush Quote Banner -->
     <section id="mobileQuoteBanner" class="mobile-quote-banner" title="Tap for another quote">
         <p class="mobile-quote-title">
             Make time for <span id="mobileQuoteHighlight" class="mobile-quote-highlight">good questions.</span>
@@ -259,17 +265,17 @@
     </section>
 
     <!-- Top Navigation Bar matching Dashboard design -->
-    <header class="top-overlap-header" style="background: white; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
+    <header class="top-overlap-header" style="background: #fce8ea; border-bottom: 1px solid #e7b4ba; display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
         <div style="display: flex; align-items: center; gap: 32px;">
             <a href="dashboard.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
                 <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 30px; height: 30px; object-fit: cover; border-radius: 6px;">
                 <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
             </a>
             <nav style="display: flex; gap: 24px;">
-                <a href="dashboard.html" style="color: var(--text-muted, #6c757d); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
-                <a href="overlap.html" style="color: var(--up-maroon); font-weight: 600; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
-                <a href="faculty.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
-                <a href="calendar.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                <a href="dashboard.html" class="overlap-nav-link" style="color: #5c1b20; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="overlap.html" class="overlap-nav-link active-nav" style="color: var(--up-maroon, #7b1113); font-weight: 600; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
+                <a href="faculty.html" class="overlap-nav-link" style="color: #5c1b20; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
+                <a href="calendar.html" class="overlap-nav-link" style="color: #5c1b20; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-regular fa-calendar"></i> Calendar</a>
             </nav>
         </div>
 
@@ -281,16 +287,16 @@
                 <span id="headerQuoteText" class="header-quote-text" title="Click for another quote"></span>
 
                 <div style="position: relative;">
-                    <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; position: relative; display: none; align-items: center; justify-content: center;">
+                    <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: var(--up-maroon, #7b1113); cursor: pointer; position: relative; display: none; align-items: center; justify-content: center;">
                         <i class="fa-regular fa-bell"></i>
                         <span id="notifBadge" style="position: absolute; top: -4px; right: -4px; background: #dc3545; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
                     </button>
 
                     <!-- Notifications Dropdown Center -->
-                    <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 340px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 16px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
-                            <h4 style="margin: 0; font-size: 14px; color: var(--up-maroon);">Notifications &amp; Invites</h4>
-                            <span style="font-size: 11px; color: var(--text-muted); cursor: pointer;" id="clearAllNotifs">Clear all</span>
+                    <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 340px; background: #fffafa; border: 1px solid #e7b4ba; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 16px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #f1d0d4; padding-bottom: 8px;">
+                            <h4 style="margin: 0; font-size: 14px; color: var(--up-maroon, #7b1113);">Notifications &amp; Invites</h4>
+                            <span style="font-size: 11px; color: #5c1b20; cursor: pointer;" id="clearAllNotifs">Clear all</span>
                         </div>
                         <div id="notifListBody" style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;"></div>
                     </div>
@@ -300,28 +306,28 @@
             <!-- Profile Avatar & Dropdown Trigger -->
             <div style="position: relative;">
                 <div id="profileTrigger" style="display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 4px 8px; border-radius: 20px; transition: background 0.2s;">
-                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; overflow: hidden;">
+                    <div id="userAvatar" style="width: 32px; height: 32px; background: var(--up-maroon, #7b1113); color: white; border-radius: 50%; border: 2px solid #e7b4ba; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px; overflow: hidden;">
                         <span id="userAvatarInitials">--</span>
                         <img id="userAvatarImg" src="" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover; display: none;">
                     </div>
-                    <span id="userNameDisplay" style="font-size: 13px; font-weight: 600; color: #333;">Loading...</span>
-                    <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: var(--text-muted);"></i>
+                    <span id="userNameDisplay" style="font-size: 13px; font-weight: 600; color: #1f2937;">Loading...</span>
+                    <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: #5c1b20;"></i>
                 </div>
 
                 <!-- Profile Settings Drawer Menu -->
-                <div id="profileDropdown" style="display: none; position: absolute; right: 0; top: 46px; width: 240px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; overflow: hidden;">
-                    <div style="padding: 16px; border-bottom: 1px solid var(--border-color); background: #fdfdfd;">
-                        <p id="profileDropdownName" style="margin: 0; font-weight: bold; font-size: 13px; color: #333;">Loading...</p>
-                        <p id="profileDropdownEmail" style="margin: 2px 0 0 0; font-size: 11px; color: var(--text-muted);"></p>
-                        <span id="roleBadge" style="display: inline-block; margin-top: 6px; background: #e9ecef; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #495057;"></span>
+                <div id="profileDropdown" style="display: none; position: absolute; right: 0; top: 46px; width: 240px; background: #fffafa; border: 1px solid #e7b4ba; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; overflow: hidden;">
+                    <div style="padding: 16px; border-bottom: 1px solid #f1d0d4; background: #fce8ea;">
+                        <p id="profileDropdownName" style="margin: 0; font-weight: bold; font-size: 13px; color: #1f2937;">Loading...</p>
+                        <p id="profileDropdownEmail" style="margin: 2px 0 0 0; font-size: 11px; color: #5c1b20;"></p>
+                        <span id="roleBadge" style="display: inline-block; margin-top: 6px; background: #fffafa; border: 1px solid #e7b4ba; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 600; color: #7b1113;"></span>
                     </div>
                     <div style="padding: 6px 0;">
-                        <a href="profile.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-user" style="width: 16px;"></i> My Profile</a>
-                        <a href="settings.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-gear fa-solid" style="width: 16px;"></i> Settings</a>
-                        <a href="help.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #333; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-circle-question" style="width: 16px;"></i> Help &amp; Support</a>
+                        <a href="profile.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #1f2937; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-user" style="width: 16px;"></i> My Profile</a>
+                        <a href="settings.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #1f2937; text-decoration: none; font-size: 13px;"><i class="fa-gear fa-solid" style="width: 16px;"></i> Settings</a>
+                        <a href="help.html" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #1f2937; text-decoration: none; font-size: 13px;"><i class="fa-regular fa-circle-question" style="width: 16px;"></i> Help &amp; Support</a>
                     </div>
-                    <div style="border-top: 1px solid var(--border-color); padding: 6px 0;">
-                        <a href="#" id="logoutBtn" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #dc3545; text-decoration: none; font-size: 13px;"><i class="fa-solid fa-right-from-bracket" style="width: 16px;"></i> Log Out</a>
+                    <div style="border-top: 1px solid #f1d0d4; padding: 6px 0;">
+                        <a href="#" id="logoutBtn" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; color: #c92a2a; text-decoration: none; font-size: 13px;"><i class="fa-solid fa-right-from-bracket" style="width: 16px;"></i> Log Out</a>
                     </div>
                 </div>
             </div>
@@ -330,8 +336,8 @@
     </header>
 
     <!-- Student-Only Restricted Notice (Shown if role is faculty/professor) -->
-    <div id="nonStudentNotice" style="display: none; max-width: 520px; margin: 72px auto; background: white; padding: 32px; border-radius: 12px; border: 1px solid var(--border-color, #dee2e6); text-align: center; box-shadow: 0 4px 16px rgba(0,0,0,0.05);">
-        <div style="width: 48px; height: 48px; margin: 0 auto 14px auto; border-radius: 50%; background: #f8d7da; color: #842029; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+    <div id="nonStudentNotice" class="overlap-card-surface" style="display: none; max-width: 520px; margin: 72px auto; padding: 32px; border-radius: 12px; text-align: center;">
+        <div style="width: 48px; height: 48px; margin: 0 auto 14px auto; border-radius: 50%; background: #fce8ea; border: 1px solid #e7b4ba; color: #842029; display: flex; align-items: center; justify-content: center; font-size: 20px;">
             <i class="fa-solid fa-lock"></i>
         </div>
         <h2 style="margin: 0 0 8px 0; font-size: 20px; color: var(--up-maroon, #7b1113);">Access Restricted</h2>
@@ -343,12 +349,12 @@
     <div id="overlapMainWrapper" class="overlap-container" style="max-width: 1100px; margin: 24px auto; display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 0 16px;">
 
         <!-- Left Sidebar: Active Group & My Groups List -->
-        <aside class="overlap-sidebar" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); height: fit-content; display: flex; flex-direction: column; gap: 20px;">
+        <aside class="overlap-sidebar overlap-card-surface" style="padding: 20px; border-radius: 12px; height: fit-content; display: flex; flex-direction: column; gap: 20px;">
 
             <!-- Active Group Selector Box -->
             <div class="group-select-box">
                 <h3 style="font-size: 15px; margin-bottom: 6px;"><i class="fa-solid fa-layer-group" style="color: var(--up-maroon, #7b1113); margin-right: 6px;"></i>Select Active Group</h3>
-                <input type="text" id="groupNameInput" placeholder="Enter group name..." style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; font-weight: 600; box-sizing: border-box; background: white;">
+                <input type="text" id="groupNameInput" placeholder="Enter group name..." style="width: 100%; padding: 10px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; font-weight: 600; box-sizing: border-box; background: #fffafa; color: #1f2937;">
                 <!-- Mobile-only dropdown (shown <= 768px) -->
                 <div id="mobileGroupSelectWrap" class="mobile-group-select-wrap">
                     <select id="mobileGroupSelect" aria-label="Active group"></select>
@@ -357,49 +363,49 @@
             </div>
 
             <!-- My Groups Quick-Switch & Delete List (desktop) -->
-            <div class="groups-list-box" style="border-top: 1px solid var(--border-color); padding-top: 16px;">
+            <div class="groups-list-box" style="border-top: 1px solid #f1d0d4; padding-top: 16px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                    <h4 style="font-size: 13px; color: var(--text-muted); margin: 0;">My Project Groups</h4>
-                    <button id="addNewGroupBtn" type="button" style="background: none; border: none; color: var(--up-maroon); font-size: 12px; font-weight: 600; cursor: pointer;">+ New Group</button>
+                    <h4 class="overlap-muted-label" style="font-size: 13px; color: #5c1b20; margin: 0;">My Project Groups</h4>
+                    <button id="addNewGroupBtn" type="button" class="overlap-accent-btn" style="background: none; border: none; color: var(--up-maroon, #7b1113); font-size: 12px; font-weight: 600; cursor: pointer;">+ New Group</button>
                 </div>
 
                 <!-- Inline New Group Input -->
                 <div id="newGroupInlineBox" style="display: none; gap: 6px; margin-bottom: 10px;">
-                    <input type="text" id="newGroupInlineInput" placeholder="e.g. CMSC 56 Study Team" style="flex: 1; padding: 7px 9px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 12px; box-sizing: border-box;">
-                    <button id="saveNewGroupInlineBtn" type="button" style="padding: 7px 10px; background: var(--up-maroon); color: white; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">Create</button>
+                    <input type="text" id="newGroupInlineInput" placeholder="e.g. CMSC 56 Study Team" style="flex: 1; padding: 7px 9px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 12px; box-sizing: border-box; background: #fffafa; color: #1f2937;">
+                    <button id="saveNewGroupInlineBtn" type="button" style="padding: 7px 10px; background: var(--up-maroon, #7b1113); color: white; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;">Create</button>
                 </div>
 
                 <div id="myGroupsList" style="display: flex; flex-direction: column; gap: 6px; max-height: 160px; overflow-y: auto;"></div>
             </div>
 
             <!-- Active Teammates Box -->
-            <div class="teammates-box" style="border-top: 1px solid var(--border-color); padding-top: 16px;">
-                <h4 style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">Active Teammates (<span id="teammateCount">1</span>)</h4>
+            <div class="teammates-box" style="border-top: 1px solid #f1d0d4; padding-top: 16px;">
+                <h4 class="overlap-muted-label" style="font-size: 13px; color: #5c1b20; margin-bottom: 10px;">Active Teammates (<span id="teammateCount">1</span>)</h4>
                 <div id="teammateChipsContainer" class="teammate-chips" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px;"></div>
-                <button id="addMemberBtn" type="button" class="add-member-btn" style="padding: 4px 10px; border-radius: 12px; font-size: 12px; background: none; border: 1px dashed var(--up-maroon); color: var(--up-maroon); cursor: pointer;">Add <span class="add-btn-extra">Teammate </span>+</button>
+                <button id="addMemberBtn" type="button" class="add-member-btn" style="padding: 4px 10px; border-radius: 12px; font-size: 12px; background: #fce8ea; border: 1px dashed var(--up-maroon, #7b1113); color: var(--up-maroon, #7b1113); cursor: pointer; font-weight: 600;">Add <span class="add-btn-extra">Teammate </span>+</button>
             </div>
 
-            <div id="idealWindowBanner" class="ideal-window-banner" style="background: #f8f9fa; border: 1px solid var(--border-color); padding: 12px; border-radius: 6px; display: flex; gap: 10px; align-items: flex-start;">
+            <div id="idealWindowBanner" class="ideal-window-banner" style="background: #fce8ea; border: 1px solid #e7b4ba; padding: 12px; border-radius: 8px; display: flex; gap: 10px; align-items: flex-start;">
                 <span id="idealWindowIcon" class="banner-icon" style="font-size: 16px; color: var(--up-maroon, #7b1113);"><i class="fa-solid fa-users"></i></span>
                 <div>
-                    <h5 id="idealWindowTitle" style="font-size: 13px; color: #333; margin: 0 0 4px 0;">Solo Schedule View</h5>
-                    <p id="idealWindowText" style="font-size: 12px; color: var(--text-muted); margin: 0;">Add a student teammate to compare group free windows.</p>
+                    <h5 id="idealWindowTitle" style="font-size: 13px; color: #1f2937; margin: 0 0 4px 0;">Solo Schedule View</h5>
+                    <p id="idealWindowText" style="font-size: 12px; color: #5c1b20; margin: 0;">Add a student teammate to compare group free windows.</p>
                 </div>
             </div>
 
             <div id="overlapStatusBanner" style="display: none; font-size: 12px; padding: 8px 10px; border-radius: 6px;"></div>
 
-            <button id="openConfirmModalBtn" type="button" class="confirm-meeting-btn" style="width: 100%; padding: 12px; background: var(--up-maroon); color: white; border: none; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer;">Confirm Group Meeting</button>
+            <button id="openConfirmModalBtn" type="button" class="confirm-meeting-btn" style="width: 100%; padding: 12px; background: var(--up-maroon, #7b1113); color: white; border: none; border-radius: 6px; font-weight: 600; font-size: 13px; cursor: pointer;">Confirm Group Meeting</button>
         </aside>
 
         <!-- Right Section: Pending Invites Banner + Interactive Overlap Grid Matrix -->
-        <main class="overlap-matrix-main" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 16px;">
+        <main class="overlap-matrix-main overlap-card-surface" style="padding: 20px; border-radius: 12px; display: flex; flex-direction: column; gap: 16px;">
 
             <!-- Pending Invites Prompt Box on Overlap Page -->
-            <div id="overlapInvitesBox" style="display: none; background: #fff8e7; border: 1px solid #ffd875; border-radius: 8px; padding: 14px 16px;">
+            <div id="overlapInvitesBox" style="display: none; background: #fce8ea; border: 1px solid #e7b4ba; border-radius: 8px; padding: 14px 16px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                    <span style="font-size: 13px; font-weight: 700; color: #664d03;"><i class="fa-solid fa-envelope-open-text" style="margin-right: 6px;"></i> Pending Group &amp; Meeting Invites</span>
-                    <span id="overlapInviteCount" style="font-size: 11px; font-weight: 700; background: #ffc107; color: #212529; padding: 2px 8px; border-radius: 999px;">0</span>
+                    <span style="font-size: 13px; font-weight: 700; color: #7b1113;"><i class="fa-solid fa-envelope-open-text" style="margin-right: 6px;"></i> Pending Group &amp; Meeting Invites</span>
+                    <span id="overlapInviteCount" style="font-size: 11px; font-weight: 700; background: #7b1113; color: #ffffff; padding: 2px 8px; border-radius: 999px;">0</span>
                 </div>
                 <div id="overlapInvitesList" style="display: flex; flex-direction: column; gap: 8px;"></div>
             </div>
@@ -407,12 +413,12 @@
             <div>
                 <div class="matrix-title-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
                     <h2 class="matrix-title" style="font-size: 18px; margin: 0;"><i class="fa-solid fa-table-cells" style="color: var(--up-maroon, #7b1113); margin-right: 8px;"></i>Group Availability Matrix</h2>
-                    <span id="liveSyncStatusLabel" style="font-size: 11px; color: #2e7d32; font-weight: 600;"><i class="fa-solid fa-bolt"></i> Live Schedule &amp; Consultation Sync</span>
-                    <span style="font-size: 11px; color: var(--text-muted); font-style: italic;"><i class="fa-solid fa-circle-info"></i> Click any time slot to see who is free/busy</span>
+                    <span id="liveSyncStatusLabel" style="font-size: 11px; color: #0f5132; font-weight: 600;"><i class="fa-solid fa-bolt"></i> Live Schedule &amp; Consultation Sync</span>
+                    <span class="overlap-muted-label" style="font-size: 11px; color: #5c1b20; font-style: italic;"><i class="fa-solid fa-circle-info"></i> Click any time slot to see who is free/busy</span>
                 </div>
 
                 <div class="matrix-grid-box" id="matrixGridBox" style="display: flex; flex-direction: column; gap: 8px;">
-                    <div class="matrix-row header-row" style="display: grid; grid-template-columns: 100px repeat(5, 1fr); font-weight: bold; font-size: 13px; text-align: center; padding-bottom: 8px; border-bottom: 1px solid var(--border-color);">
+                    <div class="matrix-row header-row" style="display: grid; grid-template-columns: 100px repeat(5, 1fr); font-weight: bold; font-size: 13px; text-align: center; padding-bottom: 8px; border-bottom: 1px solid #e7b4ba;">
                         <span>Time</span>
                         <span>Mon</span>
                         <span>Tue</span>
@@ -447,50 +453,50 @@
     </nav>
 
     <!-- Interactive Availability Breakdown Modal -->
-    <div id="slotModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; z-index: 1100;">
-        <div style="background: white; width: 380px; max-width: 92%; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+    <div id="slotModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; z-index: 1100;">
+        <div class="overlap-modal-card" style="background: #fffafa; border: 1px solid #e7b4ba; color: #1f2937; width: 380px; max-width: 92%; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.18);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-                <h4 id="modalSlotTitle" style="margin: 0; font-size: 15px; color: var(--up-maroon);">Availability Breakdown</h4>
-                <span onclick="closeSlotModal()" style="font-size: 22px; cursor: pointer; color: var(--text-muted);">&times;</span>
+                <h4 id="modalSlotTitle" style="margin: 0; font-size: 15px; color: var(--up-maroon, #7b1113);">Availability Breakdown</h4>
+                <span onclick="closeSlotModal()" style="font-size: 22px; cursor: pointer; color: #5c1b20;">&times;</span>
             </div>
             <div id="modalSlotBody" style="font-size: 13px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;"></div>
-            <button onclick="closeSlotModal()" type="button" style="width: 100%; padding: 8px; background: #e9ecef; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px; color: #495057;">Close</button>
+            <button onclick="closeSlotModal()" type="button" style="width: 100%; padding: 8px; background: #fce8ea; border: 1px solid #e7b4ba; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px; color: #5c1b20;">Close</button>
         </div>
     </div>
 
     <!-- Add Teammate & Register Student User Modal -->
     <div class="modal-backdrop" id="addTeammateModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px;">
-        <div class="modal-card" style="background: white; width: 440px; max-width: 100%; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+        <div class="modal-card overlap-modal-card" style="background: #fffafa; border: 1px solid #e7b4ba; color: #1f2937; width: 440px; max-width: 100%; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.18);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <h3 style="margin: 0; font-size: 16px; color: var(--up-maroon);">Add Teammate to Cloud Group</h3>
-                <span id="closeAddModal" style="font-size: 24px; cursor: pointer; color: var(--text-muted);">&times;</span>
+                <h3 style="margin: 0; font-size: 16px; color: var(--up-maroon, #7b1113);">Add Teammate to Cloud Group</h3>
+                <span id="closeAddModal" style="font-size: 24px; cursor: pointer; color: #5c1b20;">&times;</span>
             </div>
-            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">Pick a registered student from Firestore, enter a name, or create a new student user.</p>
+            <p class="overlap-muted-label" style="font-size: 12px; color: #5c1b20; margin-bottom: 14px;">Pick a registered student from Firestore, enter a name, or create a new student user.</p>
 
             <div style="margin-bottom: 12px;">
-                <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">REGISTERED STUDENTS IN DIRECTORY</label>
-                <select id="directoryStudentSelect" style="width: 100%; padding: 9px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white; box-sizing: border-box;">
+                <label class="overlap-muted-label" style="font-size: 11px; font-weight: bold; color: #5c1b20; display: block; margin-bottom: 6px;">REGISTERED STUDENTS IN DIRECTORY</label>
+                <select id="directoryStudentSelect" class="overlap-field-input" style="width: 100%; padding: 9px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white; color: #1f2937; box-sizing: border-box;">
                     <option value="">-- Choose a student user --</option>
                 </select>
             </div>
 
             <div style="margin-bottom: 12px;">
-                <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">OR TYPE TEAMMATE FULL NAME</label>
-                <input type="text" id="teammateNameInput" placeholder="Enter teammate full name" style="width: 100%; padding: 9px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; box-sizing: border-box;">
+                <label class="overlap-muted-label" style="font-size: 11px; font-weight: bold; color: #5c1b20; display: block; margin-bottom: 6px;">OR TYPE TEAMMATE FULL NAME</label>
+                <input type="text" id="teammateNameInput" class="overlap-field-input" placeholder="Enter teammate full name" style="width: 100%; padding: 9px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white; color: #1f2937; box-sizing: border-box;">
             </div>
 
             <div style="margin-bottom: 14px;">
-                <button type="button" id="toggleNewStudentBtn" style="background: none; border: none; color: var(--up-maroon); font-size: 12px; font-weight: 600; cursor: pointer; padding: 0;">+ Create &amp; Register New Student User</button>
+                <button type="button" id="toggleNewStudentBtn" class="overlap-accent-btn" style="background: none; border: none; color: var(--up-maroon, #7b1113); font-size: 12px; font-weight: 600; cursor: pointer; padding: 0;">+ Create &amp; Register New Student User</button>
             </div>
 
-            <div id="newStudentPanel" style="display: none; background: #f8f9fa; border: 1px solid var(--border-color); border-radius: 6px; padding: 12px; margin-bottom: 16px;">
-                <div style="font-size: 12px; font-weight: 700; color: #333; margin-bottom: 8px;">New Student Account Details</div>
+            <div id="newStudentPanel" class="overlap-subpanel" style="display: none; background: #fce8ea; border: 1px solid #e7b4ba; border-radius: 8px; padding: 12px; margin-bottom: 16px;">
+                <div style="font-size: 12px; font-weight: 700; color: #1f2937; margin-bottom: 8px;">New Student Account Details</div>
                 <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px;">
-                    <input type="text" id="newStudentFullName" placeholder="Full Name (e.g. Juan Dela Cruz)" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: white; box-sizing: border-box;">
-                    <input type="email" id="newStudentEmail" placeholder="UP Email (e.g. username@up.edu.ph)" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: white; box-sizing: border-box;">
+                    <input type="text" id="newStudentFullName" class="overlap-field-input" placeholder="Full Name (e.g. Juan Dela Cruz)" style="width: 100%; padding: 8px; border: 1px solid #e7b4ba; border-radius: 6px; background: white; color: #1f2937; box-sizing: border-box;">
+                    <input type="email" id="newStudentEmail" class="overlap-field-input" placeholder="UP Email (e.g. username@up.edu.ph)" style="width: 100%; padding: 8px; border: 1px solid #e7b4ba; border-radius: 6px; background: white; color: #1f2937; box-sizing: border-box;">
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                        <input type="text" id="newStudentProgram" value="BSCS" placeholder="Program" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: white; box-sizing: border-box;">
-                        <input type="text" id="newStudentBatch" placeholder="Batch / Year" style="width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; background: white; box-sizing: border-box;">
+                        <input type="text" id="newStudentProgram" class="overlap-field-input" value="BSCS" placeholder="Program" style="width: 100%; padding: 8px; border: 1px solid #e7b4ba; border-radius: 6px; background: white; color: #1f2937; box-sizing: border-box;">
+                        <input type="text" id="newStudentBatch" class="overlap-field-input" placeholder="Batch / Year" style="width: 100%; padding: 8px; border: 1px solid #e7b4ba; border-radius: 6px; background: white; color: #1f2937; box-sizing: border-box;">
                     </div>
                     <button type="button" id="registerStudentBtn" style="padding: 8px 12px; background: #198754; color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 12px;">Register Student &amp; Add to Group</button>
                 </div>
@@ -499,26 +505,26 @@
             <div id="teammateModalFeedback" style="display: none; font-size: 12px; color: #842029; background: #f8d7da; border: 1px solid #f5c2c7; border-radius: 6px; padding: 8px 10px; margin-bottom: 12px;"></div>
 
             <div style="display: flex; justify-content: flex-end; gap: 12px;">
-                <button type="button" id="cancelAddModalBtn" style="padding: 10px 16px; background: none; border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-size: 13px;">Cancel</button>
-                <button type="button" id="saveTeammateBtn" style="padding: 10px 16px; background: var(--up-maroon); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">Sync to Group</button>
+                <button type="button" id="cancelAddModalBtn" class="overlap-cancel-btn" style="padding: 10px 16px; background: #fce8ea; color: #5c1b20; border: 1px solid #e7b4ba; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">Cancel</button>
+                <button type="button" id="saveTeammateBtn" style="padding: 10px 16px; background: var(--up-maroon, #7b1113); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">Sync to Group</button>
             </div>
         </div>
     </div>
 
     <!-- Meeting Confirmation Modal -->
     <div class="modal-backdrop" id="meetingModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000;">
-        <div class="modal-card" style="background: white; width: 520px; max-width: 95%; max-height: 90vh; overflow-y: auto; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+        <div class="modal-card overlap-modal-card" style="background: #fffafa; border: 1px solid #e7b4ba; color: #1f2937; width: 520px; max-width: 95%; max-height: 90vh; overflow-y: auto; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.18);">
             <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                <h3 style="margin: 0; font-size: 16px;">Confirm Group Meeting</h3>
-                <span class="close-modal" id="closeModal" style="font-size: 24px; cursor: pointer; color: var(--text-muted);">&times;</span>
+                <h3 style="margin: 0; font-size: 16px; color: var(--up-maroon, #7b1113);">Confirm Group Meeting</h3>
+                <span class="close-modal" id="closeModal" style="font-size: 24px; cursor: pointer; color: #5c1b20;">&times;</span>
             </div>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">Creating a mutual meeting invite for <span id="confirmGroupNameDisplay" style="font-weight: bold; color: var(--up-maroon);">Active Group</span>.</p>
+            <p class="overlap-muted-label" style="font-size: 13px; color: #5c1b20; margin-bottom: 14px;">Creating a mutual meeting invite for <span id="confirmGroupNameDisplay" class="overlap-accent-btn" style="font-weight: bold; color: var(--up-maroon, #7b1113);">Active Group</span>.</p>
 
             <!-- Choose Day & Time Slot -->
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
                 <div>
-                    <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">DAY</label>
-                    <select id="meetingDaySelect" style="width: 100%; padding: 9px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white; box-sizing: border-box;">
+                    <label class="overlap-muted-label" style="font-size: 11px; font-weight: bold; color: #5c1b20; display: block; margin-bottom: 6px;">DAY</label>
+                    <select id="meetingDaySelect" class="overlap-field-input" style="width: 100%; padding: 9px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white; color: #1f2937; box-sizing: border-box;">
                         <option value="Mon">Monday</option>
                         <option value="Tue">Tuesday</option>
                         <option value="Wed" selected>Wednesday</option>
@@ -527,8 +533,8 @@
                     </select>
                 </div>
                 <div>
-                    <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">TIME SLOT</label>
-                    <select id="meetingTimeSelect" style="width: 100%; padding: 9px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white; box-sizing: border-box;">
+                    <label class="overlap-muted-label" style="font-size: 11px; font-weight: bold; color: #5c1b20; display: block; margin-bottom: 6px;">TIME SLOT</label>
+                    <select id="meetingTimeSelect" class="overlap-field-input" style="width: 100%; padding: 9px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white; color: #1f2937; box-sizing: border-box;">
                         <option value="07:00 AM">07:00 AM - 08:00 AM</option>
                         <option value="08:00 AM">08:00 AM - 09:00 AM</option>
                         <option value="09:00 AM">09:00 AM - 10:00 AM</option>
@@ -546,32 +552,32 @@
                 </div>
             </div>
 
-            <div style="background: #f8f9fa; padding: 12px; border-radius: 6px; margin-bottom: 14px; border: 1px solid var(--border-color);">
-                <div id="meetingSlotLabel" style="font-size: 13px; font-weight: 600; color: var(--up-maroon);">Checking free slot...</div>
+            <div class="overlap-subpanel" style="background: #fce8ea; padding: 12px; border-radius: 8px; margin-bottom: 14px; border: 1px solid #e7b4ba;">
+                <div id="meetingSlotLabel" class="overlap-accent-btn" style="font-size: 13px; font-weight: 600; color: var(--up-maroon, #7b1113);">Checking free slot...</div>
                 <div id="meetingSlotStatusBadge" style="font-size: 11px; color: #664d03; background: #fff3cd; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 4px;">Checking availability...</div>
-                <div id="meetingConflictsBox" style="display: none; margin-top: 10px; padding-top: 8px; border-top: 1px solid #dee2e6; font-size: 12px; color: #842029;"></div>
+                <div id="meetingConflictsBox" style="display: none; margin-top: 10px; padding-top: 8px; border-top: 1px solid #e7b4ba; font-size: 12px; color: #842029;"></div>
             </div>
 
             <div style="margin-bottom: 12px;">
-                <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">RECIPIENTS (<span id="meetingRecipientCount">0</span> TEAMMATES)</label>
+                <label class="overlap-muted-label" style="font-size: 11px; font-weight: bold; color: #5c1b20; display: block; margin-bottom: 6px;">RECIPIENTS (<span id="meetingRecipientCount">0</span> TEAMMATES)</label>
                 <div id="meetingRecipientsBox" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
             </div>
 
             <div style="margin-bottom: 12px;">
-                <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">LOCATION / LINK</label>
-                <input type="text" id="meetingLocationInput" value="Online / Discord" style="width: 100%; padding: 9px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; box-sizing: border-box;">
+                <label class="overlap-muted-label" style="font-size: 11px; font-weight: bold; color: #5c1b20; display: block; margin-bottom: 6px;">LOCATION / LINK</label>
+                <input type="text" id="meetingLocationInput" class="overlap-field-input" value="Online / Discord" style="width: 100%; padding: 9px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white; color: #1f2937; box-sizing: border-box;">
             </div>
 
             <div style="margin-bottom: 16px;">
-                <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">AGENDA / NOTES</label>
-                <textarea id="meetingAgendaTextarea" rows="3" style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; resize: none; box-sizing: border-box;">Project Sprint Alignment and milestone tracking...</textarea>
+                <label class="overlap-muted-label" style="font-size: 11px; font-weight: bold; color: #5c1b20; display: block; margin-bottom: 6px;">AGENDA / NOTES</label>
+                <textarea id="meetingAgendaTextarea" class="overlap-field-input" rows="3" style="width: 100%; padding: 10px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white; color: #1f2937; resize: none; box-sizing: border-box;">Project Sprint Alignment and milestone tracking...</textarea>
             </div>
 
             <div id="meetingModalFeedback" style="display: none; font-size: 12px; color: #842029; background: #f8d7da; border: 1px solid #f5c2c7; border-radius: 6px; padding: 8px 10px; margin-bottom: 12px;"></div>
 
             <div style="display: flex; justify-content: flex-end; gap: 12px;">
-                <button type="button" id="cancelModalBtn" style="padding: 10px 16px; background: none; border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-size: 13px;">Cancel</button>
-                <button type="button" id="confirmInviteBtn" style="padding: 10px 16px; background: var(--up-maroon); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">Confirm Invite</button>
+                <button type="button" id="cancelModalBtn" class="overlap-cancel-btn" style="padding: 10px 16px; background: #fce8ea; color: #5c1b20; border: 1px solid #e7b4ba; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">Cancel</button>
+                <button type="button" id="confirmInviteBtn" style="padding: 10px 16px; background: var(--up-maroon, #7b1113); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">Confirm Invite</button>
             </div>
         </div>
     </div>
@@ -798,9 +804,9 @@
             const el = document.getElementById('overlapStatusBanner');
             if (!el) return;
             el.style.display = 'block';
-            el.style.background = isError ? '#f8d7da' : '#e8f5e9';
-            el.style.color = isError ? '#842029' : '#1b5e20';
-            el.style.border = `1px solid ${isError ? '#f5c2c7' : '#c8e6c9'}`;
+            el.style.background = isError ? '#f8d7da' : '#d1e7dd';
+            el.style.color = isError ? '#842029' : '#0f5132';
+            el.style.border = `1px solid ${isError ? '#f5c2c7' : '#badbcc'}`;
             el.textContent = message;
         }
 
@@ -948,14 +954,14 @@
 
             box.style.display = 'block';
             listEl.innerHTML = actionableInvites.map(n => `
-                <div style="background: white; border: 1px solid #ffe69c; border-radius: 6px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
-                    <div style="font-size: 12px;">
+                <div style="background: #fffafa; border: 1px solid #e7b4ba; border-radius: 6px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <div style="font-size: 12px; color: #1f2937;">
                         <strong>${escapeHtml(n.title || 'Group Invite')}</strong><br>
-                        <span style="color: #495057;">${escapeHtml(n.message || '')}</span>
+                        <span style="color: #5c1b20;">${escapeHtml(n.message || '')}</span>
                     </div>
                     <div style="display: flex; gap: 8px;">
                         <button type="button" class="overlap-accept-btn" data-id="${escapeHtml(n.id)}" style="padding: 5px 12px; background: #198754; color: white; border: none; border-radius: 5px; font-size: 12px; font-weight: 600; cursor: pointer;">Accept</button>
-                        <button type="button" class="overlap-decline-btn" data-id="${escapeHtml(n.id)}" style="padding: 5px 12px; background: #e9ecef; color: #333; border: none; border-radius: 5px; font-size: 12px; font-weight: 600; cursor: pointer;">Decline</button>
+                        <button type="button" class="overlap-decline-btn" data-id="${escapeHtml(n.id)}" style="padding: 5px 12px; background: #fce8ea; color: #5c1b20; border: 1px solid #e7b4ba; border-radius: 5px; font-size: 12px; font-weight: 600; cursor: pointer;">Decline</button>
                     </div>
                 </div>
             `).join('');
@@ -987,21 +993,21 @@
             syncHeaderBellAndQuote(notifications.length);
 
             if (notifications.length === 0) {
-                notifListBody.innerHTML = '<p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 10px 0;">No new notifications.</p>';
+                notifListBody.innerHTML = '<p style="font-size: 12px; color: #5c1b20; text-align: center; margin: 10px 0;">No new notifications.</p>';
                 return;
             }
 
             notifListBody.innerHTML = notifications.map(n => `
-                <div data-notif-id="${escapeHtml(n.id)}" style="padding: 8px; background: #f8f9fa; border-radius: 6px; font-size: 12px;">
+                <div data-notif-id="${escapeHtml(n.id)}" style="padding: 8px; background: #fce8ea; border: 1px solid #e7b4ba; color: #1f2937; border-radius: 6px; font-size: 12px;">
                     <strong>${escapeHtml(n.title || 'Notification')}</strong><br>
                     ${escapeHtml(n.message || '')}
                     ${n.hasActions ? `
                         <div style="margin-top: 6px; display: flex; gap: 8px;">
-                            <button type="button" class="notif-accept-btn" data-id="${escapeHtml(n.id)}" style="padding: 2px 8px; background: var(--up-maroon); color: white; border: none; border-radius: 4px; font-size: 10px; cursor: pointer;">Accept</button>
-                            <button type="button" class="notif-decline-btn" data-id="${escapeHtml(n.id)}" style="padding: 2px 8px; background: #e9ecef; border: none; border-radius: 4px; font-size: 10px; cursor: pointer;">Decline</button>
+                            <button type="button" class="notif-accept-btn" data-id="${escapeHtml(n.id)}" style="padding: 2px 8px; background: var(--up-maroon, #7b1113); color: white; border: none; border-radius: 4px; font-size: 10px; cursor: pointer;">Accept</button>
+                            <button type="button" class="notif-decline-btn" data-id="${escapeHtml(n.id)}" style="padding: 2px 8px; background: #fffafa; color: #5c1b20; border: 1px solid #e7b4ba; border-radius: 4px; font-size: 10px; cursor: pointer;">Decline</button>
                         </div>
                     ` : ''}
-                    <span style="font-size: 10px; color: var(--text-muted); display: block; margin-top: 4px;">${escapeHtml(n.timeAgo || 'Just now')}</span>
+                    <span style="font-size: 10px; color: #5c1b20; display: block; margin-top: 4px;">${escapeHtml(n.timeAgo || 'Just now')}</span>
                 </div>
             `).join('');
 
@@ -1590,8 +1596,11 @@
 
             function renderAvailabilityMatrix() {
                 const box = document.getElementById('matrixGridBox');
+                const isDark = document.body.getAttribute('data-theme-dark') === '1';
+                const headerBorder = isDark ? 'rgba(255, 154, 164, 0.25)' : '#e7b4ba';
+                const timeColor = isDark ? '#e5e7eb' : '#5c1b20';
                 const headerHtml = `
-                    <div class="matrix-row header-row" style="display: grid; grid-template-columns: 100px repeat(5, 1fr); font-weight: bold; font-size: 13px; text-align: center; padding-bottom: 8px; border-bottom: 1px solid var(--border-color);">
+                    <div class="matrix-row header-row" style="display: grid; grid-template-columns: 100px repeat(5, 1fr); font-weight: bold; font-size: 13px; text-align: center; padding-bottom: 8px; border-bottom: 1px solid ${headerBorder};">
                         <span>Time</span>
                         <span>Mon</span>
                         <span>Tue</span>
@@ -1623,7 +1632,7 @@
 
                     return `
                         <div class="matrix-row" style="display: grid; grid-template-columns: 100px repeat(5, 1fr); gap: 6px; align-items: center; font-size: 12px; text-align: center;">
-                            <span style="font-weight: 600; color: var(--text-muted); text-align: left;">${escapeHtml(time)}</span>
+                            <span style="font-weight: 600; color: ${timeColor}; text-align: left;">${escapeHtml(time)}</span>
                             ${cellsHtml}
                         </div>
                     `;
@@ -1637,27 +1646,27 @@
 
                 if (banner && bannerTitle && idealText) {
                     if (!addedTeammatePresent) {
-                        banner.style.background = '#f8f9fa';
-                        banner.style.borderColor = 'var(--border-color)';
-                        bannerTitle.style.color = '#333';
+                        banner.style.background = isDark ? '#3a151c' : '#fce8ea';
+                        banner.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.36)' : '#e7b4ba';
+                        bannerTitle.style.color = isDark ? '#fff1f2' : '#1f2937';
                         bannerTitle.textContent = 'Solo Schedule View';
-                        idealText.style.color = 'var(--text-muted)';
+                        idealText.style.color = isDark ? '#ffd8dc' : '#5c1b20';
                         idealText.innerHTML = allFreeSlots.length > 0
                             ? `Your earliest free window: <strong>${escapeHtml(allFreeSlots[0])}</strong>. Add a teammate to compare overlap.`
                             : 'Add a student teammate to compare group free windows.';
                     } else if (allFreeSlots.length > 0 && firstFree) {
-                        banner.style.background = '#e8f5e9';
-                        banner.style.borderColor = '#c8e6c9';
-                        bannerTitle.style.color = '#2e7d32';
+                        banner.style.background = isDark ? '#173626' : '#d1e7dd';
+                        banner.style.borderColor = isDark ? '#2f6f4e' : '#badbcc';
+                        bannerTitle.style.color = isDark ? '#a7f3d0' : '#0f5132';
                         bannerTitle.textContent = 'Ideal Free Window Found!';
-                        idealText.style.color = '#1b5e20';
+                        idealText.style.color = isDark ? '#d1fae5' : '#0f5132';
                         idealText.innerHTML = `<strong>${escapeHtml(formatDayFull(firstFree.day))}s ${escapeHtml(firstFree.time)} – ${escapeHtml(formatEndHour(firstFree.time))}</strong> is 100% Free`;
                     } else {
-                        banner.style.background = '#fff3cd';
-                        banner.style.borderColor = '#ffecb5';
-                        bannerTitle.style.color = '#664d03';
+                        banner.style.background = isDark ? '#3b2e12' : '#fff3cd';
+                        banner.style.borderColor = isDark ? '#785d1d' : '#ffecb5';
+                        bannerTitle.style.color = isDark ? '#fde68a' : '#664d03';
                         bannerTitle.textContent = 'Schedule Overlap Detected';
-                        idealText.style.color = '#664d03';
+                        idealText.style.color = isDark ? '#fef3c7' : '#664d03';
                         idealText.textContent = 'No mutually free slots found across added teammates.';
                     }
 
@@ -1665,7 +1674,7 @@
                     if (bannerIcon) {
                         const ok = addedTeammatePresent && allFreeSlots.length > 0;
                         bannerIcon.innerHTML = ok ? '<i class="fa-solid fa-circle-check"></i>' : '<i class="fa-solid fa-users"></i>';
-                        bannerIcon.style.color = ok ? '#198754' : 'var(--up-maroon, #7b1113)';
+                        bannerIcon.style.color = ok ? '#198754' : (isDark ? '#ff9aa4' : 'var(--up-maroon, #7b1113)');
                     }
                 }
             }
@@ -1831,15 +1840,22 @@
                 listContainer.innerHTML = '';
 
                 if (myGroups.length === 0) {
-                    listContainer.innerHTML = '<p style="font-size: 12px; color: var(--text-muted); margin: 4px 0;">No project groups yet. Click "+ New Group" to create one.</p>';
+                    listContainer.innerHTML = '<p style="font-size: 12px; color: #5c1b20; margin: 4px 0;">No project groups yet. Click "+ New Group" to create one.</p>';
                     return;
                 }
+
+                const isDark = document.body.getAttribute('data-theme-dark') === '1';
 
                 myGroups.forEach(group => {
                     const isActive = group === currentGroupName;
                     const item = document.createElement('div');
                     item.className = 'group-item';
-                    item.style.cssText = `padding: 8px 10px; border-radius: 6px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px; background: ${isActive ? '#fdf2f2' : 'white'}; border: 1px solid ${isActive ? 'var(--up-maroon)' : 'var(--border-color)'}; color: ${isActive ? 'var(--up-maroon)' : '#333'}; font-weight: ${isActive ? 'bold' : 'normal'};`;
+                    const activeBg = isDark ? '#3a151c' : '#fce8ea';
+                    const idleBg = isDark ? '#232834' : '#fffafa';
+                    const borderColor = isActive ? (isDark ? '#ff9aa4' : 'var(--up-maroon, #7b1113)') : (isDark ? 'rgba(255, 154, 164, 0.25)' : '#e7b4ba');
+                    const textColor = isActive ? (isDark ? '#ffb3ba' : 'var(--up-maroon, #7b1113)') : (isDark ? '#f8fafc' : '#1f2937');
+
+                    item.style.cssText = `padding: 8px 10px; border-radius: 6px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px; background: ${isActive ? activeBg : idleBg}; border: 1px solid ${borderColor}; color: ${textColor}; font-weight: ${isActive ? 'bold' : 'normal'};`;
 
                     const labelSpan = document.createElement('span');
                     labelSpan.style.cssText = 'overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;';
@@ -1849,7 +1865,7 @@
                     actionsBox.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;';
 
                     const badgeSpan = document.createElement('span');
-                    badgeSpan.style.cssText = `font-size: 10px; background: ${isActive ? 'var(--up-maroon)' : '#e9ecef'}; color: ${isActive ? 'white' : '#6c757d'}; padding: 2px 6px; border-radius: 10px;`;
+                    badgeSpan.style.cssText = `font-size: 10px; background: ${isActive ? 'var(--up-maroon, #7b1113)' : (isDark ? '#3a151c' : '#fce8ea')}; color: ${isActive ? 'white' : (isDark ? '#ffd8dc' : '#5c1b20')}; padding: 2px 6px; border-radius: 10px;`;
                     badgeSpan.textContent = isActive ? 'Active' : 'Switch';
 
                     const delBtn = document.createElement('button');
@@ -1858,6 +1874,7 @@
                     delBtn.title = `Delete "${group}"`;
                     delBtn.setAttribute('aria-label', `Delete group ${group}`);
                     delBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+                    if (isDark) delBtn.style.color = '#ffd8dc';
                     delBtn.addEventListener('click', async (e) => {
                         e.stopPropagation();
                         await deleteProjectGroup(group);
@@ -1956,12 +1973,17 @@
                 populateStudentSelect();
                 renderAvailabilityMatrix();
 
+                const isDark = document.body.getAttribute('data-theme-dark') === '1';
+                const chipBg = isDark ? '#3a151c' : '#fce8ea';
+                const chipBorder = isDark ? 'rgba(255, 154, 164, 0.35)' : '#e7b4ba';
+                const chipText = isDark ? '#ffd8dc' : '#5c1b20';
+
                 container.innerHTML = '';
                 activeTeammates.forEach((name) => {
                     const chip = document.createElement('span');
                     chip.className = 'chip';
-                    chip.style.cssText = 'background: var(--bg-color); padding: 4px 10px; border-radius: 12px; font-size: 12px; border: 1px solid var(--border-color); display: inline-flex; align-items: center; gap: 6px;';
-                    chip.innerHTML = `<span class="chip-avatar">${escapeHtml(getInitials(name))}</span>${escapeHtml(name)} <i class="fa-solid fa-xmark remove-chip" data-name="${escapeHtml(name)}" style="cursor: pointer; font-size: 10px; color: var(--text-muted);"></i>`;
+                    chip.style.cssText = `background: ${chipBg}; color: ${chipText}; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; border: 1px solid ${chipBorder}; display: inline-flex; align-items: center; gap: 6px;`;
+                    chip.innerHTML = `<span class="chip-avatar">${escapeHtml(getInitials(name))}</span>${escapeHtml(name)} <i class="fa-solid fa-xmark remove-chip" data-name="${escapeHtml(name)}" style="cursor: pointer; font-size: 10px; color: ${chipText};"></i>`;
                     container.appendChild(chip);
                 });
 
@@ -2211,6 +2233,9 @@
                 const modal = document.getElementById('slotModal');
                 const title = document.getElementById('modalSlotTitle');
                 const body = document.getElementById('modalSlotBody');
+                const isDark = document.body.getAttribute('data-theme-dark') === '1';
+                const rowBg = isDark ? '#232834' : '#fce8ea';
+                const rowBorder = isDark ? 'rgba(255, 154, 164, 0.25)' : '#e7b4ba';
 
                 title.textContent = `${day} at ${time} — Availability Breakdown`;
 
@@ -2219,9 +2244,9 @@
                     const status = getMemberSlotStatus(member, day, time);
                     const memberFree = !status.busy;
                     html += `
-                        <div style="padding: 8px; background: #f8f9fa; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border-color); gap: 8px;">
+                        <div style="padding: 8px; background: ${rowBg}; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; border: 1px solid ${rowBorder}; gap: 8px;">
                             <span><i class="fa-regular fa-user" style="margin-right: 6px;"></i>${escapeHtml(member)}</span>
-                            <span style="font-weight: 600; font-size: 11px; color: ${memberFree ? '#2e7d32' : '#c62828'}; text-align: right;">${escapeHtml(status.reason)}</span>
+                            <span style="font-weight: 600; font-size: 11px; color: ${memberFree ? '#198754' : '#dc3545'}; text-align: right;">${escapeHtml(status.reason)}</span>
                         </div>
                     `;
                 });
@@ -2251,6 +2276,7 @@
                 const slotLabel = document.getElementById('meetingSlotLabel');
                 const statusBadge = document.getElementById('meetingSlotStatusBadge');
                 const conflictsBox = document.getElementById('meetingConflictsBox');
+                const isDark = document.body.getAttribute('data-theme-dark') === '1';
 
                 if (slotLabel) {
                     slotLabel.textContent = endTime
@@ -2280,16 +2306,19 @@
                 const recipientCount = document.getElementById('meetingRecipientCount');
                 if (recipientCount) recipientCount.textContent = activeTeammates.length;
                 if (recipientsBox) {
+                    const chipBg = isDark ? '#3a151c' : '#fce8ea';
+                    const chipBorder = isDark ? 'rgba(255, 154, 164, 0.35)' : '#e7b4ba';
+                    const chipColor = isDark ? '#ffd8dc' : '#5c1b20';
                     recipientsBox.innerHTML = activeTeammates.map(n =>
-                        `<span style="background: #f1f3f5; padding: 3px 10px; border-radius: 12px; font-size: 12px;">${escapeHtml(n)}</span>`
+                        `<span style="background: ${chipBg}; color: ${chipColor}; border: 1px solid ${chipBorder}; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;">${escapeHtml(n)}</span>`
                     ).join('');
                 }
 
                 if (statusBadge) {
                     if (!added) {
                         statusBadge.textContent = 'Solo slot check — add a teammate for group overlap';
-                        statusBadge.style.background = '#e9ecef';
-                        statusBadge.style.color = '#495057';
+                        statusBadge.style.background = isDark ? '#3a151c' : '#fce8ea';
+                        statusBadge.style.color = isDark ? '#ffd8dc' : '#5c1b20';
                     } else if (slotConflicts.length === 0) {
                         statusBadge.textContent = 'Mutual free group slot';
                         statusBadge.style.background = '#d1e7dd';
@@ -2427,24 +2456,114 @@
         function applyOverlapTheme() {
             const currentTheme = localStorage.getItem('cs_sync_theme') || 'device';
             const isDark = currentTheme === 'dark' || (currentTheme === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.body.setAttribute('data-theme-dark', isDark ? '1' : '0');
+
+            const softRedBoxBg = isDark ? '#3a151c' : '#fce8ea';
+            const softRedBoxBorder = isDark ? 'rgba(255, 154, 164, 0.36)' : '#e7b4ba';
+            const softRedBoxText = isDark ? '#ffd8dc' : '#5c1b20';
+            const sectionHeadingColor = isDark ? '#ff9aa4' : '#7b1113';
+
+            document.body.style.background = isDark
+                ? "linear-gradient(rgba(28, 13, 17, 0.70), rgba(16, 18, 23, 0.80)), url('images/upmindanao.jpg') center / cover fixed"
+                : "linear-gradient(rgba(252, 232, 234, 0.72), rgba(244, 246, 248, 0.80)), url('images/upmindanao.jpg') center / cover fixed";
+            document.body.style.color = isDark ? '#f8fafc' : '#1f2937';
+
+            const topHeader = document.querySelector('header.top-overlap-header');
+            if (topHeader) {
+                topHeader.style.background = isDark ? '#331319' : '#fce8ea';
+                topHeader.style.borderBottomColor = softRedBoxBorder;
+                topHeader.querySelectorAll('nav a').forEach(a => {
+                    const isActive = a.classList.contains('active-nav');
+                    a.style.color = isActive ? (isDark ? '#ffb3ba' : '#7b1113') : (isDark ? '#ffd8dc' : '#5c1b20');
+                });
+            }
+
+            const brandH2 = document.querySelector('header.top-overlap-header h2');
+            if (brandH2) brandH2.style.color = isDark ? '#ffb3ba' : '#7b1113';
+
+            const userNameDisplay = document.getElementById('userNameDisplay');
+            if (userNameDisplay) userNameDisplay.style.color = isDark ? '#fff1f2' : '#1f2937';
+
+            const quoteEl = document.getElementById('headerQuoteText');
+            if (quoteEl) quoteEl.style.color = isDark ? '#f3c6cb' : '#6e1920';
+
+            document.querySelectorAll('.overlap-card-surface').forEach(card => {
+                card.style.background = isDark ? 'rgba(22, 25, 32, 0.94)' : 'rgba(255, 255, 255, 0.95)';
+                card.style.color = isDark ? '#f8fafc' : '#1f2937';
+                card.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.25)' : '#e9b8be';
+                card.style.boxShadow = isDark ? '0 10px 28px rgba(0, 0, 0, 0.45)' : '0 4px 14px rgba(0, 0, 0, 0.06)';
+            });
+
+            document.querySelectorAll('.overlap-sidebar h3, .matrix-title').forEach(h => {
+                h.style.color = isDark ? '#fff1f2' : '#1f2937';
+            });
+
+            document.querySelectorAll('.overlap-muted-label').forEach(lbl => {
+                lbl.style.color = isDark ? '#ffd8dc' : '#5c1b20';
+            });
+
+            document.querySelectorAll('.overlap-accent-btn').forEach(btn => {
+                btn.style.color = isDark ? '#ff9aa4' : '#7b1113';
+            });
+
+            document.querySelectorAll('.overlap-field-input').forEach(inp => {
+                inp.style.background = isDark ? '#232834' : '#ffffff';
+                inp.style.color = isDark ? '#f8fafc' : '#1f2937';
+                inp.style.borderColor = softRedBoxBorder;
+            });
+
+            const mainGroupInput = document.getElementById('groupNameInput');
+            if (mainGroupInput) {
+                mainGroupInput.style.background = isDark ? '#232834' : '#fffafa';
+                mainGroupInput.style.color = isDark ? '#f8fafc' : '#1f2937';
+                mainGroupInput.style.borderColor = softRedBoxBorder;
+            }
+
+            const addBtn = document.getElementById('addMemberBtn');
+            if (addBtn) {
+                addBtn.style.background = softRedBoxBg;
+                addBtn.style.borderColor = softRedBoxBorder;
+                addBtn.style.color = isDark ? '#ffd8dc' : '#7b1113';
+            }
+
+            document.querySelectorAll('.overlap-modal-card').forEach(modalCard => {
+                modalCard.style.background = isDark ? '#1c2029' : '#fffafa';
+                modalCard.style.color = isDark ? '#f8fafc' : '#1f2937';
+                modalCard.style.borderColor = softRedBoxBorder;
+            });
+
+            document.querySelectorAll('.overlap-subpanel').forEach(sub => {
+                sub.style.background = softRedBoxBg;
+                sub.style.borderColor = softRedBoxBorder;
+            });
+
+            document.querySelectorAll('.overlap-cancel-btn').forEach(cBtn => {
+                cBtn.style.background = softRedBoxBg;
+                cBtn.style.color = softRedBoxText;
+                cBtn.style.borderColor = softRedBoxBorder;
+            });
 
             document.querySelectorAll('.mobile-only-header, .mobile-bottom-nav, .mobile-drawer-panel').forEach(el => {
-                el.style.background = isDark ? '#1e1e1e' : '#ffffff';
-                el.style.color = isDark ? '#f1f3f5' : '#111111';
-                el.style.borderColor = isDark ? '#333' : '#e5e7eb';
+                el.style.background = isDark ? '#2b1318' : '#fce8ea';
+                el.style.color = isDark ? '#f9fafb' : '#111111';
+                el.style.borderColor = softRedBoxBorder;
             });
 
             document.querySelectorAll('.mobile-quote-banner').forEach(banner => {
-                banner.style.background = isDark ? '#2a1618' : '#f7dddd';
-                banner.style.borderColor = isDark ? '#4a2428' : '#ecc6c6';
+                banner.style.background = softRedBoxBg;
+                banner.style.borderColor = softRedBoxBorder;
+            });
+
+            document.querySelectorAll('.mobile-quote-highlight').forEach(hi => {
+                hi.style.color = sectionHeadingColor;
             });
 
             document.querySelectorAll('.mobile-quote-title').forEach(title => {
-                title.style.color = isDark ? '#f1f3f5' : '#1f2328';
+                title.style.color = isDark ? '#f9fafb' : '#1f2328';
             });
 
             document.querySelectorAll('.mobile-quote-subtext').forEach(sub => {
-                sub.style.color = isDark ? '#d1d5db' : '#4b5563';
+                sub.style.color = isDark ? '#e5e7eb' : '#4b5563';
             });
         }
 

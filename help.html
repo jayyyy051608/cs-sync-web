@@ -18,7 +18,7 @@
         .header-quote-text {
             font-size: 12px;
             font-style: italic;
-            color: var(--text-muted, #6c757d);
+            color: #6e1920;
             max-width: 340px;
             white-space: nowrap;
             overflow: hidden;
@@ -28,6 +28,11 @@
         }
         .header-quote-text:hover {
             color: var(--up-maroon, #7b1113);
+        }
+        .help-card-surface {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #e9b8be;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
         }
         @media (max-width: 768px) {
             body.dashboard-body {
@@ -47,7 +52,7 @@
         }
     </style>
 </head>
-<body class="dashboard-body" style="background: var(--bg-color, #f4f6f8); margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+<body class="dashboard-body" style="background: linear-gradient(rgba(252, 232, 234, 0.72), rgba(244, 246, 248, 0.80)), url('images/upmindanao.jpg') center / cover fixed; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
     <!-- Mobile Sticky Top Bar (<= 768px) -->
     <div class="mobile-only-header">
@@ -68,7 +73,7 @@
     <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop">
         <div class="mobile-drawer-panel" onclick="event.stopPropagation()">
             <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e7b4ba;">
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
                         <strong style="color: var(--up-maroon, #7b1113); font-size: 16px;">CS-Sync</strong>
@@ -80,10 +85,10 @@
                     <a href="overlap.html"><i class="fa-solid fa-users"></i> Overlap</a>
                     <a href="faculty.html"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
                     <a href="calendar.html"><i class="fa-regular fa-calendar"></i> Calendar</a>
-                    <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 6px 0;">
+                    <hr style="border: none; border-top: 1px solid #e7b4ba; margin: 6px 0;">
                     <a href="profile.html"><i class="fa-regular fa-user"></i> My Profile</a>
                     <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
-                    <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
+                    <a href="help.html" class="active"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
                 </div>
             </div>
             <button type="button" id="mobileDrawerLogoutBtn" style="width: 100%; padding: 10px; background: #fff5f5; color: #dc3545; border: 1px solid #f1aeb5; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
@@ -103,17 +108,17 @@
     </section>
 
     <!-- Top Navigation Bar -->
-    <header style="background: white; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
+    <header class="top-help-header" style="background: #fce8ea; border-bottom: 1px solid #e7b4ba; display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
         <div style="display: flex; align-items: center; gap: 32px;">
             <a href="dashboard.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
                 <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 30px; height: 30px; object-fit: cover; border-radius: 6px;">
                 <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
             </a>
             <nav style="display: flex; gap: 24px;">
-                <a href="dashboard.html" style="color: var(--text-muted, #6c757d); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
-                <a href="overlap.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
-                <a href="faculty.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
-                <a href="calendar.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                <a href="dashboard.html" class="help-nav-link" style="color: #5c1b20; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="overlap.html" class="help-nav-link" style="color: #5c1b20; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
+                <a href="faculty.html" class="help-nav-link" style="color: #5c1b20; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
+                <a href="calendar.html" class="help-nav-link" style="color: #5c1b20; text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-regular fa-calendar"></i> Calendar</a>
             </nav>
         </div>
 
@@ -121,7 +126,7 @@
             <div id="headerDynamicSlot" class="header-dynamic-slot">
                 <span id="headerQuoteText" class="header-quote-text" title="Click for another quote"></span>
             </div>
-            <button type="button" id="logoutBtn" style="padding: 6px 12px; background: #fff5f5; color: #dc3545; border: 1px solid #f1aeb5; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+            <button type="button" id="logoutBtn" style="padding: 6px 12px; background: #fff5f5; color: #c92a2a; border: 1px solid #f1aeb5; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
                 <i class="fa-solid fa-right-from-bracket"></i> Log Out
             </button>
         </div>
@@ -129,38 +134,38 @@
 
     <!-- Main Help Content -->
     <main class="help-main" style="max-width: 800px; margin: 32px auto; padding: 0 20px;">
-        <div class="help-page-header" style="margin-bottom: 24px;">
-            <h1 style="margin: 0; font-size: 24px; color: #212529;">Help &amp; Support</h1>
-            <p style="margin: 4px 0 0 0; font-size: 13px; color: var(--text-muted);">Find answers to common questions or reach out to the development team.</p>
+        <div class="help-page-header help-card-surface" style="margin-bottom: 20px; padding: 18px 24px; border-radius: 12px;">
+            <h1 style="margin: 0; font-size: 22px; color: #1f2937;">Help &amp; Support</h1>
+            <p class="help-muted-text" style="margin: 4px 0 0 0; font-size: 13px; color: #5c1b20;">Find answers to common questions or reach out to the development team.</p>
         </div>
 
         <div style="display: flex; flex-direction: column; gap: 20px;">
 
             <!-- FAQ Section -->
-            <div class="help-card" style="background: white; padding: 32px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
-                <h3 style="margin: 0 0 16px 0; font-size: 16px; color: var(--up-maroon); border-bottom: 1px solid var(--border-color); padding-bottom: 8px;"><i class="fa-solid fa-circle-question" style="margin-right: 6px;"></i> Frequently Asked Questions</h3>
+            <div class="help-card help-card-surface" style="padding: 32px; border-radius: 12px;">
+                <h3 class="help-section-heading" style="margin: 0 0 16px 0; font-size: 16px; color: var(--up-maroon, #7b1113); border-bottom: 1px solid #f1d0d4; padding-bottom: 8px;"><i class="fa-solid fa-circle-question" style="margin-right: 6px;"></i> Frequently Asked Questions</h3>
 
                 <div style="display: flex; flex-direction: column; gap: 16px; font-size: 13px;">
-                    <div>
+                    <div class="help-faq-item" style="background: #fffafa; border: 1px solid #f1d0d4; border-radius: 8px; padding: 12px 14px;">
                         <strong>Q: How do I sync my class schedule with my groupmates?</strong>
-                        <p style="margin: 4px 0 0 0; color: var(--text-muted);">A: Head over to the <a href="overlap.html" style="color: var(--up-maroon);">Overlap</a> tab to view mutual free windows and schedule coordination times with your project partners.</p>
+                        <p class="help-muted-text" style="margin: 4px 0 0 0; color: #5c1b20;">A: Head over to the <a href="overlap.html" class="help-link-maroon" style="color: var(--up-maroon, #7b1113); font-weight: 600;">Overlap</a> tab to view mutual free windows and schedule coordination times with your project partners.</p>
                     </div>
-                    <div>
+                    <div class="help-faq-item" style="background: #fffafa; border: 1px solid #f1d0d4; border-radius: 8px; padding: 12px 14px;">
                         <strong>Q: Why is my UP Mail address locked on my profile page?</strong>
-                        <p style="margin: 4px 0 0 0; color: var(--text-muted);">A: Official UP Mail (`@up.edu.ph`) addresses are bound to your student record for authentication security. You can add a personal backup address via your Profile settings if needed.</p>
+                        <p class="help-muted-text" style="margin: 4px 0 0 0; color: #5c1b20;">A: Official UP Mail (`@up.edu.ph`) addresses are bound to your student record for authentication security. You can add a personal backup address via your Profile settings if needed.</p>
                     </div>
-                    <div>
+                    <div class="help-faq-item" style="background: #fffafa; border: 1px solid #f1d0d4; border-radius: 8px; padding: 12px 14px;">
                         <strong>Q: How do I request a faculty consultation slot?</strong>
-                        <p style="margin: 4px 0 0 0; color: var(--text-muted);">A: Check the <a href="faculty.html" style="color: var(--up-maroon);">Faculty</a> directory to view available office hours and submit a direct consultation request.</p>
+                        <p class="help-muted-text" style="margin: 4px 0 0 0; color: #5c1b20;">A: Check the <a href="faculty.html" class="help-link-maroon" style="color: var(--up-maroon, #7b1113); font-weight: 600;">Faculty</a> directory to view available office hours and submit a direct consultation request.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Contact Support Section -->
-            <div class="help-card" style="background: white; padding: 32px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
-                <h3 style="margin: 0 0 12px 0; font-size: 16px; color: var(--up-maroon); border-bottom: 1px solid var(--border-color); padding-bottom: 8px;"><i class="fa-solid fa-envelope" style="margin-right: 6px;"></i> Need Further Assistance?</h3>
-                <p style="font-size: 13px; color: #333; margin: 0 0 16px 0;">If you encounter bugs, feature requests, or login issues with CS-Sync UP Mindanao, send a report to our support desk.</p>
-                <a href="mailto:support@up.edu.ph" style="display: inline-block; padding: 10px 18px; background: var(--up-maroon); color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px;">Contact Support Team</a>
+            <div class="help-card help-card-surface" style="padding: 32px; border-radius: 12px;">
+                <h3 class="help-section-heading" style="margin: 0 0 12px 0; font-size: 16px; color: var(--up-maroon, #7b1113); border-bottom: 1px solid #f1d0d4; padding-bottom: 8px;"><i class="fa-solid fa-envelope" style="margin-right: 6px;"></i> Need Further Assistance?</h3>
+                <p class="help-body-copy" style="font-size: 13px; color: #1f2937; margin: 0 0 16px 0;">If you encounter bugs, feature requests, or login issues with CS-Sync UP Mindanao, send a report to our support desk.</p>
+                <a href="mailto:support@up.edu.ph" style="display: inline-block; padding: 10px 18px; background: var(--up-maroon, #7b1113); color: white; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 13px;">Contact Support Team</a>
             </div>
 
         </div>
@@ -309,39 +314,89 @@
         function applyHelpTheme() {
             const currentTheme = localStorage.getItem('cs_sync_theme') || 'device';
             const isDark = currentTheme === 'dark' || (currentTheme === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.body.setAttribute('data-theme-dark', isDark ? '1' : '0');
 
-            document.body.style.background = isDark ? '#121212' : 'var(--bg-color, #f4f6f8)';
-            document.body.style.color = isDark ? '#e0e0e0' : '#212529';
+            const softRedBoxBg = isDark ? '#3a151c' : '#fce8ea';
+            const softRedBoxBorder = isDark ? 'rgba(255, 154, 164, 0.36)' : '#e7b4ba';
+            const sectionHeadingColor = isDark ? '#ff9aa4' : '#7b1113';
 
-            document.querySelectorAll('header, main > div:last-child > div').forEach(el => {
-                el.style.background = isDark ? '#1e1e1e' : 'white';
-                el.style.color = isDark ? '#e0e0e0' : '#212529';
-                el.style.borderColor = isDark ? '#333' : 'var(--border-color)';
+            document.body.style.background = isDark
+                ? "linear-gradient(rgba(28, 13, 17, 0.70), rgba(16, 18, 23, 0.80)), url('images/upmindanao.jpg') center / cover fixed"
+                : "linear-gradient(rgba(252, 232, 234, 0.72), rgba(244, 246, 248, 0.80)), url('images/upmindanao.jpg') center / cover fixed";
+            document.body.style.color = isDark ? '#f8fafc' : '#1f2937';
+
+            const topHeader = document.querySelector('header.top-help-header');
+            if (topHeader) {
+                topHeader.style.background = isDark ? '#331319' : '#fce8ea';
+                topHeader.style.borderBottomColor = softRedBoxBorder;
+                topHeader.querySelectorAll('nav a').forEach(a => {
+                    a.style.color = isDark ? '#ffd8dc' : '#5c1b20';
+                });
+            }
+
+            const brandH2 = document.querySelector('header.top-help-header h2');
+            if (brandH2) brandH2.style.color = isDark ? '#ffb3ba' : '#7b1113';
+
+            document.querySelectorAll('.help-card-surface').forEach(card => {
+                card.style.background = isDark ? 'rgba(22, 25, 32, 0.94)' : 'rgba(255, 255, 255, 0.95)';
+                card.style.color = isDark ? '#f8fafc' : '#1f2937';
+                card.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.25)' : '#e9b8be';
+                card.style.boxShadow = isDark ? '0 10px 28px rgba(0, 0, 0, 0.45)' : '0 4px 14px rgba(0, 0, 0, 0.06)';
+            });
+
+            document.querySelectorAll('.help-section-heading').forEach(h => {
+                h.style.color = isDark ? '#ffb3ba' : '#7b1113';
+                h.style.borderBottomColor = isDark ? 'rgba(255, 154, 164, 0.25)' : '#f1d0d4';
+            });
+
+            document.querySelectorAll('.help-faq-item').forEach(item => {
+                item.style.background = isDark ? '#232834' : '#fffafa';
+                item.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.25)' : '#f1d0d4';
+                item.style.color = isDark ? '#f8fafc' : '#1f2937';
+            });
+
+            document.querySelectorAll('.help-muted-text').forEach(txt => {
+                txt.style.color = isDark ? '#ffd8dc' : '#5c1b20';
+            });
+
+            document.querySelectorAll('.help-body-copy').forEach(cp => {
+                cp.style.color = isDark ? '#f8fafc' : '#1f2937';
+            });
+
+            document.querySelectorAll('.help-link-maroon').forEach(lnk => {
+                lnk.style.color = isDark ? '#ffb3ba' : '#7b1113';
             });
 
             document.querySelectorAll('.mobile-only-header, .mobile-bottom-nav, .mobile-drawer-panel').forEach(el => {
-                el.style.background = isDark ? '#1e1e1e' : '#ffffff';
-                el.style.color = isDark ? '#f1f3f5' : '#111111';
-                el.style.borderColor = isDark ? '#333' : '#e5e7eb';
+                el.style.background = isDark ? '#2b1318' : '#fce8ea';
+                el.style.color = isDark ? '#f9fafb' : '#111111';
+                el.style.borderColor = softRedBoxBorder;
             });
 
             document.querySelectorAll('.mobile-quote-banner').forEach(banner => {
-                banner.style.background = isDark ? '#2a1618' : '#fceeee';
+                banner.style.background = softRedBoxBg;
+                banner.style.borderColor = softRedBoxBorder;
+            });
+
+            document.querySelectorAll('.mobile-quote-highlight').forEach(hi => {
+                hi.style.color = sectionHeadingColor;
+            });
+
+            document.querySelectorAll('.mobile-quote-title').forEach(title => {
+                title.style.color = isDark ? '#f9fafb' : '#1f2328';
+            });
+
+            document.querySelectorAll('.mobile-quote-subtext').forEach(sub => {
+                sub.style.color = isDark ? '#e5e7eb' : '#4b5563';
             });
 
             document.querySelectorAll('h1, .mobile-page-title').forEach(h => {
-                h.style.color = isDark ? '#f1f3f5' : '#212529';
-            });
-
-            document.querySelectorAll('p').forEach(p => {
-                if (p.style.color === 'rgb(51, 51, 51)' || p.style.color === '#333') {
-                    p.style.color = isDark ? '#e0e0e0' : '#333';
-                }
+                h.style.color = isDark ? '#fff1f2' : '#1f2937';
             });
 
             const quoteEl = document.getElementById('headerQuoteText');
             if (quoteEl) {
-                quoteEl.style.color = isDark ? '#b0b3b8' : 'var(--text-muted, #6c757d)';
+                quoteEl.style.color = isDark ? '#f3c6cb' : '#6e1920';
             }
         }
 

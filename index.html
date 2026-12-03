@@ -16,14 +16,14 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(rgba(123, 17, 19, 0.75), rgba(123, 17, 19, 0.75)), url('images/upmindanao.jpg') no-repeat center center fixed;
+            background: linear-gradient(rgba(123, 17, 19, 0.72), rgba(28, 13, 17, 0.78)), url('images/upmindanao.jpg') no-repeat center center fixed;
             background-size: cover;
             padding: 20px;
             box-sizing: border-box;
         }
         .auth-brand-header {
             text-align: center;
-            color: white;
+            color: #ffffff;
             margin-bottom: 24px;
             z-index: 10;
         }
@@ -31,14 +31,16 @@
             margin: 0 0 6px 0;
             font-size: 24px;
             font-weight: 700;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            color: #ffffff;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
         }
         .auth-brand-subtitle {
             margin: 0;
-            font-size: 12px;
-            opacity: 0.9;
+            font-size: 12.5px;
+            color: #ffe8ea;
             max-width: 480px;
-            line-height: 1.4;
+            line-height: 1.45;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
         }
         .auth-quote-pill {
             display: inline-flex;
@@ -47,36 +49,48 @@
             margin-top: 10px;
             padding: 6px 14px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: #fff;
+            background: rgba(252, 232, 234, 0.18);
+            border: 1px solid rgba(255, 216, 220, 0.42);
+            color: #fff1f2;
             font-size: 12px;
             font-style: italic;
             cursor: pointer;
             user-select: none;
-            backdrop-filter: blur(4px);
+            backdrop-filter: blur(6px);
             transition: background 0.2s ease, transform 0.2s ease;
             max-width: 100%;
             box-sizing: border-box;
         }
         .auth-quote-pill:hover {
-            background: rgba(255, 255, 255, 0.22);
+            background: rgba(252, 232, 234, 0.28);
         }
         .login-card {
-            background: white;
+            background: rgba(255, 250, 250, 0.96);
             padding: 32px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            border: 1px solid #e7b4ba;
             width: 100%;
             max-width: 420px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.28);
             z-index: 10;
             box-sizing: border-box;
+            color: #1f2937;
         }
         .login-card input,
         .login-card select,
         .login-card textarea {
             box-sizing: border-box;
+            color: #1f2937;
+            background: #ffffff;
+            border: 1px solid #e7b4ba;
+        }
+        .auth-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #5c1b20;
+            display: block;
+            margin-bottom: 6px;
+            letter-spacing: 0.03em;
         }
         @media (max-width: 768px) {
             body.dashboard-body.auth-page-body {
@@ -112,8 +126,8 @@
     <!-- Top Branding Header matching the wireframe -->
     <div class="auth-brand-header">
         <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 6px;">
-            <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 34px; height: 34px; object-fit: cover; border-radius: 8px; border: 1.5px solid rgba(255, 255, 255, 0.85);">
-            <h2 style="margin: 0; font-size: 22px; font-weight: bold; letter-spacing: 0.5px;">CS-Sync</h2>
+            <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 34px; height: 34px; object-fit: cover; border-radius: 8px; border: 1.5px solid #ffd8dc; box-shadow: 0 2px 6px rgba(0,0,0,0.25);">
+            <h2 style="margin: 0; font-size: 22px; font-weight: bold; letter-spacing: 0.5px; color: #ffffff;">CS-Sync</h2>
         </div>
         <h1 class="auth-brand-title">Synchronize availability. Coordinate efficiently.</h1>
         <p class="auth-brand-subtitle">Centralized consultation tracker for the Department of Computer Science, University of the Philippines - Mindanao.</p>
@@ -126,8 +140,8 @@
     <div class="login-card">
 
         <div style="text-align: center; margin-bottom: 20px;">
-            <h1 id="formTitle" style="color: var(--up-maroon, #7b1113); font-size: 20px; font-weight: bold; margin-bottom: 4px;">Welcome to CS-Sync</h1>
-            <p id="formSubtitle" style="font-size: 12px; color: var(--text-muted, #6c757d);">Sign in with your university account.</p>
+            <h1 id="formTitle" class="auth-heading-maroon" style="color: var(--up-maroon, #7b1113); font-size: 20px; font-weight: bold; margin: 0 0 4px 0;">Welcome to CS-Sync</h1>
+            <p id="formSubtitle" class="auth-muted-text" style="font-size: 12px; color: #5c1b20; margin: 0;">Sign in with your university account.</p>
         </div>
 
         <!-- Main Login / Sign Up Form -->
@@ -135,28 +149,28 @@
 
             <!-- Full Name (Sign Up Only) -->
             <div id="nameFieldContainer" style="margin-bottom: 16px; display: none;">
-                <label for="fullNameInput" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">FULL NAME</label>
-                <input type="text" id="fullNameInput" placeholder="Juan Dela Cruz or Prof. Juan Dela Cruz" style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                <label for="fullNameInput" class="auth-label">FULL NAME</label>
+                <input type="text" id="fullNameInput" placeholder="Juan Dela Cruz or Prof. Juan Dela Cruz" style="width: 100%; padding: 10px 12px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white;">
             </div>
 
             <!-- UP Mail Address -->
             <div style="margin-bottom: 16px;">
-                <label for="upMailInput" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">UP MAIL ADDRESS</label>
-                <input type="email" id="upMailInput" placeholder="username@up.edu.ph" required style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                <label for="upMailInput" class="auth-label">UP MAIL ADDRESS</label>
+                <input type="email" id="upMailInput" placeholder="username@up.edu.ph" required style="width: 100%; padding: 10px 12px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white;">
                 <small id="domainError" style="color: #dc3545; font-size: 11px; display: none; margin-top: 4px; font-weight: 500;"></small>
             </div>
 
             <!-- Password -->
             <div style="margin-bottom: 16px;">
-                <label for="passwordInput" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">PASSWORD</label>
-                <input type="password" id="passwordInput" placeholder="••••••••" required style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                <label for="passwordInput" class="auth-label">PASSWORD</label>
+                <input type="password" id="passwordInput" placeholder="••••••••" required style="width: 100%; padding: 10px 12px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white;">
             </div>
 
             <!-- Sign Up Only Fields -->
             <div id="signupSecurityFields" style="display: none;">
                 <div style="margin-bottom: 16px;">
-                    <label for="securityQuestion" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">SECURITY QUESTION</label>
-                    <select id="securityQuestion" style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                    <label for="securityQuestion" class="auth-label">SECURITY QUESTION</label>
+                    <select id="securityQuestion" style="width: 100%; padding: 10px 12px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white;">
                         <option value="pet">What was the name of your first pet?</option>
                         <option value="highschool">What high school did you graduate from?</option>
                         <option value="course">What is your favorite computer science course?</option>
@@ -164,21 +178,21 @@
                 </div>
 
                 <div style="margin-bottom: 16px;">
-                    <label for="securityAnswer" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">SECURITY ANSWER</label>
-                    <input type="text" id="securityAnswer" placeholder="Enter your answer" style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                    <label for="securityAnswer" class="auth-label">SECURITY ANSWER</label>
+                    <input type="text" id="securityAnswer" placeholder="Enter your answer" style="width: 100%; padding: 10px 12px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white;">
                 </div>
 
                 <div style="margin-bottom: 16px;">
-                    <label for="accountRoleSelect" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">ACCOUNT TYPE</label>
-                    <select id="accountRoleSelect" style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                    <label for="accountRoleSelect" class="auth-label">ACCOUNT TYPE</label>
+                    <select id="accountRoleSelect" style="width: 100%; padding: 10px 12px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white;">
                         <option value="student" selected>Student</option>
                         <option value="faculty">Professor / Faculty</option>
                     </select>
                 </div>
 
                 <div id="batchYearContainer" style="margin-bottom: 20px;">
-                    <label for="batchYear" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">BATCH YEAR</label>
-                    <select id="batchYear" style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                    <label for="batchYear" class="auth-label">BATCH YEAR</label>
+                    <select id="batchYear" style="width: 100%; padding: 10px 12px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white;">
                         <option value="2026 (Freshie)" selected>2026 (Freshie)</option>
                         <option value="2025 (Sophomore)">2025 (Sophomore)</option>
                         <option value="2024 (Junior)">2024 (Junior)</option>
@@ -196,29 +210,29 @@
         <!-- Forgot Password Form -->
         <form id="forgotForm" style="display: none;">
             <div style="margin-bottom: 16px;">
-                <label for="recoveryEmail" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">ENTER YOUR UP MAIL</label>
-                <input type="email" id="recoveryEmail" placeholder="username@up.edu.ph" required style="width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                <label for="recoveryEmail" class="auth-label">ENTER YOUR UP MAIL</label>
+                <input type="email" id="recoveryEmail" placeholder="username@up.edu.ph" required style="width: 100%; padding: 10px 12px; border: 1px solid #e7b4ba; border-radius: 6px; font-size: 13px; background: white;">
                 <small id="resetError" style="color: #dc3545; font-size: 11px; display: none; margin-top: 4px; font-weight: 500;"></small>
             </div>
 
             <button type="submit" id="resetBtn" style="width: 100%; padding: 12px; background: var(--up-maroon, #7b1113); color: white; border: none; border-radius: 6px; font-weight: 600; font-size: 14px; cursor: pointer;">
                 Send Password Reset Link
             </button>
-            <button type="button" id="backToLoginBtn" style="width: 100%; padding: 8px; background: none; border: none; color: var(--text-muted); font-size: 12px; cursor: pointer; margin-top: 8px;">← Back to Sign In</button>
+            <button type="button" id="backToLoginBtn" class="auth-muted-text" style="width: 100%; padding: 8px; background: none; border: none; color: #5c1b20; font-size: 12px; cursor: pointer; margin-top: 8px;">← Back to Sign In</button>
         </form>
 
         <!-- Navigation Links -->
         <div style="text-align: center; margin-top: 16px;">
             <p id="forgotPasswordContainer" style="font-size: 12px; margin-bottom: 8px;">
-                <a href="#" id="forgotPasswordLink" style="color: var(--text-muted); text-decoration: none;">Forgot password?</a>
+                <a href="#" id="forgotPasswordLink" class="auth-muted-text" style="color: #5c1b20; text-decoration: none;">Forgot password?</a>
             </p>
-            <p id="toggleText" style="font-size: 12px; color: var(--text-muted);">
-                Don't have an account? <a href="#" id="toggleModeBtn" style="color: var(--up-maroon); font-weight: bold; text-decoration: none;">Create Account</a>
+            <p id="toggleText" class="auth-muted-text" style="font-size: 12px; color: #5c1b20; margin: 0;">
+                Don't have an account? <a href="#" id="toggleModeBtn" class="auth-link-maroon" style="color: var(--up-maroon, #7b1113); font-weight: bold; text-decoration: none;">Create Account</a>
             </p>
         </div>
 
-        <div style="text-align: center; margin-top: 12px; border-top: 1px solid var(--border-color); padding-top: 10px;">
-            <small style="font-size: 11px; color: var(--text-muted);">Only @up.edu.ph accounts are accepted</small>
+        <div id="authFooterNote" style="text-align: center; margin-top: 14px; border-top: 1px solid #f1d0d4; padding-top: 10px;">
+            <small class="auth-muted-text" style="font-size: 11px; color: #5c1b20;">Only @up.edu.ph accounts are accepted</small>
         </div>
     </div>
 
@@ -338,8 +352,10 @@
 
         function setAuthMode(mode) {
             currentMode = mode;
+            const isDark = document.body.getAttribute('data-theme-dark') === '1';
+            const linkColor = isDark ? '#ffb3ba' : '#7b1113';
             domainError.style.display = 'none';
-            upMailInput.style.borderColor = 'var(--border-color)';
+            upMailInput.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.36)' : '#e7b4ba';
 
             if (mode === 'signup') {
                 userManuallyChoseRole = false;
@@ -349,7 +365,7 @@
                 nameFieldContainer.style.display = 'block';
                 signupSecurityFields.style.display = 'block';
                 forgotPasswordContainer.style.display = 'none';
-                toggleText.innerHTML = 'Already have an account? <a href="#" id="toggleModeBtn" style="color: var(--up-maroon); font-weight: bold; text-decoration: none;">Sign In</a>';
+                toggleText.innerHTML = `Already have an account? <a href="#" id="toggleModeBtn" class="auth-link-maroon" style="color: ${linkColor}; font-weight: bold; text-decoration: none;">Sign In</a>`;
                 syncAccountRoleFromInputs();
             } else {
                 formTitle.textContent = "Welcome to CS-Sync";
@@ -358,7 +374,7 @@
                 nameFieldContainer.style.display = 'none';
                 signupSecurityFields.style.display = 'none';
                 forgotPasswordContainer.style.display = 'block';
-                toggleText.innerHTML = 'Don\'t have an account? <a href="#" id="toggleModeBtn" style="color: var(--up-maroon); font-weight: bold; text-decoration: none;">Create Account</a>';
+                toggleText.innerHTML = `Don't have an account? <a href="#" id="toggleModeBtn" class="auth-link-maroon" style="color: ${linkColor}; font-weight: bold; text-decoration: none;">Create Account</a>`;
                 updateBatchVisibility();
             }
         }
@@ -401,7 +417,7 @@
                 return;
             }
             domainError.style.display = 'none';
-            upMailInput.style.borderColor = 'var(--border-color)';
+            upMailInput.style.borderColor = '#e7b4ba';
 
             try {
                 if (currentMode === 'signup') {
@@ -438,7 +454,7 @@
                     localStorage.setItem('cs_sync_batch', batchValue);
                     localStorage.setItem('cs_sync_dept', AUTOMATIC_DEPT);
 
-                    domainError.style.color = '#28a745';
+                    domainError.style.color = '#198754';
                     domainError.textContent = `Account created (${selectedRole === 'faculty' ? 'Professor / Faculty' : 'Student'})! Please sign in.`;
                     domainError.style.display = 'block';
 
@@ -508,10 +524,10 @@
 
             try {
                 await sendPasswordResetEmail(auth, emailVal);
-                resetError.style.color = '#28a745';
+                resetError.style.color = '#198754';
                 resetError.textContent = "Password reset link sent! Check your UP Mail inbox.";
                 resetError.style.display = 'block';
-                recoveryEmail.style.borderColor = 'var(--border-color)';
+                recoveryEmail.style.borderColor = '#e7b4ba';
             } catch (error) {
                 let errMsg = "Failed to send reset email. Account may not exist.";
                 if (error.code === 'auth/user-not-found') {
@@ -523,6 +539,58 @@
                 recoveryEmail.style.borderColor = '#dc3545';
             }
         });
+    </script>
+
+    <!-- Global Theme Script -->
+    <script>
+        function applyAuthTheme() {
+            const currentTheme = localStorage.getItem('cs_sync_theme') || 'device';
+            const isDark = currentTheme === 'dark' || (currentTheme === 'device' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.body.setAttribute('data-theme-dark', isDark ? '1' : '0');
+
+            document.body.style.background = isDark
+                ? "linear-gradient(rgba(58, 12, 16, 0.82), rgba(16, 18, 23, 0.88)), url('images/upmindanao.jpg') no-repeat center center fixed"
+                : "linear-gradient(rgba(123, 17, 19, 0.72), rgba(28, 13, 17, 0.78)), url('images/upmindanao.jpg') no-repeat center center fixed";
+            document.body.style.backgroundSize = 'cover';
+
+            const card = document.querySelector('.login-card');
+            if (card) {
+                card.style.background = isDark ? 'rgba(22, 25, 32, 0.95)' : 'rgba(255, 250, 250, 0.96)';
+                card.style.color = isDark ? '#f8fafc' : '#1f2937';
+                card.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.28)' : '#e7b4ba';
+                card.style.boxShadow = isDark ? '0 12px 34px rgba(0, 0, 0, 0.55)' : '0 10px 32px rgba(0, 0, 0, 0.28)';
+            }
+
+            document.querySelectorAll('.auth-heading-maroon').forEach(el => {
+                el.style.color = isDark ? '#ffb3ba' : '#7b1113';
+            });
+
+            document.querySelectorAll('.auth-label').forEach(lbl => {
+                lbl.style.color = isDark ? '#ffd8dc' : '#5c1b20';
+            });
+
+            document.querySelectorAll('.auth-muted-text').forEach(txt => {
+                txt.style.color = isDark ? '#e5e7eb' : '#5c1b20';
+            });
+
+            document.querySelectorAll('.auth-link-maroon').forEach(lnk => {
+                lnk.style.color = isDark ? '#ffb3ba' : '#7b1113';
+            });
+
+            const footerNote = document.getElementById('authFooterNote');
+            if (footerNote) {
+                footerNote.style.borderTopColor = isDark ? 'rgba(255, 154, 164, 0.25)' : '#f1d0d4';
+            }
+
+            document.querySelectorAll('.login-card input, .login-card select, .login-card textarea').forEach(inp => {
+                inp.style.background = isDark ? '#232834' : '#ffffff';
+                inp.style.color = isDark ? '#f8fafc' : '#1f2937';
+                inp.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.36)' : '#e7b4ba';
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', applyAuthTheme);
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyAuthTheme);
     </script>
 </body>
 </html>

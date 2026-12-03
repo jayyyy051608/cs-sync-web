@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Settings | CS-Sync UP Mindanao</title>
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="images/logo.jpg">
     <script type="module" src="auth-guard.js"></script>
     <link rel="stylesheet" href="styles/variables.css">
     <link rel="stylesheet" href="styles/main.css">
@@ -18,7 +20,7 @@
         .header-quote-text {
             font-size: 12px;
             font-style: italic;
-            color: var(--text-muted, #6c757d);
+            color: #6e1920;
             max-width: 300px;
             white-space: nowrap;
             overflow: hidden;
@@ -28,6 +30,161 @@
         }
         .header-quote-text:hover {
             color: var(--up-maroon, #7b1113);
+        }
+        .settings-section-heading {
+            margin: 0 0 12px 0;
+            font-size: 15px;
+            color: #7b1113;
+            border-bottom: 1px solid #f1d0d4;
+            padding-bottom: 8px;
+        }
+        .settings-field-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #4b5563;
+            display: block;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .settings-control {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border: 1px solid #d8c2c6;
+            border-radius: 8px;
+            font-size: 13px;
+            font-family: inherit;
+            background: #ffffff;
+            color: #1f2937;
+        }
+        .settings-check-box {
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #fce8ea;
+            border: 1px solid #e7b4ba;
+            color: #5c1b20;
+        }
+
+        /* Searchable Web Language Picker */
+        .lang-picker-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .lang-current-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            background: #fce8ea;
+            border: 1px solid #e7b4ba;
+            color: #7b1113;
+        }
+        .lang-search-wrap {
+            position: relative;
+            margin-bottom: 10px;
+        }
+        .lang-search-icon {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 12px;
+            color: #6b7280;
+            pointer-events: none;
+        }
+        .lang-search-input {
+            padding-left: 34px !important;
+            padding-right: 34px !important;
+        }
+        .lang-clear-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 16px;
+            line-height: 1;
+            cursor: pointer;
+            color: #6b7280;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+        .lang-clear-btn:hover {
+            background: rgba(123, 17, 19, 0.08);
+            color: #7b1113;
+        }
+        .lang-choices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+            gap: 8px;
+            max-height: 224px;
+            overflow-y: auto;
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid #e5d1d5;
+            background: #fdf9fa;
+        }
+        .lang-choice-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            padding: 9px 11px;
+            border-radius: 8px;
+            border: 1px solid #e2d4d7;
+            background: #ffffff;
+            color: #1f2937;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+        }
+        .lang-choice-btn:hover {
+            border-color: #7b1113;
+            background: #fff5f6;
+        }
+        .lang-choice-btn.selected {
+            background: #7b1113;
+            border-color: #7b1113;
+            color: #ffffff;
+        }
+        .lang-choice-top {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .lang-choice-name {
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+        .lang-choice-tag {
+            font-size: 9.5px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 4px;
+            background: rgba(123, 17, 19, 0.1);
+            color: #7b1113;
+            white-space: nowrap;
+        }
+        .lang-choice-btn.selected .lang-choice-tag {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+        }
+        .lang-choice-native {
+            font-size: 11px;
+            opacity: 0.82;
+            margin-top: 2px;
         }
 
         /* Mobile layout refinements aligned to mobile reference screens */
@@ -49,8 +206,8 @@
                 margin: 12px 14px 0 14px;
                 padding: 16px;
                 border-radius: 14px;
-                background: #f7dddd;
-                border: 1px solid #ecc6c6;
+                background: #fce8ea;
+                border: 1px solid #e7b4ba;
             }
             .mobile-quote-title {
                 margin: 0 0 6px 0;
@@ -72,7 +229,10 @@
                 padding: 18px !important;
                 border-radius: 14px !important;
                 gap: 20px !important;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+            }
+            .lang-choices-grid {
+                grid-template-columns: 1fr 1fr;
+                max-height: 200px;
             }
             .settings-actions {
                 flex-direction: column-reverse !important;
@@ -89,7 +249,7 @@
         }
     </style>
 </head>
-<body class="dashboard-body" style="background: var(--bg-color, #f4f6f8); margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+<body class="dashboard-body" style="background: linear-gradient(rgba(252, 232, 234, 0.72), rgba(244, 246, 248, 0.80)), url('images/upmindanao.jpg') center / cover fixed; margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
 
     <!-- Mobile Sticky Top Bar (<= 768px) -->
     <div class="mobile-only-header">
@@ -110,7 +270,7 @@
     <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop">
         <div class="mobile-drawer-panel" onclick="event.stopPropagation()">
             <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb;">
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid #e7b4ba;">
                     <div style="display: flex; align-items: center; gap: 10px;">
                         <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 28px; height: 28px; border-radius: 6px; object-fit: cover;">
                         <strong style="color: var(--up-maroon, #7b1113); font-size: 16px;">CS-Sync</strong>
@@ -123,19 +283,19 @@
                     <a href="faculty.html"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
                     <a href="calendar.html"><i class="fa-regular fa-calendar"></i> Calendar</a>
                     <a href="professor.html"><i class="fa-solid fa-chalkboard-user"></i> Portal</a>
-                    <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 6px 0;">
+                    <hr style="border: none; border-top: 1px solid #e7b4ba; margin: 6px 0;">
                     <a href="profile.html"><i class="fa-regular fa-user"></i> My Profile</a>
                     <a href="settings.html" class="active"><i class="fa-solid fa-gear"></i> Settings</a>
                     <a href="help.html"><i class="fa-regular fa-circle-question"></i> Help &amp; Support</a>
                 </div>
             </div>
-            <button type="button" id="mobileDrawerLogoutBtn" style="width: 100%; padding: 10px; background: #fff5f5; color: #dc3545; border: 1px solid #f1aeb5; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <button type="button" id="mobileDrawerLogoutBtn" style="width: 100%; padding: 10px; background: #fff5f5; color: #c92a2a; border: 1px solid #f1aeb5; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
                 <i class="fa-solid fa-right-from-bracket"></i> Log Out
             </button>
         </div>
     </div>
 
-    <!-- Mobile Soft Coral/Blush Quote Banner (<= 768px) -->
+    <!-- Mobile Soft Rose Quote Banner (<= 768px) -->
     <section id="mobileQuoteBanner" class="mobile-quote-banner" title="Tap for another quote">
         <p class="mobile-quote-title">
             Make time for <span id="mobileQuoteHighlight" class="mobile-quote-highlight">good questions.</span>
@@ -146,17 +306,17 @@
     </section>
 
     <!-- Desktop Top Navigation Bar -->
-    <header class="top-desktop-header" style="background: white; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
+    <header class="top-desktop-header" style="background: #fce8ea; border-bottom: 1px solid #e7b4ba; display: flex; justify-content: space-between; align-items: center; padding: 12px 32px; position: sticky; top: 0; z-index: 1000;">
         <div style="display: flex; align-items: center; gap: 32px;">
             <a href="dashboard.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
                 <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 30px; height: 30px; object-fit: cover; border-radius: 6px;">
-                <h2 style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
+                <h2 class="brand-title" style="color: var(--up-maroon, #7b1113); margin: 0; font-size: 20px; font-weight: bold;">CS-Sync</h2>
             </a>
             <nav style="display: flex; gap: 24px;">
-                <a href="dashboard.html" style="color: var(--text-muted, #6c757d); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
-                <a href="overlap.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
-                <a href="faculty.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
-                <a href="calendar.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; display: flex; align-items: center; gap: 6px;"><i class="fa-regular fa-calendar"></i> Calendar</a>
+                <a href="dashboard.html" style="color: #5c1b20; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="overlap.html" style="color: #5c1b20; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-users"></i> Overlap</a>
+                <a href="faculty.html" style="color: #5c1b20; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-graduation-cap"></i> Faculty</a>
+                <a href="calendar.html" style="color: #5c1b20; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px;"><i class="fa-regular fa-calendar"></i> Calendar</a>
             </nav>
         </div>
 
@@ -166,23 +326,23 @@
                 <span id="headerQuoteText" class="header-quote-text" title="Click for another quote"></span>
 
                 <div style="position: relative;">
-                    <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; position: relative; display: none; align-items: center; justify-content: center;">
+                    <button id="notifBtn" type="button" style="background: none; border: none; font-size: 18px; color: #7b1113; cursor: pointer; position: relative; display: none; align-items: center; justify-content: center;">
                         <i class="fa-regular fa-bell"></i>
-                        <span id="notifBadge" style="position: absolute; top: -4px; right: -4px; background: #dc3545; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
+                        <span id="notifBadge" style="position: absolute; top: -4px; right: -4px; background: #c92a2a; color: white; font-size: 9px; width: 14px; height: 14px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold;">0</span>
                     </button>
 
-                    <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 300px; background: white; border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 14px;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">
-                            <h4 style="margin: 0; font-size: 13px; color: var(--up-maroon);">Notifications</h4>
-                            <a href="dashboard.html" style="font-size: 11px; color: var(--up-maroon); text-decoration: none; font-weight: 600;">Open Dashboard</a>
+                    <div id="notifDropdown" style="display: none; position: absolute; right: 0; top: 36px; width: 300px; background: #fffafa; border: 1px solid #e7b4ba; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); z-index: 1100; padding: 14px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #f1d0d4; padding-bottom: 6px;">
+                            <h4 style="margin: 0; font-size: 13px; color: #7b1113;">Notifications</h4>
+                            <a href="dashboard.html" style="font-size: 11px; color: #7b1113; text-decoration: none; font-weight: 600;">Open Dashboard</a>
                         </div>
                         <div id="notifListBody" style="max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;"></div>
                     </div>
                 </div>
             </div>
 
-            <a href="dashboard.html" style="font-size: 13px; color: var(--up-maroon); text-decoration: none; font-weight: 600;"><i class="fa-solid fa-arrow-left" style="margin-right: 4px;"></i> Back to Dashboard</a>
-            <button type="button" id="logoutBtn" style="padding: 6px 12px; background: #fff5f5; color: #dc3545; border: 1px solid #f1aeb5; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+            <a href="dashboard.html" style="font-size: 13px; color: #7b1113; text-decoration: none; font-weight: 600; padding: 6px 10px; border-radius: 6px; background: rgba(255,255,255,0.65); border: 1px solid #e7b4ba;"><i class="fa-solid fa-arrow-left" style="margin-right: 4px;"></i> Back to Dashboard</a>
+            <button type="button" id="logoutBtn" style="padding: 6px 12px; background: #fff5f5; color: #c92a2a; border: 1px solid #f1aeb5; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
                 <i class="fa-solid fa-right-from-bracket"></i> Log Out
             </button>
         </div>
@@ -191,17 +351,43 @@
     <!-- Main Settings Content -->
     <main class="settings-main" style="max-width: 800px; margin: 32px auto; padding: 0 20px;">
         <div class="settings-page-header" style="margin-bottom: 20px;">
-            <h1 id="settingsPageTitle" style="margin: 0; font-size: 24px; color: #212529;">Settings</h1>
-            <p style="margin: 4px 0 0 0; font-size: 13px; color: var(--text-muted);">Manage your application preferences, appearance, and security credentials.</p>
+            <h1 id="settingsPageTitle" style="margin: 0; font-size: 24px; color: #1f2937;">Settings</h1>
+            <p id="settingsPageSubtitle" style="margin: 4px 0 0 0; font-size: 13px; color: #4b5563;">Manage your application preferences, language, appearance, and security credentials.</p>
         </div>
 
-        <div id="settingsCard" style="background: white; padding: 32px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: 0 2px 10px rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 24px;">
+        <div id="settingsCard" style="background: rgba(255, 255, 255, 0.95); padding: 32px; border-radius: 12px; border: 1px solid #e9b8be; box-shadow: 0 4px 14px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 24px;">
+
+            <!-- Web Language Choices + Live Search -->
+            <div>
+                <h3 class="settings-section-heading"><i class="fa-solid fa-language" style="margin-right: 8px;"></i>Web Language</h3>
+                <div class="lang-picker-toolbar">
+                    <label for="langSearchInput" class="settings-field-label" style="margin: 0;">Choose or Search Language</label>
+                    <span id="selectedLangPill" class="lang-current-pill">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="selectedLangLabel">English (en)</span>
+                    </span>
+                </div>
+
+                <div class="lang-search-wrap">
+                    <i class="fa-solid fa-magnifying-glass lang-search-icon" aria-hidden="true"></i>
+                    <input
+                        type="text"
+                        id="langSearchInput"
+                        class="settings-control lang-search-input"
+                        placeholder="Search language (Vietnamese, English, Filipino, Japanese)..."
+                        autocomplete="off"
+                    >
+                    <button type="button" id="clearLangSearchBtn" class="lang-clear-btn" title="Clear search" aria-label="Clear language search" style="display: none;">&times;</button>
+                </div>
+
+                <div id="langChoicesGrid" class="lang-choices-grid" role="listbox" aria-label="Available web languages"></div>
+            </div>
 
             <!-- Appearance / Theme Section -->
             <div>
-                <h3 style="margin: 0 0 12px 0; font-size: 15px; color: #212529; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;"><i class="fa-solid fa-palette" style="color: var(--up-maroon, #7b1113); margin-right: 8px;"></i>Appearance &amp; Theme</h3>
-                <label for="themeSelect" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">THEME PREFERENCE</label>
-                <select id="themeSelect" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                <h3 class="settings-section-heading"><i class="fa-solid fa-palette" style="margin-right: 8px;"></i>Appearance &amp; Theme</h3>
+                <label for="themeSelect" class="settings-field-label">Theme Preference</label>
+                <select id="themeSelect" class="settings-control">
                     <option value="light">Light Mode</option>
                     <option value="dark">Dark Mode</option>
                     <option value="device" selected>Match Device Settings (Auto)</option>
@@ -210,41 +396,43 @@
 
             <!-- Change Password Section -->
             <div>
-                <h3 style="margin: 0 0 12px 0; font-size: 15px; color: #212529; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;"><i class="fa-solid fa-shield-halved" style="color: var(--up-maroon, #7b1113); margin-right: 8px;"></i>Security &amp; Password</h3>
+                <h3 class="settings-section-heading"><i class="fa-solid fa-shield-halved" style="margin-right: 8px;"></i>Security &amp; Password</h3>
                 <form id="passwordForm" style="display: flex; flex-direction: column; gap: 14px;">
                     <div>
-                        <label for="currentPassword" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">CURRENT PASSWORD</label>
-                        <input type="password" id="currentPassword" placeholder="••••••••" autocomplete="current-password" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px;">
+                        <label for="currentPassword" class="settings-field-label">Current Password</label>
+                        <input type="password" id="currentPassword" class="settings-control" placeholder="••••••••" autocomplete="current-password">
                     </div>
                     <div>
-                        <label for="newPassword" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">NEW PASSWORD</label>
-                        <input type="password" id="newPassword" placeholder="••••••••" autocomplete="new-password" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px;">
+                        <label for="newPassword" class="settings-field-label">New Password</label>
+                        <input type="password" id="newPassword" class="settings-control" placeholder="••••••••" autocomplete="new-password">
                     </div>
                     <div>
-                        <label for="confirmPassword" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">CONFIRM NEW PASSWORD</label>
-                        <input type="password" id="confirmPassword" placeholder="••••••••" autocomplete="new-password" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px;">
+                        <label for="confirmPassword" class="settings-field-label">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" class="settings-control" placeholder="••••••••" autocomplete="new-password">
                     </div>
                 </form>
             </div>
 
             <!-- Notifications Section -->
             <div>
-                <h3 style="margin: 0 0 12px 0; font-size: 15px; color: #212529; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;"><i class="fa-regular fa-bell" style="color: var(--up-maroon, #7b1113); margin-right: 8px;"></i>Notifications</h3>
-                <div style="display: flex; flex-direction: column; gap: 12px; font-size: 13px; color: #333;">
-                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                        <input type="checkbox" id="notifEmail" checked style="width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--up-maroon, #7b1113);"> Email alerts for accepted or declined consultations
+                <h3 class="settings-section-heading"><i class="fa-regular fa-bell" style="margin-right: 8px;"></i>Notifications</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                    <label class="settings-check-box" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="notifEmail" checked style="width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--up-maroon, #7b1113);">
+                        <span>Email alerts for accepted or declined consultations</span>
                     </label>
-                    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
-                        <input type="checkbox" id="notifPush" checked style="width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--up-maroon, #7b1113);"> Push notifications for group overlap invites
+                    <label class="settings-check-box" style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="notifPush" checked style="width: 16px; height: 16px; flex-shrink: 0; accent-color: var(--up-maroon, #7b1113);">
+                        <span>Push notifications for group overlap invites</span>
                     </label>
                 </div>
             </div>
 
             <!-- Privacy & Visibility Section -->
             <div>
-                <h3 style="margin: 0 0 12px 0; font-size: 15px; color: #212529; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;"><i class="fa-solid fa-eye" style="color: var(--up-maroon, #7b1113); margin-right: 8px;"></i>Schedule Privacy</h3>
-                <label for="privacySelect" style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">WHO CAN VIEW YOUR "OPEN WINDOWS"</label>
-                <select id="privacySelect" style="width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; background: white;">
+                <h3 class="settings-section-heading"><i class="fa-solid fa-eye" style="margin-right: 8px;"></i>Schedule Privacy</h3>
+                <label for="privacySelect" class="settings-field-label">Who Can View Your "Open Windows"</label>
+                <select id="privacySelect" class="settings-control">
                     <option value="everyone">Everyone in Class / Group Overlaps</option>
                     <option value="faculty">Faculty Members Only</option>
                     <option value="private">Only Me</option>
@@ -252,12 +440,12 @@
             </div>
 
             <!-- Status Feedback -->
-            <p id="settingsStatus" style="display: none; margin: 0; padding: 10px 12px; border-radius: 6px; font-size: 12px; font-weight: 600;"></p>
+            <p id="settingsStatus" style="display: none; margin: 0; padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;"></p>
 
             <!-- Action Buttons -->
-            <div class="settings-actions" style="display: flex; justify-content: flex-end; gap: 12px; border-top: 1px solid var(--border-color); padding-top: 20px;">
-                <button type="button" id="cancelSettingsBtn" style="padding: 10px 16px; background: none; border: 1px solid var(--border-color); border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;">Cancel</button>
-                <button type="button" id="saveSettingsBtn" style="padding: 10px 18px; background: var(--up-maroon, #7b1113); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px;">Save Preferences</button>
+            <div class="settings-actions" style="display: flex; justify-content: flex-end; gap: 12px; border-top: 1px solid #f1d0d4; padding-top: 20px;">
+                <button type="button" id="cancelSettingsBtn" style="padding: 10px 16px; background: #fce8ea; color: #7b1113; border: 1px solid #e7b4ba; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;">Cancel</button>
+                <button type="button" id="saveSettingsBtn" style="padding: 10px 18px; background: var(--up-maroon, #7b1113); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px;">Save Preferences</button>
             </div>
 
         </div>
@@ -303,7 +491,376 @@
         const db = getFirestore(app);
         const auth = getAuth(app);
 
-        // Rotating header & mobile banner quote state (switches back to notification bell when notifications exist)
+        const WEB_LANGUAGES = [
+            { code: "en", name: "English", native: "English" },
+            { code: "vi", name: "Vietnamese", native: "Tiếng Việt" },
+            { code: "fil", name: "Filipino", native: "Wikang Filipino" },
+            { code: "ceb", name: "Cebuano", native: "Binisaya" },
+            { code: "es", name: "Spanish", native: "Español" },
+            { code: "ja", name: "Japanese", native: "日本語" },
+            { code: "ko", name: "Korean", native: "한국어" },
+            { code: "zh-CN", name: "Chinese (Simplified)", native: "简体中文" },
+            { code: "fr", name: "French", native: "Français" },
+            { code: "de", name: "German", native: "Deutsch" }
+        ];
+
+        const UI_TRANSLATIONS = {
+            en: {
+                pageTitle: "Settings",
+                pageSubtitle: "Manage your application preferences, language, appearance, and security credentials.",
+                langSection: "Web Language",
+                langLabel: "Choose or Search Language",
+                langSearchPlaceholder: "Search language (Vietnamese, English, Filipino, Japanese)...",
+                themeSection: "Appearance & Theme",
+                themeLabel: "Theme Preference",
+                securitySection: "Security & Password",
+                notifSection: "Notifications",
+                notifEmail: "Email alerts for accepted or declined consultations",
+                notifPush: "Push notifications for group overlap invites",
+                privacySection: "Schedule Privacy",
+                privacyLabel: 'Who Can View Your "Open Windows"',
+                cancelBtn: "Cancel",
+                saveBtn: "Save Preferences",
+                savedMsg: "Preferences saved! Redirecting to dashboard...",
+                savedAndPassMsg: "Preferences and password updated! Redirecting to dashboard..."
+            },
+            vi: {
+                pageTitle: "Cài đặt",
+                pageSubtitle: "Quản lý tùy chọn ứng dụng, ngôn ngữ, giao diện và thông tin bảo mật của bạn.",
+                langSection: "Ngôn ngữ trang web",
+                langLabel: "Chọn hoặc tìm kiếm ngôn ngữ",
+                langSearchPlaceholder: "Tìm ngôn ngữ (Vietnamese, English, Filipino, Japanese)...",
+                themeSection: "Giao diện & Chủ đề",
+                themeLabel: "Tùy chọn chủ đề",
+                securitySection: "Bảo mật & Mật khẩu",
+                notifSection: "Thông báo",
+                notifEmail: "Thông báo qua email khi lịch tư vấn được chấp nhận hoặc từ chối",
+                notifPush: "Thông báo đẩy cho lời mời trùng lịch nhóm",
+                privacySection: "Quyền riêng tư lịch trình",
+                privacyLabel: 'Ai có thể xem "Khung giờ trống" của bạn',
+                cancelBtn: "Hủy",
+                saveBtn: "Lưu tùy chọn",
+                savedMsg: "Đã lưu tùy chọn! Đang chuyển về bảng điều khiển...",
+                savedAndPassMsg: "Đã lưu tùy chọn và cập nhật mật khẩu! Đang chuyển về bảng điều khiển..."
+            },
+            fil: {
+                pageTitle: "Mga Setting",
+                pageSubtitle: "Pamahalaan ang iyong mga kagustuhan sa app, wika, hitsura, at seguridad.",
+                langSection: "Wika ng Web",
+                langLabel: "Pumili o Maghanap ng Wika",
+                langSearchPlaceholder: "Maghanap ng wika (Vietnamese, English, Filipino, Japanese)...",
+                themeSection: "Hitsura at Tema",
+                themeLabel: "Kagustuhan sa Tema",
+                securitySection: "Seguridad at Password",
+                notifSection: "Mga Abiso",
+                notifEmail: "Mga email alert para sa tinanggap o tinanggihang konsultasyon",
+                notifPush: "Mga push notification para sa mga imbitasyon sa group overlap",
+                privacySection: "Privacy ng Iskedyul",
+                privacyLabel: 'Sino ang Maaaring Tumigin sa Iyong "Open Windows"',
+                cancelBtn: "Kanselahin",
+                saveBtn: "I-save ang Mga Kagustuhan",
+                savedMsg: "Na-save ang mga kagustuhan! Dinadala ka sa dashboard...",
+                savedAndPassMsg: "Na-save ang mga kagustuhan at na-update ang password! Dinadala ka sa dashboard..."
+            },
+            ceb: {
+                pageTitle: "Mga Setting",
+                pageSubtitle: "Dumala sa imong mga gusto sa app, pinulongan, hitsura, ug seguridad.",
+                langSection: "Pinulongan sa Web",
+                langLabel: "Pagpili o Pangita og Pinulongan",
+                langSearchPlaceholder: "Pangita og pinulongan (Vietnamese, English, Filipino, Japanese)...",
+                themeSection: "Hitsura ug Tema",
+                themeLabel: "Gusto nga Tema",
+                securitySection: "Seguridad ug Password",
+                notifSection: "Mga Pahibalo",
+                notifEmail: "Mga email alert alang sa gidawat o gibalibaran nga konsultasyon",
+                notifPush: "Mga push notification alang sa mga imbitasyon sa group overlap",
+                privacySection: "Privacy sa Iskedyul",
+                privacyLabel: 'Kinsa ang Makakita sa Imong "Open Windows"',
+                cancelBtn: "Kanselahon",
+                saveBtn: "I-save ang Mga Gusto",
+                savedMsg: "Na-save na ang mga gusto! Nag-redirect padulong sa dashboard...",
+                savedAndPassMsg: "Na-save na ang mga gusto ug na-update ang password! Nag-redirect padulong sa dashboard..."
+            },
+            es: {
+                pageTitle: "Configuración",
+                pageSubtitle: "Administra tus preferencias de la aplicación, idioma, apariencia y credenciales de seguridad.",
+                langSection: "Idioma Web",
+                langLabel: "Elegir o Buscar Idioma",
+                langSearchPlaceholder: "Buscar idioma (Vietnamese, English, Filipino, Japanese)...",
+                themeSection: "Apariencia y Tema",
+                themeLabel: "Preferencia de Tema",
+                securitySection: "Seguridad y Contraseña",
+                notifSection: "Notificaciones",
+                notifEmail: "Alertas por correo para consultas aceptadas o rechazadas",
+                notifPush: "Notificaciones push para invitaciones de superposición grupal",
+                privacySection: "Privacidad del Horario",
+                privacyLabel: 'Quién Puede Ver Tus "Ventanas Libres"',
+                cancelBtn: "Cancelar",
+                saveBtn: "Guardar Preferencias",
+                savedMsg: "¡Preferencias guardadas! Redirigiendo al panel...",
+                savedAndPassMsg: "¡Preferencias y contraseña actualizadas! Redirigiendo al panel..."
+            },
+            ja: {
+                pageTitle: "設定",
+                pageSubtitle: "アプリの設定、言語、テーマ、セキュリティ情報を管理します。",
+                langSection: "Web言語",
+                langLabel: "言語を選択または検索",
+                langSearchPlaceholder: "言語を検索 (Vietnamese, English, Filipino, Japanese)...",
+                themeSection: "外観とテーマ",
+                themeLabel: "テーマ設定",
+                securitySection: "セキュリティとパスワード",
+                notifSection: "通知",
+                notifEmail: "承認または辞退された相談のメール通知",
+                notifPush: "グループ重複招待のプッシュ通知",
+                privacySection: "スケジュールのプライバシー",
+                privacyLabel: "「空き時間」を表示できる相手",
+                cancelBtn: "キャンセル",
+                saveBtn: "設定を保存",
+                savedMsg: "設定を保存しました！ダッシュボードへ移動中...",
+                savedAndPassMsg: "設定とパスワードを更新しました！ダッシュボードへ移動中..."
+            },
+            ko: {
+                pageTitle: "설정",
+                pageSubtitle: "앱 환경설정, 언어, 테마 및 보안 정보를 관리하세요.",
+                langSection: "웹 언어",
+                langLabel: "언어 선택 또는 검색",
+                langSearchPlaceholder: "언어 검색 (Vietnamese, English, Filipino, Japanese)...",
+                themeSection: "화면 및 테마",
+                themeLabel: "테마 설정",
+                securitySection: "보안 및 비밀번호",
+                notifSection: "알림",
+                notifEmail: "수락되거나 거절된 상담에 대한 이메일 알림",
+                notifPush: "그룹 겹침 초대에 대한 푸시 알림",
+                privacySection: "일정 공개 범위",
+                privacyLabel: '내 "빈 시간대"를 볼 수 있는 사람',
+                cancelBtn: "취소",
+                saveBtn: "설정 저장",
+                savedMsg: "설정이 저장되었습니다! 대시보드로 이동 중...",
+                savedAndPassMsg: "설정과 비밀번호가 업데이트되었습니다! 대시보드로 이동 중..."
+            },
+            "zh-CN": {
+                pageTitle: "设置",
+                pageSubtitle: "管理您的应用偏好、语言、外观和安全凭据。",
+                langSection: "网页语言",
+                langLabel: "选择或搜索语言",
+                langSearchPlaceholder: "搜索语言 (Vietnamese, English, Filipino, Japanese)...",
+                themeSection: "外观与主题",
+                themeLabel: "主题偏好",
+                securitySection: "安全与密码",
+                notifSection: "通知",
+                notifEmail: "已接受或已拒绝咨询的电子邮件提醒",
+                notifPush: "群组时间重叠邀请的推送通知",
+                privacySection: "日程隐私",
+                privacyLabel: '谁可以查看您的“空闲时段”',
+                cancelBtn: "取消",
+                saveBtn: "保存偏好",
+                savedMsg: "偏好设置已保存！正在跳转到仪表板...",
+                savedAndPassMsg: "偏好设置和密码已更新！正在跳转到仪表板..."
+            },
+            fr: {
+                pageTitle: "Paramètres",
+                pageSubtitle: "Gérez vos préférences d'application, la langue, l'apparence et vos identifiants de sécurité.",
+                langSection: "Langue du site",
+                langLabel: "Choisir ou rechercher une langue",
+                langSearchPlaceholder: "Rechercher une langue (Vietnamese, English, Filipino, Japanese)...",
+                themeSection: "Apparence et Thème",
+                themeLabel: "Préférence de thème",
+                securitySection: "Sécurité et Mot de passe",
+                notifSection: "Notifications",
+                notifEmail: "Alertes par e-mail pour les consultations acceptées ou refusées",
+                notifPush: "Notifications push pour les invitations de chevauchement de groupe",
+                privacySection: "Confidentialité de l'emploi du temps",
+                privacyLabel: 'Qui peut voir vos "Créneaux libres"',
+                cancelBtn: "Annuler",
+                saveBtn: "Enregistrer les préférences",
+                savedMsg: "Préférences enregistrées ! Redirection vers le tableau de bord...",
+                savedAndPassMsg: "Préférences et mot de passe mis à jour ! Redirection vers le tableau de bord..."
+            },
+            de: {
+                pageTitle: "Einstellungen",
+                pageSubtitle: "Verwalten Sie Ihre App-Einstellungen, Sprache, Darstellung und Zugangsdaten.",
+                langSection: "Websprache",
+                langLabel: "Sprache wählen oder suchen",
+                langSearchPlaceholder: "Sprache suchen (Vietnamese, English, Filipino, Japanese)...",
+                themeSection: "Darstellung & Design",
+                themeLabel: "Design-Einstellung",
+                securitySection: "Sicherheit & Passwort",
+                notifSection: "Benachrichtigungen",
+                notifEmail: "E-Mail-Benachrichtigungen für angenommene oder abgelehnte Beratungen",
+                notifPush: "Push-Benachrichtigungen für Gruppen-Überschneidungseinladungen",
+                privacySection: "Zeitplan-Datenschutz",
+                privacyLabel: 'Wer darf Ihre "Freien Zeitfenster" sehen',
+                cancelBtn: "Abbrechen",
+                saveBtn: "Einstellungen speichern",
+                savedMsg: "Einstellungen gespeichert! Weiterleitung zum Dashboard...",
+                savedAndPassMsg: "Einstellungen und Passwort aktualisiert! Weiterleitung zum Dashboard..."
+            }
+        };
+
+        let selectedLanguageCode = localStorage.getItem('cs_sync_lang') || 'en';
+
+        function escapeText(str = '') {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function getLanguageMeta(code) {
+            return WEB_LANGUAGES.find(item => item.code === code) || WEB_LANGUAGES[0];
+        }
+
+        function getTranslationDict(langCode = selectedLanguageCode) {
+            const base = String(langCode || 'en').split('-')[0];
+            return UI_TRANSLATIONS[langCode] || UI_TRANSLATIONS[base] || UI_TRANSLATIONS.en;
+        }
+
+        function applyPageLanguage(langCode = selectedLanguageCode) {
+            const code = langCode || 'en';
+            const dict = getTranslationDict(code);
+            document.documentElement.lang = code;
+
+            const setText = (id, text) => {
+                const el = document.getElementById(id);
+                if (el && text) el.textContent = text;
+            };
+
+            setText('settingsPageTitle', dict.pageTitle);
+            setText('settingsPageSubtitle', dict.pageSubtitle);
+            setText('cancelSettingsBtn', dict.cancelBtn);
+            setText('saveSettingsBtn', dict.saveBtn);
+
+            const searchInputEl = document.getElementById('langSearchInput');
+            if (searchInputEl && dict.langSearchPlaceholder) {
+                searchInputEl.placeholder = dict.langSearchPlaceholder;
+            }
+
+            const headings = document.querySelectorAll('#settingsCard .settings-section-heading');
+            const updateHeadingKeepIcon = (headingEl, text) => {
+                if (!headingEl || !text) return;
+                const icon = headingEl.querySelector('i');
+                headingEl.textContent = '';
+                if (icon) headingEl.appendChild(icon);
+                headingEl.appendChild(document.createTextNode(' ' + text));
+            };
+
+            if (headings[0]) updateHeadingKeepIcon(headings[0], dict.langSection);
+            if (headings[1]) updateHeadingKeepIcon(headings[1], dict.themeSection);
+            if (headings[2]) updateHeadingKeepIcon(headings[2], dict.securitySection);
+            if (headings[3]) updateHeadingKeepIcon(headings[3], dict.notifSection);
+            if (headings[4]) updateHeadingKeepIcon(headings[4], dict.privacySection);
+
+            const langLabel = document.querySelector('.lang-picker-toolbar .settings-field-label');
+            if (langLabel) langLabel.textContent = dict.langLabel;
+
+            const themeLabel = document.querySelector('label[for="themeSelect"]');
+            if (themeLabel) themeLabel.textContent = dict.themeLabel;
+
+            const privacyLabel = document.querySelector('label[for="privacySelect"]');
+            if (privacyLabel) privacyLabel.textContent = dict.privacyLabel;
+
+            const emailSpan = document.querySelector('#notifEmail')?.parentElement?.querySelector('span');
+            if (emailSpan) emailSpan.textContent = dict.notifEmail;
+
+            const pushSpan = document.querySelector('#notifPush')?.parentElement?.querySelector('span');
+            if (pushSpan) pushSpan.textContent = dict.notifPush;
+        }
+
+        function syncLanguageBadge() {
+            const meta = getLanguageMeta(selectedLanguageCode);
+            selectedLanguageCode = meta.code;
+            const labelEl = document.getElementById('selectedLangLabel');
+            if (labelEl) {
+                labelEl.textContent = `${meta.name} (${meta.code})`;
+            }
+            applyPageLanguage(selectedLanguageCode);
+        }
+
+        function renderLanguageChoices(filterQuery = '') {
+            const gridEl = document.getElementById('langChoicesGrid');
+            if (!gridEl) return;
+
+            const isDark = shouldUseDarkTheme(document.getElementById('themeSelect')?.value || localStorage.getItem('cs_sync_theme') || 'device');
+            const q = String(filterQuery || '').trim().toLowerCase();
+
+            const matches = WEB_LANGUAGES.filter(lang =>
+                lang.name.toLowerCase().includes(q) ||
+                lang.native.toLowerCase().includes(q) ||
+                lang.code.toLowerCase().includes(q)
+            );
+
+            if (matches.length === 0) {
+                gridEl.innerHTML = `
+                    <div style="grid-column: 1 / -1; padding: 18px 12px; text-align: center; font-size: 12px; color: ${isDark ? '#ffd8dc' : '#5c1b20'};">
+                        No language found for "${escapeText(filterQuery)}".
+                    </div>
+                `;
+                return;
+            }
+
+            gridEl.innerHTML = matches.map(lang => {
+                const isSelected = lang.code === selectedLanguageCode;
+                const btnBg = isSelected
+                    ? (isDark ? '#9e1b24' : '#7b1113')
+                    : (isDark ? '#1e222d' : '#ffffff');
+                const btnBorder = isSelected
+                    ? (isDark ? '#ff9aa4' : '#7b1113')
+                    : (isDark ? 'rgba(255, 154, 164, 0.24)' : '#e2d4d7');
+                const btnColor = isSelected
+                    ? '#ffffff'
+                    : (isDark ? '#f8fafc' : '#1f2937');
+
+                return `
+                    <button
+                        type="button"
+                        role="option"
+                        aria-selected="${isSelected}"
+                        data-lang-code="${escapeText(lang.code)}"
+                        class="lang-choice-btn ${isSelected ? 'selected' : ''}"
+                        style="background: ${btnBg}; border-color: ${btnBorder}; color: ${btnColor};"
+                    >
+                        <span class="lang-choice-top">
+                            <span class="lang-choice-name">${escapeText(lang.name)}</span>
+                            <span class="lang-choice-tag">${escapeText(lang.code.toUpperCase())}</span>
+                        </span>
+                        <span class="lang-choice-native">${escapeText(lang.native)}</span>
+                    </button>
+                `;
+            }).join('');
+
+            gridEl.querySelectorAll('[data-lang-code]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedLanguageCode = btn.getAttribute('data-lang-code') || 'en';
+                    localStorage.setItem('cs_sync_lang', selectedLanguageCode);
+                    syncLanguageBadge();
+                    const searchVal = document.getElementById('langSearchInput')?.value || '';
+                    renderLanguageChoices(searchVal);
+                    window.dispatchEvent(new CustomEvent('cssync:lang-changed', {
+                        detail: { code: selectedLanguageCode, meta: getLanguageMeta(selectedLanguageCode) }
+                    }));
+                });
+            });
+        }
+
+        const langSearchInput = document.getElementById('langSearchInput');
+        const clearLangSearchBtn = document.getElementById('clearLangSearchBtn');
+
+        langSearchInput?.addEventListener('input', () => {
+            if (clearLangSearchBtn) {
+                clearLangSearchBtn.style.display = langSearchInput.value ? 'inline-flex' : 'none';
+            }
+            renderLanguageChoices(langSearchInput.value);
+        });
+
+        clearLangSearchBtn?.addEventListener('click', () => {
+            if (!langSearchInput) return;
+            langSearchInput.value = '';
+            if (clearLangSearchBtn) clearLangSearchBtn.style.display = 'none';
+            renderLanguageChoices('');
+            langSearchInput.focus();
+        });
+
         const HEADER_QUOTES = [
             { highlight: "good questions.", sub: "Your calendar is full, but your best work happens when the right people have a little room." },
             { highlight: "big momentum.", sub: "Small overlaps build real progress when students and faculty coordinate early." },
@@ -380,7 +937,6 @@
             applyQuoteEntry(getNextHeaderQuote());
         });
 
-        // Mobile Drawer Controls
         const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
         document.getElementById('mobileMenuBtn')?.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -414,14 +970,14 @@
             if (!notifListBody) return;
 
             if (items.length === 0) {
-                notifListBody.innerHTML = '<p style="font-size: 12px; color: var(--text-muted); text-align: center; margin: 8px 0;">No new notifications.</p>';
+                notifListBody.innerHTML = '<p style="font-size: 12px; color: #5c1b20; text-align: center; margin: 8px 0;">No new notifications.</p>';
                 return;
             }
 
             notifListBody.innerHTML = items.map(n => `
-                <div style="padding: 8px; background: #f8f9fa; border-radius: 6px; font-size: 12px;">
-                    <strong>${String(n.title || 'Notification').replace(/</g, '&lt;')}</strong><br>
-                    <span style="color: #495057;">${String(n.message || '').replace(/</g, '&lt;')}</span>
+                <div style="padding: 8px; background: #fce8ea; border: 1px solid #e7b4ba; color: #5c1b20; border-radius: 6px; font-size: 12px;">
+                    <strong>${escapeText(n.title || 'Notification')}</strong><br>
+                    <span>${escapeText(n.message || '')}</span>
                 </div>
             `).join('');
         }
@@ -451,46 +1007,122 @@
 
         function applyTheme(themeMode) {
             const isDark = shouldUseDarkTheme(themeMode);
-            document.body.style.background = isDark ? '#121212' : 'var(--bg-color, #f4f6f8)';
-            document.body.style.color = isDark ? '#e0e0e0' : '#212529';
 
-            document.querySelectorAll('header.top-desktop-header, #settingsCard').forEach(el => {
-                el.style.background = isDark ? '#1e1e1e' : 'white';
-                el.style.color = isDark ? '#e0e0e0' : '#212529';
-                el.style.borderColor = isDark ? '#333' : 'var(--border-color)';
+            const softRedBoxBg = isDark ? '#3a151c' : '#fce8ea';
+            const softRedBoxBorder = isDark ? 'rgba(255, 154, 164, 0.36)' : '#e7b4ba';
+            const softRedBoxText = isDark ? '#ffd8dc' : '#5c1b20';
+            const sectionHeadingColor = isDark ? '#ff9aa4' : '#7b1113';
+
+            document.body.style.background = isDark
+                ? "linear-gradient(rgba(28, 13, 17, 0.70), rgba(16, 18, 23, 0.80)), url('images/upmindanao.jpg') center / cover fixed"
+                : "linear-gradient(rgba(252, 232, 234, 0.72), rgba(244, 246, 248, 0.80)), url('images/upmindanao.jpg') center / cover fixed";
+            document.body.style.color = isDark ? '#f8fafc' : '#1f2937';
+
+            const topNav = document.querySelector('header.top-desktop-header');
+            if (topNav) {
+                topNav.style.setProperty('background', isDark ? '#331319' : '#fce8ea', 'important');
+                topNav.style.setProperty('border-bottom', `1px solid ${softRedBoxBorder}`, 'important');
+                topNav.querySelectorAll('nav a').forEach(link => {
+                    link.style.color = isDark ? '#ffd8dc' : '#5c1b20';
+                });
+            }
+
+            const brandTitle = document.querySelector('.brand-title');
+            if (brandTitle) {
+                brandTitle.style.color = isDark ? '#ffb3ba' : '#7b1113';
+            }
+
+            const quoteEl = document.getElementById('headerQuoteText');
+            if (quoteEl) {
+                quoteEl.style.color = isDark ? '#f3c6cb' : '#6e1920';
+            }
+
+            const pageTitle = document.getElementById('settingsPageTitle');
+            if (pageTitle) {
+                pageTitle.style.color = isDark ? '#fff1f2' : '#1f2937';
+            }
+
+            const pageSubtitle = document.getElementById('settingsPageSubtitle');
+            if (pageSubtitle) {
+                pageSubtitle.style.color = isDark ? '#e2c4c8' : '#4b5563';
+            }
+
+            const settingsCard = document.getElementById('settingsCard');
+            if (settingsCard) {
+                settingsCard.style.background = isDark ? 'rgba(22, 25, 32, 0.94)' : 'rgba(255, 255, 255, 0.95)';
+                settingsCard.style.color = isDark ? '#f8fafc' : '#1f2937';
+                settingsCard.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.25)' : '#e9b8be';
+                settingsCard.style.boxShadow = isDark ? '0 10px 28px rgba(0, 0, 0, 0.45)' : '0 4px 14px rgba(0, 0, 0, 0.06)';
+            }
+
+            document.querySelectorAll('.settings-section-heading').forEach(heading => {
+                heading.style.color = sectionHeadingColor;
+                heading.style.borderBottomColor = isDark ? 'rgba(255, 154, 164, 0.22)' : '#f1d0d4';
             });
 
+            document.querySelectorAll('.settings-field-label').forEach(lbl => {
+                lbl.style.color = isDark ? '#e2c4c8' : '#4b5563';
+            });
+
+            document.querySelectorAll('.settings-control').forEach(control => {
+                control.style.background = isDark ? '#232834' : '#ffffff';
+                control.style.color = isDark ? '#ffffff' : '#1f2937';
+                control.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.22)' : '#d8c2c6';
+            });
+
+            const langPill = document.getElementById('selectedLangPill');
+            if (langPill) {
+                langPill.style.background = softRedBoxBg;
+                langPill.style.borderColor = softRedBoxBorder;
+                langPill.style.color = isDark ? '#ffb3ba' : '#7b1113';
+            }
+
+            const langGrid = document.getElementById('langChoicesGrid');
+            if (langGrid) {
+                langGrid.style.background = isDark ? '#171a22' : '#fdf9fa';
+                langGrid.style.borderColor = isDark ? 'rgba(255, 154, 164, 0.22)' : '#e5d1d5';
+            }
+            renderLanguageChoices(langSearchInput?.value || '');
+
+            document.querySelectorAll('.settings-check-box').forEach(box => {
+                box.style.background = softRedBoxBg;
+                box.style.borderColor = softRedBoxBorder;
+                box.style.color = softRedBoxText;
+            });
+
+            const cancelBtn = document.getElementById('cancelSettingsBtn');
+            if (cancelBtn) {
+                cancelBtn.style.background = softRedBoxBg;
+                cancelBtn.style.borderColor = softRedBoxBorder;
+                cancelBtn.style.color = isDark ? '#ffd8dc' : '#7b1113';
+            }
+
+            const actionsRow = document.querySelector('.settings-actions');
+            if (actionsRow) {
+                actionsRow.style.borderTopColor = isDark ? 'rgba(255, 154, 164, 0.22)' : '#f1d0d4';
+            }
+
             document.querySelectorAll('.mobile-only-header, .mobile-bottom-nav, .mobile-drawer-panel').forEach(el => {
-                el.style.background = isDark ? '#1e1e1e' : '#ffffff';
-                el.style.color = isDark ? '#f1f3f5' : '#111111';
-                el.style.borderColor = isDark ? '#333' : '#e5e7eb';
+                el.style.background = isDark ? '#2b1318' : '#fce8ea';
+                el.style.color = isDark ? '#f9fafb' : '#111111';
+                el.style.borderColor = softRedBoxBorder;
             });
 
             document.querySelectorAll('.mobile-quote-banner').forEach(banner => {
-                banner.style.background = isDark ? '#2a1618' : '#f7dddd';
-                banner.style.borderColor = isDark ? '#4a2428' : '#ecc6c6';
+                banner.style.background = softRedBoxBg;
+                banner.style.borderColor = softRedBoxBorder;
+            });
+
+            document.querySelectorAll('.mobile-quote-highlight').forEach(hi => {
+                hi.style.color = sectionHeadingColor;
             });
 
             document.querySelectorAll('.mobile-quote-title').forEach(title => {
-                title.style.color = isDark ? '#f1f3f5' : '#1f2328';
+                title.style.color = isDark ? '#f9fafb' : '#1f2328';
             });
 
             document.querySelectorAll('.mobile-quote-subtext').forEach(sub => {
-                sub.style.color = isDark ? '#d1d5db' : '#4b5563';
-            });
-
-            document.querySelectorAll('h1, h3').forEach(heading => {
-                heading.style.color = isDark ? '#f1f3f5' : '#212529';
-            });
-
-            document.querySelectorAll('div[style*="color: #333"]').forEach(group => {
-                group.style.color = isDark ? '#e0e0e0' : '#333';
-            });
-
-            document.querySelectorAll('input:not([type="checkbox"]), select').forEach(input => {
-                input.style.background = isDark ? '#2a2a2a' : 'white';
-                input.style.color = isDark ? '#e0e0e0' : '#212529';
-                input.style.borderColor = isDark ? '#444' : 'var(--border-color)';
+                sub.style.color = isDark ? '#e5e7eb' : '#4b5563';
             });
         }
 
@@ -504,11 +1136,17 @@
             statusEl.textContent = message;
         }
 
-        function applySettingsToForm({ theme, privacy, notifEmail, notifPush }) {
+        function applySettingsToForm({ theme, privacy, notifEmail, notifPush, language }) {
             const themeSelect = document.getElementById('themeSelect');
             const privacySelect = document.getElementById('privacySelect');
             const emailCb = document.getElementById('notifEmail');
             const pushCb = document.getElementById('notifPush');
+
+            if (language) {
+                selectedLanguageCode = language;
+                localStorage.setItem('cs_sync_lang', selectedLanguageCode);
+            }
+            syncLanguageBadge();
 
             if (theme) themeSelect.value = theme;
             if (privacy) privacySelect.value = privacy;
@@ -522,6 +1160,7 @@
             const localSettings = {
                 theme: localStorage.getItem('cs_sync_theme') || 'device',
                 privacy: localStorage.getItem('cs_sync_privacy') || 'everyone',
+                language: localStorage.getItem('cs_sync_lang') || 'en',
                 notifEmail: localStorage.getItem('cs_sync_notif_email') !== null
                     ? localStorage.getItem('cs_sync_notif_email') === 'true'
                     : true,
@@ -544,12 +1183,14 @@
                     const merged = {
                         theme: cloudSettings.theme || localSettings.theme,
                         privacy: cloudSettings.privacy || localSettings.privacy,
+                        language: cloudSettings.language || localSettings.language,
                         notifEmail: typeof cloudSettings.notifEmail === 'boolean' ? cloudSettings.notifEmail : localSettings.notifEmail,
                         notifPush: typeof cloudSettings.notifPush === 'boolean' ? cloudSettings.notifPush : localSettings.notifPush
                     };
 
                     localStorage.setItem('cs_sync_theme', merged.theme);
                     localStorage.setItem('cs_sync_privacy', merged.privacy);
+                    localStorage.setItem('cs_sync_lang', merged.language);
                     localStorage.setItem('cs_sync_notif_email', String(merged.notifEmail));
                     localStorage.setItem('cs_sync_notif_push', String(merged.notifPush));
                     applySettingsToForm(merged);
@@ -636,6 +1277,8 @@
             const saveBtn = this;
             const theme = document.getElementById('themeSelect').value;
             const privacy = document.getElementById('privacySelect').value;
+            const language = selectedLanguageCode;
+            const dict = getTranslationDict(language);
             const notifEmail = document.getElementById('notifEmail').checked;
             const notifPush = document.getElementById('notifPush').checked;
             const currentPass = document.getElementById('currentPassword').value;
@@ -651,14 +1294,17 @@
 
                 localStorage.setItem('cs_sync_theme', theme);
                 localStorage.setItem('cs_sync_privacy', privacy);
+                localStorage.setItem('cs_sync_lang', language);
                 localStorage.setItem('cs_sync_notif_email', String(notifEmail));
                 localStorage.setItem('cs_sync_notif_push', String(notifPush));
+                syncLanguageBadge();
                 applyTheme(theme);
 
                 const payload = {
                     settings: {
                         theme,
                         privacy,
+                        language,
                         notifEmail,
                         notifPush,
                         updatedAt: new Date().toISOString()
@@ -678,15 +1324,13 @@
                 }
 
                 setStatusMessage(
-                    passResult.passwordChanged
-                        ? 'Preferences and password updated! Redirecting to dashboard...'
-                        : 'Preferences saved! Redirecting to dashboard...',
+                    passResult.passwordChanged ? dict.savedAndPassMsg : dict.savedMsg,
                     false
                 );
 
                 setTimeout(() => {
                     window.location.href = 'dashboard.html';
-                }, 500);
+                }, 700);
             } catch (err) {
                 console.error("Error saving settings:", err);
                 const msg = err?.code === 'auth/wrong-password' || err?.code === 'auth/invalid-credential'
@@ -695,7 +1339,7 @@
                 setStatusMessage(msg, true);
             } finally {
                 saveBtn.disabled = false;
-                saveBtn.textContent = 'Save Preferences';
+                applyPageLanguage(selectedLanguageCode);
             }
         });
 
