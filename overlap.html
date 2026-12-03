@@ -92,12 +92,24 @@
                 padding: 16px !important;
                 box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
             }
+            #myGroupsList {
+                max-height: 110px !important;
+            }
             .matrix-grid-box {
-                overflow-x: auto;
-                padding-bottom: 4px;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 6px;
             }
             .matrix-row {
-                min-width: 460px;
+                min-width: 540px !important;
+                grid-template-columns: 90px repeat(5, minmax(84px, 1fr)) !important;
+                gap: 6px !important;
+                font-size: 12px !important;
+            }
+            .matrix-slot {
+                padding: 8px 6px !important;
+                font-size: 11px !important;
+                white-space: nowrap;
             }
             #nonStudentNotice {
                 margin: 24px 14px !important;
