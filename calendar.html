@@ -330,6 +330,24 @@
             body.dashboard-body {
                 padding-bottom: 84px;
             }
+            .top-cal-header {
+                display: none !important;
+            }
+            main {
+                width: 100%;
+                max-width: 100% !important;
+                margin: 12px auto 96px auto !important;
+                padding: 0 12px !important;
+            }
+            .calendar-controls {
+                display: none !important;
+            }
+            .calendar-surface {
+                display: none !important;
+            }
+            .calendar-conflict-notice {
+                margin: 0 0 12px;
+            }
             .cal-fab {
                 display: none;
             }
@@ -344,6 +362,47 @@
                 border: 1px solid #e7b4ba;
                 border-radius: 16px;
                 padding: 14px;
+            }
+            #datePickerModal .cal-modal-card {
+                max-width: 360px;
+                grid-template-columns: 115px 1fr;
+            }
+            #datePickerModal .picker-day-btn {
+                width: 30px;
+                height: 30px;
+            }
+            #ocrReviewModal .cal-modal-card {
+                max-height: calc(100vh - 24px);
+                max-height: calc(100dvh - 24px);
+                padding: 16px;
+            }
+            #ocrReviewModal .cal-modal-subbox {
+                grid-template-columns: 1fr !important;
+            }
+            #ocrImagePreview {
+                height: 100px !important;
+            }
+            #eventModal {
+                padding: 12px;
+            }
+            #eventModal .cal-modal-card {
+                max-height: calc(100vh - 24px);
+                max-height: calc(100dvh - 24px);
+                overflow-y: auto;
+            }
+        }
+        @media (max-width: 380px) {
+            main {
+                padding: 0 8px !important;
+            }
+            .prof-matrix-row {
+                grid-template-columns: 52px repeat(5, minmax(42px, 1fr));
+            }
+            .prof-slot-chip {
+                font-size: 9px;
+            }
+            #datePickerModal .cal-modal-card {
+                grid-template-columns: 100px 1fr;
             }
         }
     </style>
@@ -492,7 +551,7 @@
     <main style="max-width: 1240px; margin: 20px auto 64px auto; padding: 0 20px;">
 
         <!-- Clean Calendar Control Header -->
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+        <div class="calendar-controls" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
             <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                 <h1 class="cal-primary-text" style="margin: 0; font-size: 22px; font-weight: 700; color: #1f2937;">Calendar</h1>
                 <div style="display: inline-flex; align-items: center; gap: 6px; margin-left: 4px;">
@@ -528,7 +587,7 @@
 
         <!-- Main Calendar Canvas Card -->
         <div id="scheduleConflictNotice" class="calendar-conflict-notice" role="status" aria-live="polite" hidden></div>
-        <div class="cal-surface-card" style="background: rgba(255, 255, 255, 0.95); border-radius: 16px; border: 1px solid #e9b8be; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); overflow: hidden;">
+        <div class="cal-surface-card calendar-surface" style="background: rgba(255, 255, 255, 0.95); border-radius: 16px; border: 1px solid #e9b8be; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); overflow: hidden;">
             <div id="calendarGridContainer" style="max-height: 620px; overflow-y: auto;">
                 <div class="calendar-loading" role="status" aria-live="polite">
                     <div class="sync-loading-art" aria-hidden="true">
