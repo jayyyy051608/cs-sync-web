@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Authentication | CS-Sync UP Mindanao</title>
+    <link rel="icon" type="image/png" href="images/aTOP.png">
+    <link rel="shortcut icon" type="image/png" href="images/aTOP.png">
     <link rel="stylesheet" href="styles/variables.css">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -26,6 +28,24 @@
             color: #ffffff;
             margin-bottom: 24px;
             z-index: 10;
+        }
+        .auth-logo-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .auth-logo-img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 1.5px solid #ffd8dc;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.12);
+            padding: 2px;
         }
         .auth-brand-title {
             margin: 0 0 6px 0;
@@ -102,6 +122,10 @@
                 margin-bottom: 16px !important;
                 margin-top: 4px;
             }
+            .auth-logo-img {
+                width: 46px;
+                height: 46px;
+            }
             .auth-brand-title {
                 font-size: 19px !important;
             }
@@ -125,8 +149,8 @@
 
     <!-- Top Branding Header matching the wireframe -->
     <div class="auth-brand-header">
-        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 6px;">
-            <img src="images/logo.jpg" alt="CS-Sync Logo" style="width: 34px; height: 34px; object-fit: cover; border-radius: 8px; border: 1.5px solid #ffd8dc; box-shadow: 0 2px 6px rgba(0,0,0,0.25);">
+        <div class="auth-logo-stack">
+            <img src="images/aTOP.png" alt="CS-Sync Logo" class="auth-logo-img">
             <h2 style="margin: 0; font-size: 22px; font-weight: bold; letter-spacing: 0.5px; color: #ffffff;">CS-Sync</h2>
         </div>
         <h1 class="auth-brand-title">Synchronize availability. Coordinate efficiently.</h1>
