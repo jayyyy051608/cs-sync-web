@@ -49,83 +49,153 @@
             background: #ffe5e8;
         }
 
-        /* Consolidated mobile layout rules (<= 768px) */
+        /* Desktop defaults for mobile-only elements */
+        .mobile-group-select-wrap { display: none; }
+        .chip-avatar { display: none; }
+
+        /* Mobile layout (<= 768px) matching the Figma design */
         @media (max-width: 768px) {
-            body.dashboard-body {
-                padding-bottom: 84px;
-            }
-            header.top-overlap-header {
-                display: none !important;
-            }
-            .mobile-quote-banner {
-                margin: 12px 14px 0 14px;
-                padding: 16px;
-                border-radius: 14px;
-                background: #f7dddd;
-                border: 1px solid #ecc6c6;
-            }
-            .mobile-quote-title {
-                margin: 0 0 6px 0;
-                font-size: 17px;
-                font-weight: 700;
-                color: #1f2328;
-                line-height: 1.3;
-            }
-            .mobile-quote-highlight {
-                color: var(--up-maroon, #7b1113);
-            }
-            .mobile-quote-subtext {
-                margin: 0;
-                font-size: 12px;
-                color: #4b5563;
-                line-height: 1.45;
-            }
+            body.dashboard-body { padding-bottom: 84px; }
+            header.top-overlap-header { display: none !important; }
+            .mobile-quote-banner { display: none !important; }
+
+            /* Page becomes one column; sidebar children become direct grid items so they can be reordered */
             #overlapMainWrapper.overlap-container {
                 grid-template-columns: 1fr !important;
                 margin: 12px auto 0 auto !important;
                 padding: 0 14px !important;
-                gap: 14px !important;
+                gap: 12px !important;
             }
-            .overlap-sidebar,
-            .overlap-matrix-main {
-                border-radius: 14px !important;
-                padding: 16px !important;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            .overlap-sidebar { display: contents !important; }
+
+            /* Card 1 (top): group picker */
+            .group-select-box,
+            .teammates-box {
+                background: #fff !important;
+                border: 1px solid var(--border-color, #e5e7eb) !important;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.03);
             }
-            #myGroupsList {
+            .group-select-box {
+                order: 1;
+                padding: 14px 14px 12px !important;
+                border-bottom: 0 !important;
+                border-radius: 12px 12px 0 0 !important;
+            }
+            .group-select-box h3 { font-size: 14px !important; margin: 0 0 10px 0 !important; color: #1f2328; }
+            .group-select-box h3 i { display: none; }
+            #groupNameInput, .groups-list-box { display: none !important; }
+
+            .mobile-group-select-wrap { display: flex; align-items: center; gap: 8px; }
+            #mobileGroupSelect {
+                flex: 1;
+                min-width: 0;
+                padding: 11px 12px;
+                border: 1.5px solid var(--up-maroon, #7b1113);
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 600;
+                background: #fff;
+                color: #1f2328;
+            }
+            #mobileDeleteGroupBtn {
+                flex: 0 0 auto;
+                width: 38px; height: 38px;
+                border: 1px solid var(--border-color, #dee2e6);
+                background: #fff;
+                border-radius: 8px;
+                color: #6c757d;
+                cursor: pointer;
+            }
+            #mobileDeleteGroupBtn:hover { color: #dc3545; background: #ffe5e8; }
+
+            /* Card 1 (bottom): teammates, joined to the card above */
+            .teammates-box {
+                order: 2;
+                margin-top: -12px;
+                padding: 0 14px 14px !important;
+                border-top: 0 !important;
+                border-radius: 0 0 12px 12px !important;
                 display: flex !important;
-                flex-direction: column !important;
-                flex-wrap: nowrap !important;
-                overflow-x: hidden !important;
-                overflow-y: auto !important;
-                max-height: 150px !important;
+                flex-wrap: wrap;
+                gap: 6px;
+                align-items: center;
             }
-            #myGroupsList .group-item {
-                width: 100% !important;
-                flex: 0 0 auto !important;
-                box-sizing: border-box;
-            }
-            .matrix-grid-box {
-                overflow-x: auto !important;
-                -webkit-overflow-scrolling: touch;
-                padding-bottom: 6px;
-            }
-            .matrix-row {
-                min-width: 540px !important;
-                grid-template-columns: 90px repeat(5, minmax(84px, 1fr)) !important;
-                gap: 6px !important;
-                font-size: 12px !important;
-            }
-            .matrix-slot {
-                padding: 8px 6px !important;
+            .teammates-box h4 {
+                flex: 0 0 100%;
+                margin: 0 0 4px 0 !important;
                 font-size: 11px !important;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+            }
+            #teammateChipsContainer { display: contents !important; }
+            .teammates-box .chip { background: #fff !important; padding: 4px 10px 4px 5px !important; }
+            .chip-avatar {
+                display: inline-flex;
+                width: 20px; height: 20px;
+                border-radius: 50%;
+                background: #94a3b8;
+                color: #fff;
+                font-size: 9px;
+                font-weight: 700;
+                align-items: center;
+                justify-content: center;
+            }
+            .add-member-btn {
+                margin: 0 !important;
+                border: 1px solid var(--border-color, #dee2e6) !important;
+                color: #1f2328 !important;
+                padding: 4px 12px !important;
+            }
+            .add-btn-extra { display: none; }
+
+            /* Green "Ideal Free Window" banner */
+            #idealWindowBanner {
+                order: 3;
+                margin: 0 !important;
+                padding: 12px !important;
+                border-radius: 10px !important;
+                align-items: center !important;
+            }
+            #idealWindowBanner .banner-icon { font-size: 22px !important; }
+            #idealWindowTitle { font-size: 14px !important; font-weight: 700; }
+            #idealWindowText { font-size: 12.5px !important; }
+            #overlapStatusBanner { order: 4; }
+
+            /* Matrix card */
+            .overlap-matrix-main {
+                order: 5;
+                padding: 10px !important;
+                border-radius: 12px !important;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            }
+            .matrix-title, #liveSyncStatusLabel { display: none !important; }
+            .matrix-title-row { margin-bottom: 8px !important; }
+
+            .matrix-grid-box { overflow-x: visible !important; gap: 6px !important; }
+            .matrix-row {
+                min-width: 0 !important;
+                grid-template-columns: 54px repeat(5, minmax(0, 1fr)) !important;
+                gap: 4px !important;
+                font-size: 11px !important;
+            }
+            .matrix-row.header-row { padding-bottom: 6px !important; font-size: 11px !important; }
+            .matrix-row.header-row span:first-child { color: #9ca3af; font-weight: 500; }
+            .matrix-row > span:first-child { font-size: 10px !important; white-space: nowrap; }
+            .matrix-slot {
+                padding: 9px 2px !important;
+                font-size: 9px !important;
+                border-radius: 4px !important;
                 white-space: nowrap;
+                min-width: 0;
+                overflow: hidden;
             }
-            #nonStudentNotice {
-                margin: 24px 14px !important;
-                padding: 24px 18px !important;
-                border-radius: 14px !important;
-            }
+            .matrix-slot.slot-free { border: 1px solid #a3cfbb; }
+            .matrix-slot.slot-busy { border: 1px solid #f1aeb5; }
+
+            /* Confirm button last */
+            .confirm-meeting-btn { order: 6; }
+
+            #nonStudentNotice { margin: 24px 14px !important; padding: 24px 18px !important; border-radius: 14px !important; }
         }
     </style>
 </head>
@@ -137,9 +207,13 @@
             <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
-            <h1 class="mobile-page-title">Overlap</h1>
+            <h1 class="mobile-page-title">Group Overlap</h1>
         </div>
-        <div class="mobile-header-right">
+        <div class="mobile-header-right" style="display: flex; align-items: center; gap: 14px;">
+            <button type="button" id="mobileBellBtn" aria-label="Notifications" style="background: none; border: none; padding: 0; font-size: 20px; color: inherit; position: relative; cursor: pointer;">
+                <i class="fa-regular fa-bell"></i>
+                <span id="mobileBellDot" style="display: none; position: absolute; top: -1px; right: -1px; width: 8px; height: 8px; border-radius: 50%; background: #dc3545;"></span>
+            </button>
             <a href="profile.html" class="mobile-icon-btn" aria-label="My Profile" style="width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor; font-size: 13px;">
                 <i class="fa-regular fa-user"></i>
             </a>
@@ -174,7 +248,7 @@
         </div>
     </div>
 
-    <!-- Mobile Soft Coral/Blush Quote Banner (<= 768px) -->
+    <!-- Mobile Soft Coral/Blush Quote Banner (hidden on the new mobile design, kept so quote JS stays safe) -->
     <section id="mobileQuoteBanner" class="mobile-quote-banner" title="Tap for another quote">
         <p class="mobile-quote-title">
             Make time for <span id="mobileQuoteHighlight" class="mobile-quote-highlight">good questions.</span>
@@ -272,13 +346,18 @@
         <aside class="overlap-sidebar" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); height: fit-content; display: flex; flex-direction: column; gap: 20px;">
 
             <!-- Active Group Selector Box -->
-            <div>
+            <div class="group-select-box">
                 <h3 style="font-size: 15px; margin-bottom: 6px;"><i class="fa-solid fa-layer-group" style="color: var(--up-maroon, #7b1113); margin-right: 6px;"></i>Select Active Group</h3>
                 <input type="text" id="groupNameInput" placeholder="Enter group name..." style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; font-weight: 600; box-sizing: border-box; background: white;">
+                <!-- Mobile-only dropdown (shown <= 768px) -->
+                <div id="mobileGroupSelectWrap" class="mobile-group-select-wrap">
+                    <select id="mobileGroupSelect" aria-label="Active group"></select>
+                    <button type="button" id="mobileDeleteGroupBtn" aria-label="Delete active group"><i class="fa-solid fa-trash-can"></i></button>
+                </div>
             </div>
 
-            <!-- My Groups Quick-Switch & Delete List -->
-            <div style="border-top: 1px solid var(--border-color); padding-top: 16px;">
+            <!-- My Groups Quick-Switch & Delete List (desktop) -->
+            <div class="groups-list-box" style="border-top: 1px solid var(--border-color); padding-top: 16px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                     <h4 style="font-size: 13px; color: var(--text-muted); margin: 0;">My Project Groups</h4>
                     <button id="addNewGroupBtn" type="button" style="background: none; border: none; color: var(--up-maroon); font-size: 12px; font-weight: 600; cursor: pointer;">+ New Group</button>
@@ -297,11 +376,11 @@
             <div class="teammates-box" style="border-top: 1px solid var(--border-color); padding-top: 16px;">
                 <h4 style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;">Active Teammates (<span id="teammateCount">1</span>)</h4>
                 <div id="teammateChipsContainer" class="teammate-chips" style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px;"></div>
-                <button id="addMemberBtn" type="button" class="add-member-btn" style="padding: 4px 10px; border-radius: 12px; font-size: 12px; background: none; border: 1px dashed var(--up-maroon); color: var(--up-maroon); cursor: pointer;">Add Teammate +</button>
+                <button id="addMemberBtn" type="button" class="add-member-btn" style="padding: 4px 10px; border-radius: 12px; font-size: 12px; background: none; border: 1px dashed var(--up-maroon); color: var(--up-maroon); cursor: pointer;">Add <span class="add-btn-extra">Teammate </span>+</button>
             </div>
 
             <div id="idealWindowBanner" class="ideal-window-banner" style="background: #f8f9fa; border: 1px solid var(--border-color); padding: 12px; border-radius: 6px; display: flex; gap: 10px; align-items: flex-start;">
-                <span class="banner-icon" style="font-size: 16px; color: var(--up-maroon, #7b1113);"><i class="fa-solid fa-users"></i></span>
+                <span id="idealWindowIcon" class="banner-icon" style="font-size: 16px; color: var(--up-maroon, #7b1113);"><i class="fa-solid fa-users"></i></span>
                 <div>
                     <h5 id="idealWindowTitle" style="font-size: 13px; color: #333; margin: 0 0 4px 0;">Solo Schedule View</h5>
                     <p id="idealWindowText" style="font-size: 12px; color: var(--text-muted); margin: 0;">Add a student teammate to compare group free windows.</p>
@@ -326,8 +405,8 @@
             </div>
 
             <div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
-                    <h2 style="font-size: 18px; margin: 0;"><i class="fa-solid fa-table-cells" style="color: var(--up-maroon, #7b1113); margin-right: 8px;"></i>Group Availability Matrix</h2>
+                <div class="matrix-title-row" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
+                    <h2 class="matrix-title" style="font-size: 18px; margin: 0;"><i class="fa-solid fa-table-cells" style="color: var(--up-maroon, #7b1113); margin-right: 8px;"></i>Group Availability Matrix</h2>
                     <span id="liveSyncStatusLabel" style="font-size: 11px; color: #2e7d32; font-weight: 600;"><i class="fa-solid fa-bolt"></i> Live Schedule &amp; Consultation Sync</span>
                     <span style="font-size: 11px; color: var(--text-muted); font-style: italic;"><i class="fa-solid fa-circle-info"></i> Click any time slot to see who is free/busy</span>
                 </div>
@@ -428,7 +507,7 @@
 
     <!-- Meeting Confirmation Modal -->
     <div class="modal-backdrop" id="meetingModal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000;">
-        <div class="modal-card" style="background: white; width: 520px; max-width: 95%; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+        <div class="modal-card" style="background: white; width: 520px; max-width: 95%; max-height: 90vh; overflow-y: auto; padding: 24px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
             <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                 <h3 style="margin: 0; font-size: 16px;">Confirm Group Meeting</h3>
                 <span class="close-modal" id="closeModal" style="font-size: 24px; cursor: pointer; color: var(--text-muted);">&times;</span>
@@ -471,6 +550,11 @@
                 <div id="meetingSlotLabel" style="font-size: 13px; font-weight: 600; color: var(--up-maroon);">Checking free slot...</div>
                 <div id="meetingSlotStatusBadge" style="font-size: 11px; color: #664d03; background: #fff3cd; padding: 2px 6px; border-radius: 4px; display: inline-block; margin-top: 4px;">Checking availability...</div>
                 <div id="meetingConflictsBox" style="display: none; margin-top: 10px; padding-top: 8px; border-top: 1px solid #dee2e6; font-size: 12px; color: #842029;"></div>
+            </div>
+
+            <div style="margin-bottom: 12px;">
+                <label style="font-size: 11px; font-weight: bold; color: var(--text-muted); display: block; margin-bottom: 6px;">RECIPIENTS (<span id="meetingRecipientCount">0</span> TEAMMATES)</label>
+                <div id="meetingRecipientsBox" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
             </div>
 
             <div style="margin-bottom: 12px;">
@@ -898,6 +982,8 @@
 
             notifBadge.textContent = String(notifications.length);
             notifBadge.style.display = notifications.length > 0 ? 'flex' : 'none';
+            const mobileDot = document.getElementById('mobileBellDot');
+            if (mobileDot) mobileDot.style.display = notifications.length > 0 ? 'block' : 'none';
             syncHeaderBellAndQuote(notifications.length);
 
             if (notifications.length === 0) {
@@ -989,6 +1075,16 @@
             e.stopPropagation();
             notifDropdown.style.display = notifDropdown.style.display === 'block' ? 'none' : 'block';
             profileDropdown.style.display = 'none';
+        });
+
+        // Mobile bell: jump to the pending invites box (or say there is nothing new)
+        document.getElementById('mobileBellBtn')?.addEventListener('click', () => {
+            const box = document.getElementById('overlapInvitesBox');
+            if (box && box.style.display !== 'none') {
+                box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                showPageStatus('No new notifications.', false);
+            }
         });
 
         profileTrigger.addEventListener('click', function(e) {
@@ -1507,6 +1603,7 @@
 
                 const addedTeammatePresent = hasAddedTeammate();
                 let allFreeSlots = [];
+                let firstFree = null;
 
                 const rowsHtml = matrixTimes.map((time) => {
                     const cellsHtml = matrixDays.map((day) => {
@@ -1514,13 +1611,14 @@
                         const isSlotFree = busyCount === 0;
                         if (isSlotFree) {
                             allFreeSlots.push(`${day} ${time}`);
+                            if (!firstFree) firstFree = { day, time };
                         }
 
-                        const label = isSlotFree ? 'FREE' : 'BUSY';
+                        const label = isSlotFree ? '100% FREE' : 'BUSY';
                         const bg = isSlotFree ? '#d1e7dd' : '#f8d7da';
                         const color = isSlotFree ? '#0f5132' : '#842029';
 
-                        return `<div class="matrix-slot" onclick="showSlotDetails('${escapeHtml(time)}', '${escapeHtml(day)}')" style="background: ${bg}; color: ${color}; padding: 8px; border-radius: 4px; font-weight: bold;">${label}</div>`;
+                        return `<div class="matrix-slot ${isSlotFree ? 'slot-free' : 'slot-busy'}" onclick="showSlotDetails('${escapeHtml(time)}', '${escapeHtml(day)}')" style="background: ${bg}; color: ${color}; padding: 8px; border-radius: 4px; font-weight: bold;">${label}</div>`;
                     }).join('');
 
                     return `
@@ -1547,13 +1645,13 @@
                         idealText.innerHTML = allFreeSlots.length > 0
                             ? `Your earliest free window: <strong>${escapeHtml(allFreeSlots[0])}</strong>. Add a teammate to compare overlap.`
                             : 'Add a student teammate to compare group free windows.';
-                    } else if (allFreeSlots.length > 0) {
+                    } else if (allFreeSlots.length > 0 && firstFree) {
                         banner.style.background = '#e8f5e9';
                         banner.style.borderColor = '#c8e6c9';
                         bannerTitle.style.color = '#2e7d32';
-                        bannerTitle.textContent = 'Free Window Found!';
+                        bannerTitle.textContent = 'Ideal Free Window Found!';
                         idealText.style.color = '#1b5e20';
-                        idealText.innerHTML = `Available together: <strong>${escapeHtml(allFreeSlots[0])}</strong>`;
+                        idealText.innerHTML = `<strong>${escapeHtml(formatDayFull(firstFree.day))}s ${escapeHtml(firstFree.time)} – ${escapeHtml(formatEndHour(firstFree.time))}</strong> is 100% Free`;
                     } else {
                         banner.style.background = '#fff3cd';
                         banner.style.borderColor = '#ffecb5';
@@ -1561,6 +1659,13 @@
                         bannerTitle.textContent = 'Schedule Overlap Detected';
                         idealText.style.color = '#664d03';
                         idealText.textContent = 'No mutually free slots found across added teammates.';
+                    }
+
+                    const bannerIcon = document.getElementById('idealWindowIcon');
+                    if (bannerIcon) {
+                        const ok = addedTeammatePresent && allFreeSlots.length > 0;
+                        bannerIcon.innerHTML = ok ? '<i class="fa-solid fa-circle-check"></i>' : '<i class="fa-solid fa-users"></i>';
+                        bannerIcon.style.color = ok ? '#198754' : 'var(--up-maroon, #7b1113)';
                     }
                 }
             }
@@ -1699,7 +1804,29 @@
             const newGroupInlineBox = document.getElementById('newGroupInlineBox');
             const newGroupInlineInput = document.getElementById('newGroupInlineInput');
 
+            // Mobile dropdown mirror of the group list
+            function renderMobileGroupSelect() {
+                const sel = document.getElementById('mobileGroupSelect');
+                if (!sel) return;
+                sel.innerHTML = '';
+                if (myGroups.length === 0) {
+                    sel.innerHTML = '<option value="">No groups yet</option>';
+                }
+                myGroups.forEach(g => {
+                    const opt = document.createElement('option');
+                    opt.value = g;
+                    opt.textContent = g;
+                    if (g === currentGroupName) opt.selected = true;
+                    sel.appendChild(opt);
+                });
+                const addOpt = document.createElement('option');
+                addOpt.value = '__new__';
+                addOpt.textContent = '+ Create new group…';
+                sel.appendChild(addOpt);
+            }
+
             function renderGroupsList() {
+                renderMobileGroupSelect();
                 const listContainer = document.getElementById('myGroupsList');
                 listContainer.innerHTML = '';
 
@@ -1795,6 +1922,29 @@
                 subscribeToGroupRealtime();
             });
 
+            // Mobile group dropdown + delete button
+            document.getElementById('mobileGroupSelect')?.addEventListener('change', (e) => {
+                const v = e.target.value;
+                if (v === '__new__') {
+                    const name = window.prompt('New group name (e.g. CMSC 56 Study Team)');
+                    if (name && name.trim()) {
+                        commitNewGroup(name);
+                    } else {
+                        renderMobileGroupSelect();
+                    }
+                    return;
+                }
+                if (v) {
+                    setActiveGroup(v);
+                    renderGroupsList();
+                    subscribeToGroupRealtime();
+                }
+            });
+
+            document.getElementById('mobileDeleteGroupBtn')?.addEventListener('click', async () => {
+                if (currentGroupName) await deleteProjectGroup(currentGroupName);
+            });
+
             function renderTeammatesUI(teammatesList) {
                 activeTeammates = Array.isArray(teammatesList) && teammatesList.length > 0
                     ? teammatesList
@@ -1811,7 +1961,7 @@
                     const chip = document.createElement('span');
                     chip.className = 'chip';
                     chip.style.cssText = 'background: var(--bg-color); padding: 4px 10px; border-radius: 12px; font-size: 12px; border: 1px solid var(--border-color); display: inline-flex; align-items: center; gap: 6px;';
-                    chip.innerHTML = `${escapeHtml(name)} <i class="fa-solid fa-xmark remove-chip" data-name="${escapeHtml(name)}" style="cursor: pointer; font-size: 10px; color: var(--text-muted);"></i>`;
+                    chip.innerHTML = `<span class="chip-avatar">${escapeHtml(getInitials(name))}</span>${escapeHtml(name)} <i class="fa-solid fa-xmark remove-chip" data-name="${escapeHtml(name)}" style="cursor: pointer; font-size: 10px; color: var(--text-muted);"></i>`;
                     container.appendChild(chip);
                 });
 
@@ -2124,6 +2274,15 @@
                         conflictsBox.style.display = 'none';
                         conflictsBox.innerHTML = '';
                     }
+                }
+
+                const recipientsBox = document.getElementById('meetingRecipientsBox');
+                const recipientCount = document.getElementById('meetingRecipientCount');
+                if (recipientCount) recipientCount.textContent = activeTeammates.length;
+                if (recipientsBox) {
+                    recipientsBox.innerHTML = activeTeammates.map(n =>
+                        `<span style="background: #f1f3f5; padding: 3px 10px; border-radius: 12px; font-size: 12px;">${escapeHtml(n)}</span>`
+                    ).join('');
                 }
 
                 if (statusBadge) {
