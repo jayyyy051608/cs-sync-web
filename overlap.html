@@ -33,6 +33,21 @@
         .matrix-slot:hover { transform: scale(1.02); filter: brightness(0.95); }
         .group-item { cursor: pointer; transition: background 0.2s; }
         .group-item:hover { background: #f8f9fa !important; }
+        .delete-group-btn {
+            background: none;
+            border: none;
+            color: #6c757d;
+            cursor: pointer;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            line-height: 1;
+            transition: color 0.15s, background 0.15s;
+        }
+        .delete-group-btn:hover {
+            color: #dc3545;
+            background: #ffe5e8;
+        }
 
         /* Consolidated mobile layout rules (<= 768px) */
         @media (max-width: 768px) {
@@ -240,7 +255,7 @@
                 <input type="text" id="groupNameInput" placeholder="Enter group name..." style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 13px; font-weight: 600; box-sizing: border-box; background: white;">
             </div>
 
-            <!-- My Groups Quick-Switch List -->
+            <!-- My Groups Quick-Switch & Delete List -->
             <div style="border-top: 1px solid var(--border-color); padding-top: 16px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                     <h4 style="font-size: 13px; color: var(--text-muted); margin: 0;">My Project Groups</h4>
@@ -458,7 +473,7 @@
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getAuth, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-        import { getFirestore, collection, query, where, getDocs, doc, getDoc, updateDoc, arrayUnion, arrayRemove, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getFirestore, collection, query, where, getDocs, doc, getDoc, updateDoc, arrayUnion, arrayRemove, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyA2v0d2x50ze6we6hiDG999ecj1ZV3o9AI",
@@ -1038,10 +1053,11 @@
             startNotificationsRealtimeListener();
 
             const SAVED_GROUPS_KEY = `cs_sync_groups_${toDocSlug(storedEmail || storedUser)}`;
+            const DELETED_GROUPS_KEY = `cs_sync_deleted_groups_${toDocSlug(storedEmail || storedUser)}`;
 
-            function readPersistedGroups() {
+            function readGroupListKey(key) {
                 try {
-                    const raw = localStorage.getItem(SAVED_GROUPS_KEY);
+                    const raw = localStorage.getItem(key);
                     const parsed = raw ? JSON.parse(raw) : [];
                     return Array.from(new Set(Array.isArray(parsed) ? parsed.filter(Boolean) : []));
                 } catch (_) {
@@ -1049,17 +1065,22 @@
                 }
             }
 
-            function writePersistedGroups(list) {
+            function writeGroupListKey(key, list) {
                 try {
-                    localStorage.setItem(SAVED_GROUPS_KEY, JSON.stringify(list));
+                    localStorage.setItem(key, JSON.stringify(Array.from(new Set(list))));
                 } catch (_) {}
             }
 
-            let myGroups = readPersistedGroups();
+            let deletedGroupSlugs = new Set(readGroupListKey(DELETED_GROUPS_KEY).map(g => toDocSlug(g)));
+            let myGroups = readGroupListKey(SAVED_GROUPS_KEY).filter(g => !deletedGroupSlugs.has(toDocSlug(g)));
             let currentGroupName = localStorage.getItem('cs_sync_active_group') || myGroups[0] || '';
+            if (currentGroupName && deletedGroupSlugs.has(toDocSlug(currentGroupName))) {
+                currentGroupName = myGroups[0] || '';
+                localStorage.setItem('cs_sync_active_group', currentGroupName);
+            }
             if (currentGroupName && !myGroups.includes(currentGroupName)) {
                 myGroups.push(currentGroupName);
-                writePersistedGroups(myGroups);
+                writeGroupListKey(SAVED_GROUPS_KEY, myGroups);
             }
 
             let activeTeammates = storedUser ? [storedUser] : [];
@@ -1079,14 +1100,66 @@
                 const clean = String(name || '').trim();
                 currentGroupName = clean;
                 if (clean) {
+                    deletedGroupSlugs.delete(toDocSlug(clean));
+                    writeGroupListKey(DELETED_GROUPS_KEY, Array.from(deletedGroupSlugs));
                     localStorage.setItem('cs_sync_active_group', clean);
                     if (!myGroups.includes(clean)) {
                         myGroups.push(clean);
-                        writePersistedGroups(myGroups);
+                        writeGroupListKey(SAVED_GROUPS_KEY, myGroups);
                     }
+                } else {
+                    localStorage.removeItem('cs_sync_active_group');
                 }
                 document.getElementById('groupNameInput').value = clean;
                 document.getElementById('confirmGroupNameDisplay').textContent = clean || 'Active Group';
+            }
+
+            async function deleteProjectGroup(groupNameToDelete) {
+                const targetName = String(groupNameToDelete || '').trim();
+                if (!targetName) return;
+
+                const confirmed = window.confirm(`Delete project group "${targetName}"?`);
+                if (!confirmed) return;
+
+                const targetSlug = toDocSlug(targetName);
+                myGroups = myGroups.filter(g => toDocSlug(g) !== targetSlug);
+                writeGroupListKey(SAVED_GROUPS_KEY, myGroups);
+
+                deletedGroupSlugs.add(targetSlug);
+                writeGroupListKey(DELETED_GROUPS_KEY, Array.from(deletedGroupSlugs));
+
+                if (targetSlug) {
+                    const groupRef = doc(db, "groups", targetSlug);
+                    try {
+                        await deleteDoc(groupRef);
+                    } catch (err) {
+                        console.warn("Could not delete group doc directly, attempting membership removal fallback:", err);
+                        try {
+                            const updates = {};
+                            if (storedUser) updates.teammates = arrayRemove(storedUser);
+                            if (storedEmail) updates.members = arrayRemove(storedEmail);
+                            if (Object.keys(updates).length > 0) {
+                                await updateDoc(groupRef, updates);
+                            }
+                        } catch (_) {}
+                    }
+                }
+
+                if (toDocSlug(currentGroupName) === targetSlug) {
+                    if (typeof unsubscribeGroupListener === 'function') {
+                        unsubscribeGroupListener();
+                        unsubscribeGroupListener = null;
+                    }
+                    const nextGroup = myGroups[0] || '';
+                    setActiveGroup(nextGroup);
+                    renderTeammatesUI(storedUser ? [storedUser] : []);
+                    if (nextGroup) {
+                        subscribeToGroupRealtime();
+                    }
+                }
+
+                renderGroupsList();
+                showPageStatus(`Deleted "${targetName}".`, false);
             }
 
             function getPrimaryLocalScheduleKey() {
@@ -1545,19 +1618,21 @@
 
                     snap.forEach((docSnap) => {
                         const data = docSnap.data() || {};
+                        const gName = String(data.groupName || '').trim();
+                        if (!gName || deletedGroupSlugs.has(toDocSlug(gName))) return;
                         const mates = Array.isArray(data.teammates) ? data.teammates.map(m => String(m).trim().toLowerCase()) : [];
                         const members = Array.isArray(data.members) ? data.members.map(m => String(m).trim().toLowerCase()) : [];
                         const combined = [...mates, ...members];
-                        if (data.groupName && ((userLower && combined.includes(userLower)) || (emailLower && combined.includes(emailLower)))) {
-                            if (!myGroups.includes(data.groupName)) {
-                                myGroups.push(data.groupName);
+                        if ((userLower && combined.includes(userLower)) || (emailLower && combined.includes(emailLower))) {
+                            if (!myGroups.includes(gName)) {
+                                myGroups.push(gName);
                                 changed = true;
                             }
                         }
                     });
 
                     if (changed) {
-                        writePersistedGroups(myGroups);
+                        writeGroupListKey(SAVED_GROUPS_KEY, myGroups);
                         if (!currentGroupName && myGroups.length > 0) {
                             setActiveGroup(myGroups[0]);
                             subscribeToGroupRealtime();
@@ -1615,11 +1690,35 @@
                     const isActive = group === currentGroupName;
                     const item = document.createElement('div');
                     item.className = 'group-item';
-                    item.style.cssText = `padding: 8px 10px; border-radius: 6px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; background: ${isActive ? '#fdf2f2' : 'white'}; border: 1px solid ${isActive ? 'var(--up-maroon)' : 'var(--border-color)'}; color: ${isActive ? 'var(--up-maroon)' : '#333'}; font-weight: ${isActive ? 'bold' : 'normal'};`;
-                    item.innerHTML = `
-                        <span><i class="fa-solid fa-users-rectangle" style="margin-right: 6px;"></i> ${escapeHtml(group)}</span>
-                        <span style="font-size: 10px; background: ${isActive ? 'var(--up-maroon)' : '#e9ecef'}; color: ${isActive ? 'white' : '#6c757d'}; padding: 2px 6px; border-radius: 10px;">${isActive ? 'Active' : 'Switch'}</span>
-                    `;
+                    item.style.cssText = `padding: 8px 10px; border-radius: 6px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 6px; background: ${isActive ? '#fdf2f2' : 'white'}; border: 1px solid ${isActive ? 'var(--up-maroon)' : 'var(--border-color)'}; color: ${isActive ? 'var(--up-maroon)' : '#333'}; font-weight: ${isActive ? 'bold' : 'normal'};`;
+
+                    const labelSpan = document.createElement('span');
+                    labelSpan.style.cssText = 'overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1;';
+                    labelSpan.innerHTML = `<i class="fa-solid fa-users-rectangle" style="margin-right: 6px;"></i> ${escapeHtml(group)}`;
+
+                    const actionsBox = document.createElement('div');
+                    actionsBox.style.cssText = 'display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;';
+
+                    const badgeSpan = document.createElement('span');
+                    badgeSpan.style.cssText = `font-size: 10px; background: ${isActive ? 'var(--up-maroon)' : '#e9ecef'}; color: ${isActive ? 'white' : '#6c757d'}; padding: 2px 6px; border-radius: 10px;`;
+                    badgeSpan.textContent = isActive ? 'Active' : 'Switch';
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'delete-group-btn';
+                    delBtn.title = `Delete "${group}"`;
+                    delBtn.setAttribute('aria-label', `Delete group ${group}`);
+                    delBtn.innerHTML = '<i class="fa-solid fa-trash-can"></i>';
+                    delBtn.addEventListener('click', async (e) => {
+                        e.stopPropagation();
+                        await deleteProjectGroup(group);
+                    });
+
+                    actionsBox.appendChild(badgeSpan);
+                    actionsBox.appendChild(delBtn);
+                    item.appendChild(labelSpan);
+                    item.appendChild(actionsBox);
+
                     item.onclick = () => {
                         setActiveGroup(group);
                         renderGroupsList();
@@ -1661,10 +1760,12 @@
                 const val = e.target.value.trim();
                 currentGroupName = val;
                 if (val) {
+                    deletedGroupSlugs.delete(toDocSlug(val));
+                    writeGroupListKey(DELETED_GROUPS_KEY, Array.from(deletedGroupSlugs));
                     localStorage.setItem('cs_sync_active_group', val);
                     if (!myGroups.includes(val)) {
                         myGroups.push(val);
-                        writePersistedGroups(myGroups);
+                        writeGroupListKey(SAVED_GROUPS_KEY, myGroups);
                     }
                 }
                 document.getElementById('confirmGroupNameDisplay').textContent = val || 'Active Group';
@@ -1708,12 +1809,13 @@
 
                 renderTeammatesUI(storedUser ? [storedUser] : []);
                 const groupId = getGroupDocId(currentGroupName);
-                if (!groupId || !currentGroupName) return;
+                if (!groupId || !currentGroupName || deletedGroupSlugs.has(groupId)) return;
                 const groupRef = doc(db, "groups", groupId);
 
                 unsubscribeGroupListener = onSnapshot(
                     groupRef,
                     async (groupSnap) => {
+                        if (deletedGroupSlugs.has(groupId)) return;
                         if (groupSnap.exists()) {
                             renderTeammatesUI(groupSnap.data().teammates || (storedUser ? [storedUser] : []));
                         } else if (storedUser) {
