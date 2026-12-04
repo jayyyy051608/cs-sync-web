@@ -947,9 +947,10 @@
                 ? data.available
                 : String(data.availability || '').toLowerCase() !== 'limited';
 
-            const courses = Array.isArray(data.courses) && data.courses.length > 0
+            const storedCourses = Array.isArray(data.courses)
                 ? data.courses.map(c => String(c).trim()).filter(Boolean)
-                : ['CMSC 3 - Web Design & Development', 'CMSC 18 - Computer Programming 3'];
+                : [];
+            const courses = storedCourses.length > 0 ? storedCourses : ['General consultation'];
 
             const schedule = Array.isArray(data.schedule) ? data.schedule : [];
 
@@ -1000,8 +1001,9 @@
                     });
                 });
 
+                const courseSources = Array.isArray(primary.courses) ? [primary] : ordered;
                 const seenCourses = new Set();
-                merged.courses = ordered
+                merged.courses = courseSources
                     .flatMap(user => Array.isArray(user.courses) ? user.courses : [])
                     .map(course => String(course).trim())
                     .filter(course => {
