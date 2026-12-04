@@ -140,6 +140,34 @@
                 padding: 16px !important;
                 border-radius: 16px !important;
             }
+			
+		/* Prevent top sticky header from overlapping the quote banner */
+			.mobile-only-header {
+				position: sticky;
+				top: 0;
+				z-index: 1000;
+			}
+			.mobile-quote-banner {
+				margin-top: 8px !important;
+			}
+
+			/* Fix horizontal overflow in My Consultation Bookings */
+			.mobile-consult-row {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				width: 100%;
+				min-width: 0;
+			}
+			.mobile-consult-avatar {
+				flex-shrink: 0;
+			}
+			.mobile-consult-box {
+				flex: 1;
+				min-width: 0;
+				overflow: hidden;
+				box-sizing: border-box;
+			}
         }
     </style>
     <link rel="stylesheet" href="styles/page-loading.css">
@@ -1416,25 +1444,25 @@
                 const isCancelling = cancellingBookingIds.has(String(c.id || ''));
 
                 if (isMobileViewport()) {
-                    return `
-                        <div class="mobile-consult-row student-booking-card" data-booking-id="${escapeHtml(c.id || '')}">
-                            <div class="mobile-consult-avatar">
-                                <i class="fa-regular fa-user"></i>
-                            </div>
-                            <div class="mobile-consult-box" style="flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; background: ${itemBg}; border-color: ${itemBorder};">
-                                <div style="min-width: 0;">
-                                    <strong style="font-size: 12px; color: ${primaryText}; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(c.facultyName || 'Faculty')} • ${escapeHtml(c.slot || '')}</strong>
-                                    <span style="font-size: 11px; color: ${mutedText}; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(c.course || '')} (${escapeHtml(status)})</span>
-                                </div>
-                                ${canCancel ? `
-                                    <button type="button" class="cancel-student-booking-btn" data-id="${escapeHtml(c.id)}" ${isCancelling ? 'disabled' : ''} style="padding: 4px 8px; background: ${isDark ? '#3a151c' : '#fff5f5'}; color: ${isDark ? '#ffb3ba' : '#842029'}; border: 1px solid ${isDark ? 'rgba(255, 154, 164, 0.36)' : '#f5c2c7'}; border-radius: 6px; font-size: 10.5px; font-weight: 600; cursor: ${isCancelling ? 'not-allowed' : 'pointer'}; flex-shrink: 0;">
-                                        ${isCancelling ? '...' : 'Cancel'}
-                                    </button>
-                                ` : ''}
-                            </div>
-                        </div>
-                    `;
-                }
+					return `
+						<div class="mobile-consult-row student-booking-card" data-booking-id="${escapeHtml(c.id || '')}">
+							<div class="mobile-consult-avatar">
+								<i class="fa-regular fa-user"></i>
+							</div>
+							<div class="mobile-consult-box" style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; flex: 1; min-width: 0; background: ${itemBg}; border-color: ${itemBorder};">
+								<div style="flex: 1; min-width: 0;">
+									<strong style="font-size: 12px; color: ${primaryText}; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(c.facultyName || 'Faculty')} • ${escapeHtml(c.slot || '')}</strong>
+									<span style="font-size: 11px; color: ${mutedText}; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(c.course || '')} (${escapeHtml(status)})</span>
+								</div>
+								${canCancel ? `
+									<button type="button" class="cancel-student-booking-btn" data-id="${escapeHtml(c.id)}" ${isCancelling ? 'disabled' : ''} style="padding: 5px 10px; background: ${isDark ? '#3a151c' : '#fff5f5'}; color: ${isDark ? '#ffb3ba' : '#842029'}; border: 1px solid ${isDark ? 'rgba(255, 154, 164, 0.36)' : '#f5c2c7'}; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: ${isCancelling ? 'not-allowed' : 'pointer'}; flex-shrink: 0;">
+										${isCancelling ? '...' : 'Cancel'}
+									</button>
+								` : ''}
+							</div>
+						</div>
+					`;
+				}
 
                 return `
                     <div class="student-booking-card" data-booking-id="${escapeHtml(c.id || '')}" style="border: 1px solid ${itemBorder}; border-radius: 8px; padding: 12px; background: ${itemBg}; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
