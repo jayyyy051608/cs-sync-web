@@ -927,6 +927,7 @@
 
             return {
                 id: docSnap.id,
+                uid: String(data.uid || data.authUid || '').trim(),
                 name,
                 email,
                 dept,
@@ -936,6 +937,75 @@
                 courses,
                 schedule
             };
+        }
+
+        function facultyDocPriority(user) {
+            const email = String(user.email || '').trim().toLowerCase();
+            const uid = String(user.uid || user.authUid || '').trim();
+            const id = String(user.id || '');
+            const uidMatch = uid && uid === id ? 10000 : 0;
+            const nonEmailDoc = email && id !== toDocSlug(email) ? 1000 : 0;
+            const completeness = ['fullName', 'name', 'displayName', 'department', 'dept', 'title', 'rank', 'available', 'availability']
+                .reduce((score, key) => score + (user[key] !== undefined && user[key] !== null && user[key] !== '' ? 1 : 0), 0);
+            return uidMatch + nonEmailDoc + completeness + (Array.isArray(user.schedule) ? user.schedule.length : 0) + (Array.isArray(user.courses) ? user.courses.length : 0);
+        }
+
+        function mergeFacultyUsers(users) {
+            const groups = new Map();
+            users.forEach(user => {
+                const email = String(user.email || '').trim().toLowerCase();
+                const uid = String(user.uid || user.authUid || '').trim();
+                const key = email ? `email:${email}` : (uid ? `uid:${uid}` : `doc:${user.id}`);
+                if (!groups.has(key)) groups.set(key, []);
+                groups.get(key).push(user);
+            });
+
+            return Array.from(groups.values()).map(group => {
+                const ordered = [...group].sort((a, b) => facultyDocPriority(a) - facultyDocPriority(b));
+                const primary = ordered[ordered.length - 1];
+                const merged = {};
+
+                ordered.forEach(user => {
+                    Object.entries(user).forEach(([key, value]) => {
+                        if (key === 'id' || key === 'schedule' || key === 'courses') return;
+                        if (value !== undefined && value !== null && value !== '') merged[key] = value;
+                    });
+                });
+
+                const seenCourses = new Set();
+                merged.courses = ordered
+                    .flatMap(user => Array.isArray(user.courses) ? user.courses : [])
+                    .map(course => String(course).trim())
+                    .filter(course => {
+                        const key = course.toLowerCase();
+                        if (!course || seenCourses.has(key)) return false;
+                        seenCourses.add(key);
+                        return true;
+                    });
+
+                const seenScheduleItems = new Set();
+                merged.schedule = ordered
+                    .flatMap(user => Array.isArray(user.schedule) ? user.schedule : [])
+                    .filter(item => {
+                        if (!item || typeof item !== 'object') return false;
+                        const key = [
+                            item.title,
+                            item.day,
+                            item.time,
+                            item.type,
+                            item.location,
+                            item.notes
+                        ].map(value => String(value || '').trim().toLowerCase()).join('|');
+                        if (seenScheduleItems.has(key)) return false;
+                        seenScheduleItems.add(key);
+                        return true;
+                    });
+
+                const email = String(merged.email || '').trim();
+                const authUid = String(merged.uid || merged.authUid || '').trim();
+                const id = authUid || primary.id;
+                return { id, ...merged, uid: authUid || (primary.id !== toDocSlug(email) ? primary.id : '') };
+            });
         }
 
         function buildDefaultOpenSchedule() {
@@ -1204,10 +1274,10 @@
                 lowerMap.forEach((v, k) => merged.set(k, v));
                 exactMap.forEach((v, k) => merged.set(k, v));
 
-                facultyRecords = Array.from(merged.values()).filter(u => {
+                facultyRecords = mergeFacultyUsers(Array.from(merged.values()).filter(u => {
                     const r = String(u.role || '').trim().toLowerCase();
                     return r === 'faculty' || r === 'professor';
-                }).map(u => normalizeFacultyDoc({ id: u.id, data: () => u }));
+                })).map(u => normalizeFacultyDoc({ id: u.id, data: () => u }));
 
                 if (currentSelectedProf) {
                     const refreshedSelected = facultyRecords.find(f => f.id === currentSelectedProf.id);
@@ -1607,7 +1677,7 @@
                         studentUid: auth.currentUser?.uid || null,
                         facultyName: currentSelectedProf.name,
                         facultyEmail: (currentSelectedProf.email || '').toLowerCase(),
-                        facultyUid: currentSelectedProf.id || null,
+                        facultyUid: currentSelectedProf.uid || currentSelectedProf.id || null,
                         course: course,
                         reason: reason,
                         slot: currentSelectedSlot,
