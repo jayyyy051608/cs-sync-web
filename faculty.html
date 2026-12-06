@@ -1147,7 +1147,7 @@
                         return `<button type="button" disabled style="width: 100%; background: ${isDark ? '#2c3240' : '#e9ecef'}; color: ${isDark ? '#9ca3af' : '#6c757d'}; border: 1px solid ${isDark ? '#3f4656' : '#dee2e6'}; padding: 6px 8px; border-radius: 4px; font-weight: bold; cursor: not-allowed;">Slot ${escapeHtml(booked.status || 'Booked')}</button>`;
                     }
 
-                    return `<button type="button" class="openBookingFromSlot" data-time="${escapeHtml(slotKey)}" style="width: 100%; background: #fff3cd; color: #664d03; border: 1px solid #ffecb5; padding: 6px 8px; border-radius: 4px; font-weight: bold; cursor: pointer;">Available</button>`;
+                    return `<button type="button" class="openBookingFromSlot" data-time="${escapeHtml(slotKey)}" style="width: 100%; background: #d1e7dd; color: #0f5132; border: 1px solid #badbcc; padding: 6px 8px; border-radius: 4px; font-weight: bold; cursor: pointer;">Available</button>`;
                 }).join('');
 
                 return `
@@ -1262,6 +1262,7 @@
             facultyCardsGrid.innerHTML = filtered.map((fac, idx) => {
                 const statusClass = fac.available ? 'available' : 'in-class';
                 const statusColor = fac.available ? (isDark ? '#6ee7b7' : '#0f5132') : (isDark ? '#fde68a' : '#664d03');
+                const statusBg = fac.available ? (isDark ? '#14532d' : '#d1e7dd') : 'transparent';
                 const statusText = fac.available ? 'Available (View Slots)' : 'Limited Slots (View Slots)';
                 const avatarBg = fac.available ? (isDark ? '#9e1b24' : '#7b1113') : '#5c6370';
                 const courseTags = fac.courses.slice(0, 3).map(course => {
@@ -1277,7 +1278,7 @@
                             <div style="min-width: 0; flex: 1;">
                                 <h3 style="font-size: 15px; margin: 0; color: ${primaryText}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(fac.name)}</h3>
                                 <span class="mobile-fac-subline" style="color: ${mutedText};">${escapeHtml(shortCodesLine || fac.dept)}</span>
-                                <span class="status-badge ${statusClass}" style="font-size: 11px; color: ${statusColor}; font-weight: 600;">${statusText}</span>
+                                <span class="status-badge ${statusClass}" style="font-size: 11px; color: ${statusColor}; background: ${statusBg}; padding: 3px 8px; border-radius: 4px; font-weight: 600;">${statusText}</span>
                             </div>
                         </div>
                         <p class="faculty-title" style="font-size: 13px; color: ${mutedText}; margin: 10px 0 12px 0;">${escapeHtml(fac.title)}</p>
